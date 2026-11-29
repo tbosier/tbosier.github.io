@@ -79,6 +79,28 @@
   skipBar.appendChild(skipHint);
   tty.appendChild(skipBar);
 
+  /* The answer, for anyone who would rather click than type. Typing still
+     works; on a phone this saves summoning the keyboard for one letter.
+     Shown only while the prompt is live. */
+  var answerReadyAt = 0;   /* a double-click on [ skip ] must not land on [ y ] */
+  var answerBar = document.createElement("p");
+  answerBar.className = "tty__skip tty__answer";
+  answerBar.hidden = true;
+  [["y", "y, continue"], ["n", "n, go back"]].forEach(function (pair) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = "[ " + pair[0] + " ]";
+    b.setAttribute("aria-label", pair[1]);
+    b.addEventListener("click", function (ev) {
+      ev.stopPropagation();        /* not a tap on the black */
+      if (Date.now() < answerReadyAt) return;
+      feed(pair[0]);
+    });
+    answerBar.appendChild(b);
+  });
+  answerBar.addEventListener("pointerdown", function (ev) { ev.stopPropagation(); });
+  tty.appendChild(answerBar);
+
   document.body.appendChild(tty);
   document.body.appendChild(ghost);
 
@@ -349,6 +371,8 @@
     wire();
     accepting = true;
     rearming = false;
+    answerReadyAt = Date.now() + 600;
+    answerBar.hidden = false;
 
     if (coarse) {
       /* The keyboard cannot be summoned from here — a mobile browser only
@@ -357,7 +381,7 @@
       sink.classList.add("is-live");
       if (!tapHint) {
         tapHint = line("dim");
-        tapHint.textContent = "\n(tap anywhere, then type y or n)\n";
+        tapHint.textContent = "\n(tap y or n below, or tap anywhere and type it)\n";
       }
       /* Harmless on the devices that allow it, ignored on the ones that
          don't. Costs nothing to try. */
@@ -384,6 +408,7 @@
   function unwire() {
     wired = false;
     accepting = false;
+    answerBar.hidden = true;
     rearming = false;
     buffered = null;
     window.removeEventListener("keydown", onKey, true);
@@ -413,6 +438,9 @@
        decision has to be a fresh press. */
     if (ev.repeat) { ev.preventDefault(); return; }
     var k = ev.key;
+    /* Enter or Space on a focused [ y ] or [ n ] is that button's own click,
+       not an answer typed at the prompt. */
+    if ((k === "Enter" || k === " ") && answerBar.contains(document.activeElement)) return;
     if (k === "Escape") { ev.preventDefault(); return feed("n", true); }
     if (k === "Enter")  { ev.preventDefault(); return feed("\n"); }
     if (k.length !== 1) return;   /* Shift, Tab, arrows: not a decision */
@@ -434,6 +462,7 @@
   async function decide(ch) {
     if (!accepting) return;
     accepting = false;
+    answerBar.hidden = true;
     hideCaret();
 
     var c = ch.toLowerCase();
@@ -442,7 +471,11 @@
     if (c === "\n") c = "n";
 
     /* Echo what they actually pressed, onto the prompt line. */
-    var lines = out.querySelectorAll(".tty__line");
+    /* The prompt line, not simply the last line: on a phone the tap hint
+       is printed after it. */
+    var lines = [].slice.call(out.querySelectorAll(".tty__line")).filter(function (n) {
+      return n.textContent.indexOf("Continue? [y/N]:") === 0;
+    });
     var last = lines[lines.length - 1];
     if (last) last.textContent = "Continue? [y/N]: " + (ch === "\n" ? "" : ch) + "\n";
 
