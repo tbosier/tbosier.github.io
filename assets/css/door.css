@@ -54,6 +54,19 @@
 .door__btn:hover,
 .door__btn:focus-visible { color: var(--brand-strong); }
 
+/* The way in that skips the terminal, for anyone who has seen it. */
+.door__alt {
+  display: inline-block;
+  margin-top: 1.1rem;
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+.door__alt:hover,
+.door__alt:focus-visible { color: var(--brand-strong); }
+
 .door__note {
   margin: 0.5rem 0 0;
   color: var(--ink-faint);
@@ -212,6 +225,9 @@ html[data-stage="leaving"] .tty { opacity: 1; }
 }
 .tty__skip button:hover { color: #f6f8fa; }
 .tty__skip button:focus-visible { outline: 2px solid #d4b25a; outline-offset: 2px; }
+
+/* The clickable answer shares the skip's place once the skip is gone. */
+.tty__answer button { margin-right: 1.4rem; font-size: 1.05em; }
 
 /* The pointer, once it stops being a pointer. A soft block that lags the
    mouse — the only thing on screen that is still tracking you. */

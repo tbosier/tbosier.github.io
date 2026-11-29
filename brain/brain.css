@@ -1237,6 +1237,7 @@ html.fig-named .fig__key, html.fig-grown .fig__key { opacity: 1; }
 }
 .op__back:hover, .op__back:focus-visible { opacity: 1; }
 .op__back--foot { margin: clamp(2.4rem, 6vw, 3.6rem) 0 0; }
+.op__perma { margin-left: 1.4rem; }
 
 /* The exhibit ------------------------------------------------------------ */
 

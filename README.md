@@ -90,9 +90,10 @@ that door is allowed to be art.
 **The weirdness is opt-in, and the opt-in is real.** Clicking the door does not
 navigate. It desaturates the portfolio, removes its navigation, fades it to
 black, and boots a terminal that runs a fake `pacman` sync and then asks
-`Continue? [y/N]:`. There is no button. The visitor types `y` on a physical
-keyboard, or on a phone taps the black once to raise the on-screen one, and
-types it there. `n` and `Escape` both print `reasonable.` and put the portfolio
+`Continue? [y/N]:`. The visitor types `y`, or clicks the `[ y ]` that appears
+at the foot of the terminal with the prompt (`[ n ]` beside it goes back).
+Under the door, a quiet second link goes straight to `brain/` for anyone who
+has seen the terminal before. `n` and `Escape` both print `reasonable.` and put the portfolio
 back exactly as it was. Anything else prints `error: expected a decision.` and
 asks again — and a key pressed while that prompt is reprinting is held, not
 dropped, with Escape always taking priority over anything queued.
@@ -146,8 +147,8 @@ not be a darkroom.
 - **Opinions nobody requested** — an index of opinions, newest first, and
   each opinion on its own page: `#/opinions` is the index and
   `#/opinions/002` is one piece. The room's `page()` hook shows the piece and
-  hides the rest; an id with no piece behind it lands on the index. A new
-  opinion is a new `data-op-piece` block plus a line in the index.
+  hides the rest; an id with no piece behind it lands on the index. Each
+  piece also links to its shareable page under `writing/` (below).
 
   Opinion 002, "Vibe coding is a skill issue", is a plain essay with no
   exhibit. It comes out of interviewing engineers who were allowed any AI tool
@@ -235,7 +236,31 @@ pdfinfo assets/resume/tbosier_resume2.pdf | grep Pages
 Then bump the "Last updated" line in `cv.html`. Both the nav button and the
 hero's download button point at `assets/resume/tbosier_resume2.pdf`.
 
-## Conventions
+## Writing
+
+`writing/` is the shareable copy of the opinions room: one static page per
+essay at a clean URL, with a canonical link, Open Graph and Twitter tags (each
+essay has its own 1200x630 card), JSON-LD, a share button (`share.js`: the
+share sheet on phones, the clipboard elsewhere), an RSS feed at
+`writing/feed.xml`, and sitemap entries. These pages are the canonical ones;
+the room in `brain/` keeps its own copy for the art and links to them.
+
+`writing.css` copies sections 1, 2 and 11 of `brain/brain.css`, and
+`exhibit.js` is Opinion 001's exhibit lifted from `brain/brain.js`. Change
+either original and the copy here has to follow.
+
+Publishing a new essay:
+
+1. Add the piece to the opinions room in `brain/index.html` (a
+   `data-op-piece` block and a line in its index), with a `[ shareable page ]`
+   link like the others.
+2. Copy an existing `writing/<slug>/index.html`, change the slug, title,
+   description, date, canonical and og:url, JSON-LD and the essay body.
+3. Make its card: render a 1200x630 PNG to `writing/<slug>/card.png`.
+4. Add it, newest first, to `writing/index.html`, `writing/feed.xml` (and bump
+   `lastBuildDate`) and `sitemap.xml`.
+
+
 
 - **Nothing confidential.** No employer's corpus sizes, customer names,
   contract terms, or internal counts, on the page, in the résumé, or in a

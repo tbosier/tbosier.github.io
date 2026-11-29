@@ -193,7 +193,10 @@
       ["#routing", "Studies"],
       ["#experience", "Experience"],
       ["#about", "About"],
-      ["#contact", "Contact"]
+      ["#contact", "Contact"],
+      /* Last, so it lands on the original Writing link: main.js only tracks
+         the "#" links it captured at init, and this one is not among them. */
+      ["writing/", "Writing"]
     ];
 
     /* THE EXISTING LINK NODES ARE REUSED, NEVER REPLACED.
@@ -218,8 +221,10 @@
          links out to index.html#about and has none of them locally, so
          filtering each entry against the page emptied its masthead
          completely — a résumé page with no navigation at all. */
-      var present = NAV.filter(function (n) { return document.querySelector(n[0]); });
-      if (present.length < 2) return;
+      var present = NAV.filter(function (n) {
+        return n[0].charAt(0) !== "#" || document.querySelector(n[0]);
+      });
+      if (present.filter(function (n) { return n[0].charAt(0) === "#"; }).length < 2) return;
 
       var links = [].slice.call(list.querySelectorAll(".nav__link"));
       navSaved = links.map(function (a) {
