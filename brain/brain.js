@@ -698,8 +698,8 @@
 
       ctx.clearRect(0, 0, w, h);
 
-      var ink   = "#17141a";
-      var faint = "rgba(23,20,26,0.26)";
+      var ink   = "#141414";
+      var faint = "rgba(20, 20, 20,0.26)";
 
       /* baseline */
       ctx.strokeStyle = faint;
@@ -727,7 +727,7 @@
          (which is what this used to say) spans 89.53%. */
       var z89 = 1.5982;
       var a = mu - z89 * sd, b = mu + z89 * sd;
-      ctx.fillStyle = "rgba(138,100,8,0.13)";
+      ctx.fillStyle = "rgba(0, 47, 167,0.13)";
       ctx.beginPath();
       ctx.moveTo(px(a), h - padB);
       for (var j = 0; j <= 160; j++) {
@@ -750,7 +750,7 @@
       ctx.stroke();
 
       /* interval rules */
-      ctx.strokeStyle = "rgba(23,20,26,0.4)";
+      ctx.strokeStyle = "rgba(20, 20, 20,0.4)";
       [a, b].forEach(function (v) {
         ctx.beginPath();
         ctx.moveTo(px(v), py(dens(v, mu, sd)));
@@ -759,27 +759,27 @@
       });
 
       /* the observation itself, on the axis */
-      ctx.strokeStyle = "#8a6408";
+      ctx.strokeStyle = "#002fa7";
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.moveTo(px(xbar), h - padB - 5);
       ctx.lineTo(px(xbar), h - padB + 7);
       ctx.stroke();
 
-      ctx.font = "9.5px ui-monospace, 'JetBrains Mono', Menlo, monospace";
-      ctx.fillStyle = "rgba(23,20,26,0.55)";
+      ctx.font = "11px 'IBM Plex Mono', ui-monospace, Menlo, monospace";
+      ctx.fillStyle = "rgba(20, 20, 20,0.66)";
       ctx.textAlign = "center";
       ctx.fillText("x̄", px(xbar), h - padB + 20);
 
       ctx.textAlign = "left";
-      ctx.fillStyle = "rgba(23,20,26,0.42)";
+      ctx.fillStyle = "rgba(20, 20, 20,0.64)";
       ctx.fillText("prior  N(0, 1)", padX, padT + 2);
-      ctx.fillStyle = "rgba(23,20,26,0.7)";
+      ctx.fillStyle = "rgba(20, 20, 20,0.7)";
       ctx.fillText("posterior  μ " + mu.toFixed(2) + "   σ " + sd.toFixed(3), padX, padT + 17);
       ctx.fillText("89% CI  [" + a.toFixed(2) + ", " + b.toFixed(2) + "]", padX, padT + 32);
 
       ctx.textAlign = "right";
-      ctx.fillStyle = "rgba(23,20,26,0.42)";
+      ctx.fillStyle = "rgba(20, 20, 20,0.64)";
       /* One decimal, because nEff really is fractional: the room breathes
          by nudging the effective sample size. Printing a rounded integer
          would name a posterior other than the one on screen. */
@@ -1904,7 +1904,7 @@
           "   /   ,,   \\      Packages: 17 (pacman), 347 unfinished",
           "  /   |  |  -\\     Shell: curated, sixteen commands",
           " /_-''    ''-_\\    Resolution: depends on the day",
-          "                   Theme: paper, ink, brass",
+          "                   Theme: paper, ink, Klein blue",
           "                   Terminal: this one",
           "                   Memory: 4 GiB used / unclear total"
         ], "dim");
