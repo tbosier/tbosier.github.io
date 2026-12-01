@@ -1,5 +1,5 @@
 {
-  "name": "Taylor Bosier — Lead Data Scientist",
+  "name": "Taylor Bosier, Lead Data Scientist",
   "short_name": "Taylor Bosier",
   "description": "Production machine learning, Bayesian inference, and optimization.",
   "start_url": "/",
@@ -8,7 +8,7 @@
     { "src": "/assets/images/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/assets/images/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png" }
   ],
-  "theme_color": "#2b7fd4",
-  "background_color": "#f5f9fd",
+  "theme_color": "#eeede9",
+  "background_color": "#eeede9",
   "display": "standalone"
 }

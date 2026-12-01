@@ -122,10 +122,10 @@
         var drawn = /does not compute anything|drawn walkthrough/i.test(p.textContent);
 
         var meta = el("div", "ap-meta");
+        /* Unnumbered: a wall label says what the work is, not where it falls
+           in a count. */
         var l1 = el("p", "ap-meta__l ap-meta__l--id");
-        l1.appendChild(el("span", "ap-meta__n", "Study " + (i + 1 < 10 ? "0" : "") + (i + 1)));
-        l1.appendChild(el("span", "ap-meta__sep", "·"));
-        l1.appendChild(el("span", "ap-meta__state", drawn ? "drawn walkthrough, invented figures" : "runs live in this page"));
+        l1.appendChild(el("span", "ap-meta__state", drawn ? "Drawn walkthrough, invented figures" : "Runs live in this page"));
         meta.appendChild(l1);
 
         if (chips.length) {
@@ -271,7 +271,8 @@
       built = true; mounted = which;
 
       studyMeta();
-      figures();
+      /* figures() numbered every canvas "Fig. n". Dropped with the study
+         numbers: the plates are captioned by their own titles. */
 
       nav();
       remeasure();
@@ -397,13 +398,13 @@
       var cv = document.querySelector('.site-header a[href$="cv.html"], .site-header a[href*="cv.html"]');
       var acts = el("div", "dsr__acts");
       if (cv) {
-        var a = el("a", "dsr__cv", "Résumé →");
+        var a = el("a", "dsr__cv", "Résumé");
         a.href = cv.getAttribute("href");
         acts.appendChild(a);
       }
       var mail = document.querySelector('a[href^="mailto:"]');
       if (mail) {
-        var m = el("a", "dsr__mail", "Email →");
+        var m = el("a", "dsr__mail", "Email");
         m.href = mail.getAttribute("href");
         acts.appendChild(m);
       }
