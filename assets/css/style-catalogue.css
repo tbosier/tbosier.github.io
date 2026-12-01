@@ -1,0 +1,360 @@
+/* ==========================================================================
+   CATALOGUE: the dossier, re-set as an exhibition catalogue.
+
+   Layered after style-dossier.css and scoped one step tighter
+   (:root[data-style="dossier"]), so every rule here wins without !important
+   except where an inline or script-set style has to be beaten.
+
+   Reference: Alexey Brodovitch's Harper's Bazaar. Bodoni at display sizes,
+   a great deal of air, one photograph doing the work, and type that does
+   not raise its voice. It reads expensive because it is edited.
+
+   Type by function:
+     Bodoni Moda     names and headings          (high-contrast display)
+     Spectral        running text, navigation,
+                     labels, all in sentence case (text serif)
+     IBM Plex Mono   readouts and method lines    (mono, small, never caps)
+
+   Colour: uncoated gray paper and near-black ink, with one accent,
+   International Klein Blue, used for links and the data marks only. Light
+   only. The canvases read --brand, --ink, --line and --bg-elevated through
+   getComputedStyle, so they follow these tokens with no script change.
+   ========================================================================== */
+
+/* Both selectors are 0,3,0, the same as the dossier's own theme blocks, and
+   this file loads after it, so it wins either way: the first covers a page
+   whose head script never ran (scripts off, no data-theme), the second any
+   data-theme value. Without the first, scripts off fell back to the brass. */
+:root[data-style="dossier"]:not([data-theme="dark"]),
+:root[data-style="dossier"][data-theme] {
+  color-scheme: light;
+  --bg:            #eeede9;
+  --bg-elevated:   #f6f5f2;
+  --bg-sunken:     #e4e2dc;
+  --ink:           #141414;
+  --ink-strong:    #000000;
+  --ink-muted:     #46433e;
+  --ink-faint:     #5f5b54;
+  --brand:         #002fa7;   /* International Klein Blue */
+  --brand-strong:  #00237d;
+  --brand-soft:    #dde3f1;
+  --on-brand:      #ffffff;
+  --brand-glow:    rgba(0, 47, 167, 0.14);
+  --line:          #d5d2ca;
+  --line-strong:   #141414;
+  --rule:          #9e998f;
+  --rail-bg:       #e7e5e0;
+
+  --f-display: "Bodoni Moda", "Bodoni 72", Didot, Georgia, serif;
+  --f-text:    "Spectral", Georgia, serif;
+  --f-ui:      "Spectral", Georgia, serif;
+  --f-mono:    "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --font-sans:    var(--f-text);
+  --font-display: var(--f-display);
+  --font-mono:    var(--f-mono);
+}
+
+:root[data-style="dossier"] body { background: var(--bg); color: var(--ink); }
+:root[data-style="dossier"] ::selection { background: rgba(0, 47, 167, 0.16); }
+:root[data-style="dossier"] a { color: var(--brand); }
+/* Spectral is loaded at 600 and no heavier, so bold must ask for 600 or the
+   browser synthesizes a smeared faux bold. */
+:root[data-style="dossier"] strong,
+:root[data-style="dossier"] b { font-weight: 600; }
+
+:root[data-style="dossier"] h1, :root[data-style="dossier"] h2,
+:root[data-style="dossier"] h3, :root[data-style="dossier"] h4 {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-optical-sizing: auto;
+  letter-spacing: -0.01em;
+}
+
+/* One moment of motion, not thirty-four. The live systems animate when they
+   run; nothing else fades in on scroll. */
+:root[data-style="dossier"] .reveal,
+:root[data-style="dossier"] .rise {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+
+/* 1. Masthead ============================================================ */
+
+:root[data-style="dossier"] .site-header.is-stuck { background: var(--bg); }
+:root[data-style="dossier"] .nav__link {
+  font-family: var(--f-ui);
+  font-size: 0.98rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-muted);
+}
+:root[data-style="dossier"] .nav__link:hover { color: var(--ink); }
+:root[data-style="dossier"] .nav__link[aria-current="true"] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+:root[data-style="dossier"] .progress-bar { background: var(--ink); }
+
+/* Buttons become what they are: links. */
+:root[data-style="dossier"] .btn {
+  font-family: var(--f-ui);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--brand);
+  border-radius: 0;
+  padding: 0.1rem 0;
+  box-shadow: none;
+}
+:root[data-style="dossier"] .btn:hover,
+:root[data-style="dossier"] .btn:focus-visible {
+  background: transparent;
+  color: var(--brand);
+  padding-inline: 0;
+}
+:root[data-style="dossier"] .btn svg { width: 0.9em; height: 0.9em; }
+
+/* 2. The first screen ==================================================== */
+
+:root[data-style="dossier"] .eyebrow {
+  font-family: var(--f-ui);
+  font-style: italic;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-muted);
+}
+:root[data-style="dossier"] .status-dot { display: none; }
+:root[data-style="dossier"] .hero__name {
+  font-size: clamp(2.9rem, 6.4vw, 5.2rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+:root[data-style="dossier"] .hero__role {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: clamp(1.1rem, 1.9vw, 1.4rem);
+  color: var(--ink-muted);
+}
+:root[data-style="dossier"] .hero__role .sep { color: var(--rule); }
+:root[data-style="dossier"] .hero__blurb { font-size: 1.12rem; color: var(--ink); max-width: 33rem; }
+:root[data-style="dossier"] .hero__actions { gap: 1.8rem; margin-top: 1.6rem; }
+
+:root[data-style="dossier"] .portrait__frame { box-shadow: none; border: 0; }
+:root[data-style="dossier"] .portrait__frame img { filter: grayscale(1) contrast(1.06); }
+:root[data-style="dossier"] .portrait:hover .portrait__frame { box-shadow: none; }
+
+/* 3. The rail: the forty-five second read, set to be read ================ */
+
+:root[data-style="dossier"] .dsr { background: var(--rail-bg); font-family: var(--f-text); }
+:root[data-style="dossier"] .dsr__name {
+  font-family: var(--f-display);
+  font-size: 1.7rem;
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+:root[data-style="dossier"] .dsr__role {
+  font-family: var(--f-text);
+  font-style: italic;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: var(--ink-muted);
+}
+:root[data-style="dossier"] .dsr__facts dt {
+  font-family: var(--f-text);
+  font-style: italic;
+  font-size: 0.84rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-faint);
+}
+:root[data-style="dossier"] .dsr__facts dd { font-size: 0.96rem; line-height: 1.45; color: var(--ink); }
+:root[data-style="dossier"] .dsr__cv,
+:root[data-style="dossier"] .dsr__mail {
+  font-family: var(--f-text);
+  font-size: 0.98rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--brand);
+  border-bottom: 1px solid currentColor;
+}
+:root[data-style="dossier"] .dsr__cv:hover,
+:root[data-style="dossier"] .dsr__mail:hover { background: transparent; color: var(--brand-strong); }
+
+/* The rail already states these; About does not need to state them twice. */
+:root[data-style="dossier"] body:has(.dsr) .about__side { display: none; }
+
+/* 4. Sections ============================================================ */
+
+/* No spaced-caps label over every heading. The heading is enough. */
+:root[data-style="dossier"] .section__label { display: none; }
+:root[data-style="dossier"] .section__title {
+  font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+:root[data-style="dossier"] .section__intro {
+  font-family: var(--f-text);
+  font-style: italic;
+  font-size: 1.08rem;
+  color: var(--ink-muted);
+}
+
+:root[data-style="dossier"] .systems__tab {
+  font-family: var(--f-ui);
+  font-size: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root[data-style="dossier"] .systems__tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+:root[data-style="dossier"] .system__title { font-size: clamp(1.45rem, 2.6vw, 1.9rem); }
+
+/* The wall label under each plate. */
+:root[data-style="dossier"] .ap-meta { font-family: var(--f-mono); font-size: 0.74rem; color: var(--ink-faint); }
+:root[data-style="dossier"] .ap-meta__state { color: var(--ink-muted); }
+:root[data-style="dossier"] .routing__constraints span { font-family: var(--f-mono); font-size: 0.74rem; }
+:root[data-style="dossier"] .runner { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+
+/* 5. Experience: a chronology, with the full record folded ============== */
+
+:root[data-style="dossier"] .role__title { font-size: clamp(1.35rem, 2.4vw, 1.7rem); }
+:root[data-style="dossier"] .role__org,
+:root[data-style="dossier"] .role__dates {
+  font-family: var(--f-text);
+  font-style: italic;
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-muted);
+}
+:root[data-style="dossier"] .role__list li { font-size: 1.02rem; }
+:root[data-style="dossier"] .role__list li::before {
+  background: var(--ink);
+  width: 0.55em;
+  height: 1px;
+  top: 0.85em;
+}
+:root[data-style="dossier"] .role__foot {
+  margin: 0.4rem 0 0;
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+:root[data-style="dossier"] .role__more { margin-top: 0.9rem; }
+:root[data-style="dossier"] .role__more > summary {
+  cursor: pointer;
+  width: max-content;
+  font-family: var(--f-text);
+  font-size: 0.98rem;
+  color: var(--brand);
+  border-bottom: 1px solid currentColor;
+  list-style: none;
+}
+:root[data-style="dossier"] .role__more > summary::-webkit-details-marker { display: none; }
+:root[data-style="dossier"] .role__more > summary::after { content: " (open)"; color: var(--ink-faint); }
+:root[data-style="dossier"] .role__more[open] > summary::after { content: " (close)"; }
+:root[data-style="dossier"] .role__more > .role__list { margin-top: 1rem; }
+:root[data-style="dossier"] .role__more .role__list li { font-size: 0.97rem; color: var(--ink-muted); }
+
+/* 6. Work, toolkit, education, contact ================================== */
+
+:root[data-style="dossier"] .card__title { font-size: clamp(1.3rem, 2.3vw, 1.6rem); }
+:root[data-style="dossier"] .tag,
+:root[data-style="dossier"] .pill {
+  font-family: var(--f-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-faint);
+}
+:root[data-style="dossier"] .card__kicker {
+  font-family: var(--f-text);
+  font-style: italic;
+  font-size: 0.92rem;
+  letter-spacing: 0;
+  text-transform: none;
+  background: transparent;
+  color: var(--ink-muted);
+  padding: 0;
+}
+:root[data-style="dossier"] .skill-group h3,
+:root[data-style="dossier"] .fact dt {
+  font-family: var(--f-text);
+  font-style: italic;
+  font-size: 0.98rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-muted);
+}
+:root[data-style="dossier"] .contact__title { font-size: clamp(2.2rem, 4.6vw, 3.4rem); }
+
+:root[data-style="dossier"] .site-footer {
+  font-family: var(--f-text);
+  font-size: 0.92rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-muted);
+}
+:root[data-style="dossier"] .footer__archive { color: var(--ink-muted); text-decoration: underline; text-underline-offset: 0.2em; }
+:root[data-style="dossier"] .footer__archive:hover { color: var(--brand); }
+
+:root[data-style="dossier"] :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+/* 7. Corrections after the first look =================================== */
+
+/* The pull quote at the head of each system: set apart by the italic and the
+   size, not by a coloured bar down its side. */
+:root[data-style="dossier"] .system__lede {
+  border-left: 0;
+  padding-left: 0;
+  font-weight: 400;
+  font-size: clamp(1.15rem, 1.8vw, 1.32rem);
+  line-height: 1.45;
+  max-width: 44rem;
+}
+
+/* The photograph carries the first screen, so it gets the room to. */
+:root[data-style="dossier"] .hero__grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 19rem);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+:root[data-style="dossier"] .hero__term { white-space: nowrap; }
+
+/* The notes under each system were 0.56rem (about 9px). */
+:root[data-style="dossier"] .figure-note,
+:root[data-style="dossier"] .blackboard__caption {
+  font-size: 0.78rem;
+  line-height: 1.6;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Pages without the rail keep the name in the masthead: as type, no tile. */
+:root[data-style="dossier"] .brand__mark { display: none; }
+:root[data-style="dossier"] .brand {
+  font-family: var(--f-display);
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+@media (max-width: 62rem) {
+  :root[data-style="dossier"] .hero__grid { grid-template-columns: minmax(0, 1fr); }
+  :root[data-style="dossier"] .portrait { width: min(100%, 22rem); }
+}
+@media (max-width: 40rem) {
+  :root[data-style="dossier"] .hero__actions .btn { flex: 0 0 auto; justify-content: flex-start; }
+}

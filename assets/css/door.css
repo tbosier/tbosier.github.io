@@ -136,7 +136,7 @@ html[data-stage] { overflow: hidden; }
   -webkit-overflow-scrolling: touch;
   background: #05060a;
   color: #c7ccd3;
-  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
   font-size: clamp(0.72rem, 1.6vw, 0.92rem);
   font-weight: 400;
   line-height: 1.65;
@@ -155,7 +155,7 @@ html[data-stage="leaving"] .tty { opacity: 1; }
 .tty__out { display: block; }
 
 .tty__line { display: block; }
-.tty__line--dim  { color: #6c7683; }
+.tty__line--dim  { color: #8a94a1; }
 .tty__line--warn { color: #d4b25a; }
 .tty__line--ok   { color: #8fae86; }
 .tty__line--bad  { color: #c88b7a; }
@@ -224,7 +224,7 @@ html[data-stage="leaving"] .tty { opacity: 1; }
   letter-spacing: 0.04em;
 }
 .tty__skip button:hover { color: #f6f8fa; }
-.tty__skip button:focus-visible { outline: 2px solid #d4b25a; outline-offset: 2px; }
+.tty__skip button:focus-visible { outline: 2px solid #93abff; outline-offset: 2px; }
 
 /* The clickable answer shares the skip's place once the skip is gone. */
 .tty__answer button { margin-right: 1.4rem; font-size: 1.05em; }

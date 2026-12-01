@@ -17,12 +17,13 @@
 <meta property="og:image" content="https://tbosier.github.io/assets/images/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Taylor Bosier, Lead Data Scientist, beside a photograph of him raising a camera.">
+<meta name="twitter:image:alt" content="Taylor Bosier, Lead Data Scientist, beside a photograph of him raising a camera.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Taylor Bosier, Lead Data Scientist">
 <meta name="twitter:description" content="Production machine learning, Bayesian inference, and optimization for pricing, forecasting, and decision automation.">
 <meta name="twitter:image" content="https://tbosier.github.io/assets/images/og-image.png">
-<meta name="theme-color" content="#f5f9fd" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#08151f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#eeede9">
 
 <!-- Icons -->
 <link rel="icon" href="assets/images/favicon.ico" sizes="any">
@@ -34,10 +35,11 @@
 <!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..700;1,6..72,200..700&family=Spectral:ital,wght@0,200;0,300;0,400;0,500;0,600;1,200;1,300;1,400&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&amp;family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
 
 <link rel="stylesheet" href="assets/css/styles.css">
 <link rel="stylesheet" href="assets/css/style-dossier.css">
+<link rel="stylesheet" href="assets/css/style-catalogue.css">
 <link rel="stylesheet" href="assets/css/door.css">
 
 <!-- Set the theme before first paint so there is no flash of the wrong colors. -->
@@ -52,14 +54,9 @@
   setTimeout(function () {
     if (root.getAttribute("data-booted") !== "1") root.classList.remove("js");
   }, 2500);
-  try {
-    var stored = localStorage.getItem("theme");
-    var dark = stored ? stored === "dark"
-                      : window.matchMedia("(prefers-color-scheme: dark)").matches;
-    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
-  } catch (e) {
-    document.documentElement.setAttribute("data-theme", "light");
-  }
+  /* One ground, paper. The site no longer follows the OS into a dark theme,
+     and a theme stored by an earlier visit is ignored. */
+  document.documentElement.setAttribute("data-theme", "light");
 })();
 </script>
 
@@ -69,7 +66,7 @@
   "@type": "Person",
   "name": "Taylor Bosier",
   "url": "https://tbosier.github.io/",
-  "image": "https://tbosier.github.io/assets/images/personal2.jpg",
+  "image": "https://tbosier.github.io/assets/images/taylor-camera.jpg",
   "jobTitle": "Lead Data Scientist",
   "email": "mailto:bosier83@gmail.com",
   "worksFor": { "@type": "Organization", "name": "Stryker" },
@@ -110,16 +107,6 @@
         </a>
       </nav>
 
-      <div class="era" data-era role="group" aria-label="Site version">
-        <button class="era__btn" type="button" data-era-set="pre" aria-pressed="false">Pre-AI</button>
-        <button class="era__btn" type="button" data-era-set="post" aria-pressed="true">Post-AI</button>
-      </div>
-
-      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-      </button>
-
       <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle menu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>
@@ -143,7 +130,7 @@
         <h1 class="hero__name rise" style="--rise-delay:160ms">Taylor Bosier</h1>
 
         <p class="hero__role rise" style="--rise-delay:240ms">
-          Machine Learning <span class="sep">/</span> Bayesian Inference <span class="sep">/</span> Optimization
+          <span class="hero__term">Machine learning</span> <span class="sep">/</span> <span class="hero__term">Bayesian inference</span> <span class="sep">/</span> <span class="hero__term">Optimization</span>
         </p>
 
         <p class="hero__blurb rise" style="--rise-delay:320ms">
@@ -153,7 +140,7 @@
         </p>
 
         <div class="hero__actions rise" style="--rise-delay:400ms">
-          <a class="btn btn--primary" href="assets/resume/tbosier_resume2.pdf" target="_blank" rel="noopener">
+          <a class="btn btn--primary" href="assets/resume/tbosier_resume2.pdf" download>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg>
             Download résumé
           </a>
@@ -166,32 +153,12 @@
 
       <div class="portrait rise" style="--rise-delay:300ms">
         <div class="portrait__frame">
-          <img src="assets/images/personal2.jpg" alt="Portrait of Taylor Bosier" width="1066" height="1600" fetchpriority="high">
-        </div>
-        <div class="portrait__badge">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>
-          MS Mathematics
+          <img src="assets/images/taylor-camera.jpg" alt="Taylor Bosier raising a camera to his eye" width="1179" height="1619" fetchpriority="high">
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================================================ Metrics ========== -->
-  <section class="metrics" aria-label="Career highlights">
-    <div class="metric">
-      <span class="metric__value" data-count="7" data-suffix="+">7+</span>
-      <span class="metric__label">years turning models into operational decisions</span>
-    </div>
-    <div class="metric">
-      <span class="metric__value" data-count="85" data-suffix="%">85%</span>
-      <span class="metric__label">planned drivers at one terminal, up from 20%</span>
-    </div>
-    <div class="metric">
-      <span class="metric__value" data-count="53" data-suffix="%">53%</span>
-      <span class="metric__label">lower total forecast error over 12 months than the run rate, in backtests</span>
-    </div>
-
-  </section>
 
   <!-- ================================================ Routing ========== -->
   <section class="section section--bordered" id="routing">
@@ -695,41 +662,56 @@
           </div>
           <p class="role__org">Stryker <span class="place">· Remote</span></p>
           <ul class="role__list">
-            <li>Built a <strong>Bayesian rebate cash forecast</strong>: a seasonal local-level model with a 12-month seasonal state for each business unit, sampled by MCMC with rustmc, my open-source library, and refit nightly. Each forecast is split to program rows so every filtered view still adds up to the total. It runs on the development platform as a proof of concept.</li>
-            <li><strong>Backtested it on 14 monthly forecast dates.</strong> At the total level its weighted error (WAPE) was 44% lower than the run-rate method finance used over months 1 to 3, and 53% lower over months 1 to 12. By business unit it was 35% and 46% lower. The limits I'd raise first: each business unit is fit on its own, and the program split isn't modeled.</li>
-            <li>Added <strong>95% highest-density intervals</strong> to every filtered view and a <strong>probability calculator</strong> ("what are the odds we pay at least X in the next 1, 3, 6 or 12 months?") that keeps each simulated path's months together. On held-out dates, answers given at 90%+ confidence came true 98% of the time for the total and business units, but only 64 to 70% for single programs, and business-unit interval coverage was about 81% out of sample.</li>
-            <li>Built a <strong>hierarchical PyMC model</strong> (Student-t likelihood, partially pooled intercepts and slopes, shared Fourier seasonality) that sits behind a frozen backtest release gate. Version 5 failed the gate, so new runs stay switched off.</li>
-            <li>Built a <strong>price-volume-mix web app</strong> that splits revenue change between contract years (before signing against year 1, year 1 against year 2 and so on) into price, volume, mix, new, lost and credits, with mix as the residual so the legs add up exactly. Re-running the stored analyses took cases where growth was misread as a decline to zero. It's descriptive analytics, still a proof of concept.</li>
-            <li>Moved the <strong>price index</strong> from a legacy Shiny app into the production platform, querying the source tables directly, and fixed the scope cards to show net spend with credits, with a test that net equals total plus adjustments. Colleagues built the percentile rank it uses today.</li>
-            <li>Built an <strong>LLM evaluation harness</strong>, in production, that rebuilds each production prompt from production code, re-runs production, sends identical messages to candidate models, and scores them all against analyst-verified answers (exact match, then a blind LLM judge for free text). In a 10-contract pilot the best candidate scored 24 percentage points above the model in use at about 19% lower cost per contract. <strong>Shadow mode</strong> runs a candidate beside production without touching production data.</li>
-            <li>Built a proof-of-concept <strong>LLM rebate payment audit</strong>: a small model screens contracts, a larger one reads the rebate terms into a strict schema, each program's scope becomes a sales filter, and deterministic code prices the rebate and compares it to what was paid. Switching the reader model cut cost 78% and run time 71%, with hand-check accuracy about steady. It's a small pilot: only a handful of contracts could be fully priced.</li>
-            <li>Built <strong>semantic contract search</strong> on Databricks Vector Search and a <strong>contract chat</strong> that answers with exact quotes linked to highlighted PDF pages, both in production. Colleagues built the search card UI and the text-to-SQL assistant, and later rebuilt the vector index pipeline.</li>
-            <li><strong>Profiled a proof-of-concept contract analytics page</strong> before changing it. Every query opened its own connection, ran one after another and skipped the warehouse cache. Pooling, running independent queries in parallel and making them cacheable cut connections per page from 115 to 4 and total endpoint time 4.8x. Serving the main verdict from nightly precomputed tables took it from 9.8s to 0.6s, behind a nightly gate that compares stored to live field by field. Timings are from a laptop over VPN.</li>
-            <li>Rewrote the <strong>rebate run-rate projection in Rust</strong> as an in-process Python extension (PyO3, Arrow) by directing AI coding agents: 127.5 ms to 1.31 ms per run, with 60 tests that require bit-identical output. The saving is about 130 ms a click, and caching could get most of it.</li>
-            <li>Built a <strong>customer matching engine</strong> for GPO roster files: TF-IDF blocking, about 30 pairwise features scored with a Fellegi-Sunter model, and a review screen. On legacy mappings, when it proposes a single contract the match is right 93% of the time. Facility-match precision isn't measured yet and the match worker isn't deployed. A Rust n-gram index, written by directing AI coding agents and still on a preview branch, took blocking of a 20,000-row file from 126 s to about 2 s with identical scores.</li>
-            <li>Built proof-of-concept <strong>customer segmentation</strong>: separate clustering models for four customer types, with segment counts chosen on silhouette, bootstrap stability and segment size. For CMS surgery centers, adding a robot-install flag produced a segment where nearly every center has a robot, while 93% of centers kept their earlier segment. A data engineer wrote the feature query.</li>
-            <li>Built a <strong>Bayesian hierarchical model</strong> of sales rep productivity for the surgery-center rep investment case, and sized a <strong>dispute-prevention review queue</strong> at a 3.8x base return (0.6x in the low case).</li>
-            <li>Kept the <strong>deductions app</strong> running in production: traced and fixed a silent outage of the nightly job, added <strong>Postgres advisory-lock leader election</strong> so exactly one worker runs it, and saved each sheet with its log row in one transaction so a failed run can't apply paybacks twice. Built the platform's <strong>shared job scheduler</strong>, with hard timeouts, a retry and failure emails.</li>
-            <li>Since January 2025, merged 333 PRs (161 into main) across three codebases in Python, FastAPI, Next.js/TypeScript, PostgreSQL and Docker. The TypeScript and Rust were written by directing <strong>AI coding agents</strong> through written specs and stacked PRs. Reviewed 113 of my colleagues' PRs, and mentor a senior data scientist and developers.</li>
+            <li>Built a <strong>Bayesian rebate cash forecast</strong>, sampled by MCMC with rustmc, my open-source library. In backtests its total-level weighted error was 44% lower than the run-rate method finance used over the next quarter, and 53% lower over the next year.</li>
+            <li>Built an <strong>LLM evaluation harness</strong>, in production, that scores candidate models against analyst-verified contract answers. In a 10-contract pilot the best candidate scored 24 percentage points above the model in use.</li>
+            <li>Built a <strong>price-volume-mix web app</strong> that splits contract revenue change into price, volume, mix, new, lost and credits.</li>
+            <li>Rewrote the <strong>rebate run-rate projection in Rust</strong>, by directing AI coding agents: 127.5 ms to 1.31 ms per run, with bit-identical output.</li>
           </ul>
-          <p class="role__note"><strong>What is in production and what isn't.</strong> In production: the LLM evaluation harness, contract search and chat, the price index, the deductions app and the shared job scheduler. Proofs of concept on the development platform: the Bayesian forecast and its intervals, the hierarchical model, the price-volume-mix app, segmentation and the payment audit. The Rust projection is merged to main, but I haven't confirmed it is in the deployed image. Model numbers come from backtests and small pilots. Still open: usage numbers for any of it, and the deduction agents, which are designed and through security review but not yet deployed.</p>
+          <p class="role__foot">The evaluation harness is in production. The forecast and the price-volume-mix app are proofs of concept, and the Rust projection is merged but not yet confirmed in the deployed build.</p>
+          <details class="role__more">
+            <summary>The full Stryker record</summary>
+            <ul class="role__list">
+              <li>Built a <strong>Bayesian rebate cash forecast</strong>: a seasonal local-level model with a 12-month seasonal state for each business unit, sampled by MCMC with rustmc, my open-source library, and refit nightly. Each forecast is split to program rows so every filtered view still adds up to the total. It runs on the development platform as a proof of concept.</li>
+              <li><strong>Backtested it on 14 monthly forecast dates.</strong> At the total level its weighted error (WAPE) was 44% lower than the run-rate method finance used over months 1 to 3, and 53% lower over months 1 to 12. By business unit it was 35% and 46% lower. The limits I'd raise first: each business unit is fit on its own, and the program split isn't modeled.</li>
+              <li>Added <strong>95% highest-density intervals</strong> to every filtered view and a <strong>probability calculator</strong> ("what are the odds we pay at least X in the next 1, 3, 6 or 12 months?") that keeps each simulated path's months together. On held-out dates, answers given at 90%+ confidence came true 98% of the time for the total and business units, but only 64 to 70% for single programs, and business-unit interval coverage was about 81% out of sample.</li>
+              <li>Built a <strong>hierarchical PyMC model</strong> (Student-t likelihood, partially pooled intercepts and slopes, shared Fourier seasonality) that sits behind a frozen backtest release gate. Version 5 failed the gate, so new runs stay switched off.</li>
+              <li>Built a <strong>price-volume-mix web app</strong> that splits revenue change between contract years (before signing against year 1, year 1 against year 2 and so on) into price, volume, mix, new, lost and credits, with mix as the residual so the legs add up exactly. Re-running the stored analyses took cases where growth was misread as a decline to zero. It's descriptive analytics, still a proof of concept.</li>
+              <li>Moved the <strong>price index</strong> from a legacy Shiny app into the production platform, querying the source tables directly, and fixed the scope cards to show net spend with credits, with a test that net equals total plus adjustments. Colleagues built the percentile rank it uses today.</li>
+              <li>Built an <strong>LLM evaluation harness</strong>, in production, that rebuilds each production prompt from production code, re-runs production, sends identical messages to candidate models, and scores them all against analyst-verified answers (exact match, then a blind LLM judge for free text). In a 10-contract pilot the best candidate scored 24 percentage points above the model in use at about 19% lower cost per contract. <strong>Shadow mode</strong> runs a candidate beside production without touching production data.</li>
+              <li>Built a proof-of-concept <strong>LLM rebate payment audit</strong>: a small model screens contracts, a larger one reads the rebate terms into a strict schema, each program's scope becomes a sales filter, and deterministic code prices the rebate and compares it to what was paid. Switching the reader model cut cost 78% and run time 71%, with hand-check accuracy about steady. It's a small pilot: only a handful of contracts could be fully priced.</li>
+              <li>Built <strong>semantic contract search</strong> on Databricks Vector Search and a <strong>contract chat</strong> that answers with exact quotes linked to highlighted PDF pages, both in production. Colleagues built the search card UI and the text-to-SQL assistant, and later rebuilt the vector index pipeline.</li>
+              <li><strong>Profiled a proof-of-concept contract analytics page</strong> before changing it. Every query opened its own connection, ran one after another and skipped the warehouse cache. Pooling, running independent queries in parallel and making them cacheable cut connections per page from 115 to 4 and total endpoint time 4.8x. Serving the main verdict from nightly precomputed tables took it from 9.8s to 0.6s, behind a nightly gate that compares stored to live field by field. Timings are from a laptop over VPN.</li>
+              <li>Rewrote the <strong>rebate run-rate projection in Rust</strong> as an in-process Python extension (PyO3, Arrow) by directing AI coding agents: 127.5 ms to 1.31 ms per run, with 60 tests that require bit-identical output. The saving is about 130 ms a click, and caching could get most of it.</li>
+              <li>Built a <strong>customer matching engine</strong> for GPO roster files: TF-IDF blocking, about 30 pairwise features scored with a Fellegi-Sunter model, and a review screen. On legacy mappings, when it proposes a single contract the match is right 93% of the time. Facility-match precision isn't measured yet and the match worker isn't deployed. A Rust n-gram index, written by directing AI coding agents and still on a preview branch, took blocking of a 20,000-row file from 126 s to about 2 s with identical scores.</li>
+              <li>Built proof-of-concept <strong>customer segmentation</strong>: separate clustering models for four customer types, with segment counts chosen on silhouette, bootstrap stability and segment size. For CMS surgery centers, adding a robot-install flag produced a segment where nearly every center has a robot, while 93% of centers kept their earlier segment. A data engineer wrote the feature query.</li>
+              <li>Built a <strong>Bayesian hierarchical model</strong> of sales rep productivity for the surgery-center rep investment case, and sized a <strong>dispute-prevention review queue</strong> at a 3.8x base return (0.6x in the low case).</li>
+              <li>Kept the <strong>deductions app</strong> running in production: traced and fixed a silent outage of the nightly job, added <strong>Postgres advisory-lock leader election</strong> so exactly one worker runs it, and saved each sheet with its log row in one transaction so a failed run can't apply paybacks twice. Built the platform's <strong>shared job scheduler</strong>, with hard timeouts, a retry and failure emails.</li>
+              <li>Since January 2025, merged 333 PRs (161 into main) across three codebases in Python, FastAPI, Next.js/TypeScript, PostgreSQL and Docker. The TypeScript and Rust were written by directing <strong>AI coding agents</strong> through written specs and stacked PRs. Reviewed 113 of my colleagues' PRs, and mentor a senior data scientist and developers.</li>
+            </ul>
+            <p class="role__note"><strong>What is in production and what isn't.</strong> In production: the LLM evaluation harness, contract search and chat, the price index, the deductions app and the shared job scheduler. Proofs of concept on the development platform: the Bayesian forecast and its intervals, the hierarchical model, the price-volume-mix app, segmentation and the payment audit. The Rust projection is merged to main, but I haven't confirmed it is in the deployed image. Model numbers come from backtests and small pilots. Still open: usage numbers for any of it, and the deduction agents, which are designed and through security review but not yet deployed.</p>
+          </details>
         </article>
 
         <article class="role reveal">
           <div class="role__head">
-            <h3 class="role__title">Data Scientist II</h3>
+            <h3 class="role__title">Data Scientist I and II</h3>
             <span class="role__dates">Sep 2021 – Aug 2024</span>
           </div>
           <p class="role__org">Knight-Swift Transportation <span class="place">· Phoenix, AZ</span></p>
           <ul class="role__list">
-            <li>Promoted to Data Scientist II in September 2023.</li>
             <li>Re-architected and deployed a <strong>scheduling optimization model in Gurobi</strong>, improving on-time delivery and network design; planned drivers at one terminal rose from 20% to 85%.</li>
             <li>Ran a <strong>Bayesian Poisson-Gamma study</strong> quantifying the safety impact of lane-keeping sensors. It was the evidence behind a multimillion-dollar fleet hardware decision.</li>
-            <li>Rebuilt a <strong>driver retention model</strong>, taking F1 from 0.20 to 0.40 on the churn class. The rebuilt model fed the retention program that ran alongside a 12% drop in turnover; the model is one input to that number, not a measured causal effect.</li>
             <li>Built a <strong>frequency-severity model</strong> of fleet loss exposure that set the retention and limit structure for the annual insurance placement.</li>
-            <li>Designed an early-warning detection model surfacing 40+ drivers a week for safety remediation, and built ML models to optimize pricing strategy.</li>
-            <li>Explored reinforcement learning approaches to schedule planning.</li>
           </ul>
+          <details class="role__more">
+            <summary>The full Knight-Swift record</summary>
+            <ul class="role__list">
+              <li>Promoted to Data Scientist II in September 2023.</li>
+              <li>Rebuilt a <strong>driver retention model</strong>, taking F1 from 0.20 to 0.40 on the churn class. The rebuilt model fed the retention program that ran alongside a 12% drop in turnover; the model is one input to that number, not a measured causal effect.</li>
+              <li>Designed an early-warning detection model surfacing 40+ drivers a week for safety remediation, and built ML models to optimize pricing strategy.</li>
+              <li>Explored reinforcement learning approaches to schedule planning.</li>
+            </ul>
+          </details>
         </article>
 
         <article class="role reveal">
@@ -741,9 +723,14 @@
           <ul class="role__list">
             <li>Determined optimal warehouse locations through <strong>k-means clustering</strong> and statistical analysis, cutting inventory costs and stockouts.</li>
             <li>Forecast inventory demand with <strong>Prophet</strong>, lowering holding costs and space requirements.</li>
-            <li>Improved warehouse pick speeds by restructuring layout with an <strong>apriori model</strong> and aisle-traveling heuristics.</li>
-            <li>Deployed a <strong>safety stock algorithm</strong> to set offsite inventory levels, reducing physical space and purchase costs.</li>
           </ul>
+          <details class="role__more">
+            <summary>The full Chain Link record</summary>
+            <ul class="role__list">
+              <li>Improved warehouse pick speeds by restructuring layout with an <strong>apriori model</strong> and aisle-traveling heuristics.</li>
+              <li>Deployed a <strong>safety stock algorithm</strong> to set offsite inventory levels, reducing physical space and purchase costs.</li>
+            </ul>
+          </details>
         </article>
 
       </div>
@@ -969,7 +956,7 @@
 <!-- ===================================================== Footer ======== -->
 <footer class="site-footer">
   <div class="container">
-    <p>&copy; <span data-year>2026</span> Taylor Bosier</p>
+    <p>&copy; <span data-year>2026</span> Taylor Bosier. <a class="footer__archive" href="pre-ai/index.html">The site as it was in May 2025</a>.</p>
     <div class="social">
       <a href="https://www.linkedin.com/in/taylorbosier" target="_blank" rel="noopener" aria-label="LinkedIn">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.75-1.95 4 0 4.4 2.5 4.4 5.9V21h-4v-5.5c0-1.3-.02-3-1.9-3s-2.2 1.4-2.2 2.9V21H9z"/></svg>
@@ -984,21 +971,6 @@
   </div>
 </footer>
 
-<div class="era-view" data-era-view hidden>
-  <div class="era-view__bar">
-    <p>
-      <strong>This is the site as it stood in May 2025.</strong>
-      Four pages, 81 lines of CSS, and a placeholder that still said
-      &ldquo;Your biography or details go here&rdquo;. The gap between that and
-      what you just closed is one weekend and a coding agent.
-    </p>
-    <button class="btn btn--primary btn--sm" type="button" data-era-close>
-      Back to now
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-    </button>
-  </div>
-  <iframe class="era-view__frame" title="The previous version of this site" data-era-frame src="about:blank"></iframe>
-</div>
 
 <button class="icon-btn to-top" type="button" aria-label="Back to top">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg>
