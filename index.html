@@ -134,9 +134,10 @@
         </p>
 
         <p class="hero__blurb rise" style="--rise-delay:320ms">
-          I build models that make operational decisions, and the systems that run
-          them. Seven years of it, in warehousing, then freight, now medical devices.
-          Below is one of them, committing a fleet before demand is known.
+          I forecast what is uncertain, then turn the forecast into a decision someone
+          has to commit to, and I build the systems that run it. Seven years of it, in
+          warehousing, then freight, now medical devices. The four studies below run on
+          invented data, live in your browser.
         </p>
 
         <div class="hero__actions rise" style="--rise-delay:400ms">
@@ -165,28 +166,106 @@
     <div class="container">
       <header class="section__head reveal">
         <p class="section__label">Decision systems</p>
-        <h2 class="section__title">Six systems, four of them solving live</h2>
+        <h2 class="section__title">Forecast the range, then commit to a number</h2>
         <p class="section__intro">
-          The kinds of systems I build. <strong>Capacity</strong>, <strong>Pricing</strong>,
-          <strong>Dispatch</strong> and <strong>Forecast</strong> solve in your browser, live.
-          Every number in those readouts comes off the solution on screen.
-          <strong>Agents</strong> and <strong>Contracts</strong> are drawn walkthroughs: their
-          cases, customers and figures are invented. Each panel opens on its answer. Press play
-          to watch it get there.
+          Most of my work is one move. Forecast what is uncertain as a range, then turn the range
+          into a decision someone has to make before the uncertainty clears.
+          <strong>Forecast</strong> builds that range for a year of rebate cash and picks the
+          amount to hold. <strong>Capacity</strong> commits a fleet against nine lanes of
+          uncertain demand. <strong>Pricing</strong> quotes a thin lane by how much of its own
+          history it has earned. <strong>Dispatch</strong> is the operations end, routing trucks
+          once the orders are known. All four solve in your browser on invented data, and every
+          number in a readout comes off the solution on screen. Each panel opens on its answer.
+          Press play to watch it get there.
         </p>
       </header>
 
       <div class="systems" data-systems>
         <div class="systems__tabs" role="tablist" aria-label="Decision systems">
-          <button class="systems__tab" type="button" role="tab" id="tab-capacity" aria-controls="panel-capacity" data-system="capacity" aria-selected="true">Capacity</button>
+          <button class="systems__tab" type="button" role="tab" id="tab-forecast" aria-controls="panel-forecast" data-system="forecast" aria-selected="true">Forecast</button>
+          <button class="systems__tab" type="button" role="tab" id="tab-capacity" aria-controls="panel-capacity" data-system="capacity" aria-selected="false" tabindex="-1">Capacity</button>
           <button class="systems__tab" type="button" role="tab" id="tab-pricing" aria-controls="panel-pricing" data-system="pricing" aria-selected="false" tabindex="-1">Pricing</button>
           <button class="systems__tab" type="button" role="tab" id="tab-dispatch" aria-controls="panel-dispatch" data-system="dispatch" aria-selected="false" tabindex="-1">Dispatch</button>
-          <button class="systems__tab" type="button" role="tab" id="tab-forecast" aria-controls="panel-forecast" data-system="forecast" aria-selected="false" tabindex="-1">Forecast</button>
-          <button class="systems__tab" type="button" role="tab" id="tab-agents" aria-controls="panel-agents" data-system="agents" aria-selected="false" tabindex="-1">Agents</button>
-          <button class="systems__tab" type="button" role="tab" id="tab-contracts" aria-controls="panel-contracts" data-system="contracts" aria-selected="false" tabindex="-1">Contracts</button>
         </div>
 
-      <div class="systems__panel" id="panel-capacity" role="tabpanel" aria-labelledby="tab-capacity" data-system-panel="capacity">
+      <div class="systems__panel" id="panel-forecast" role="tabpanel" tabindex="0" aria-labelledby="tab-forecast" data-system-panel="forecast">
+        <h3 class="system__title">Forecast: a year of rebate cash, as a range</h3>
+        <p class="system__lede">Finance has to set cash aside for rebates before anyone knows what the year will owe. The run rate, the last three months averaged and carried forward, ignores the calendar, and a single number hides how wrong it could be. What the decision needs is a range, and a rule for picking the number to hold from inside it.</p>
+        <p class="system__note">
+          A structural time series model in state space form: a level that drifts upward, a
+          seasonal shape that can change, and noise, run through a Kalman filter. How fast the
+          level and the season may move, relative to the noise, is chosen by maximum likelihood
+          over a grid, and the noise variance has a closed form. The model is also refit at
+          thirteen cutoffs and scored on the months it did not see, against the run rate and a
+          seasonal naive forecast, last year's month moved up by the year's growth. Given the same variances, its forecasts match statsmodels'
+          UnobservedComponents to rounding. The series is invented. The model is a smaller cousin
+          of the rebate forecast in my work below, a proof of concept that is Bayesian and sampled
+          with rustmc. This one is fitted by maximum likelihood so it can run in your browser, and
+          its intervals treat the fitted variances as known, so they leave out the uncertainty in
+          those estimates.
+        </p>
+
+      <div class="routing reveal reveal--scale" data-forecast>
+        <div class="routing__board">
+          <div class="routing__pane">
+            <canvas class="forecast__canvas" width="960" height="540" role="img" aria-label="Forecast study on an invented series: five years of monthly rebate cash, rising over time, with spikes at each quarter end. A fitted level line with its interval runs through the middle of it. The vertical axis starts above zero. The model is then backtested at thirteen cutoffs against a run rate and a seasonal naive forecast. Finally the next twelve months are drawn as a forecast line inside a band of monthly 95% intervals, and below the chart the annual total is drawn as a distribution with its expected value, its 95% interval and the 90th percentile marked as the amount to hold. Once the animation finishes, the annual figures and the backtest errors are listed in the readout beside this chart."></canvas>
+          </div>
+          <div class="transport" data-transport="forecast">
+            <button class="transport__btn" type="button" data-t-back aria-label="Back one second">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 19l-7-7 7-7"/><path d="M20 19l-7-7 7-7"/></svg>
+            </button>
+            <button class="transport__btn transport__btn--play" type="button" data-t-play aria-pressed="false" aria-label="Pause">
+              <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg>
+              <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+            </button>
+            <button class="transport__btn" type="button" data-t-fwd aria-label="Forward one second">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5l7 7-7 7"/><path d="M4 5l7 7-7 7"/></svg>
+            </button>
+            <input class="transport__seek" type="range" min="0" max="1000" value="0" step="1" data-t-seek aria-label="Scrub the animation">
+            <span class="transport__time" data-t-time>0.0s</span>
+            <select class="transport__rate" data-t-rate aria-label="Playback speed">
+              <option value="0.25">0.25x</option>
+              <option value="0.5">0.5x</option>
+              <option value="1" selected>1x</option>
+              <option value="1.5">1.5x</option>
+              <option value="2">2x</option>
+              <option value="4">4x</option>
+            </select>
+          </div>
+
+        </div>
+
+        <aside class="routing__side">
+          <ol class="routing__steps">
+            <li data-step="history" aria-current="true"><span>1</span> Five years of history</li>
+            <li data-step="split" aria-current="false"><span>2</span> Separate level from season</li>
+            <li data-step="backtest" aria-current="false"><span>3</span> Backtest against the run rate</li>
+            <li data-step="forecast" aria-current="false"><span>4</span> Forecast the year as a band</li>
+            <li data-step="decide" aria-current="false"><span>5</span> Pick the number to hold</li>
+          </ol>
+
+          <dl class="routing__stats">
+            <div><dt>History</dt><dd data-stat="history">&mdash;</dd></div>
+            <div><dt>Model error</dt><dd data-stat="err">&mdash;</dd></div>
+            <div><dt>Run rate error</dt><dd data-stat="rr">&mdash;</dd></div>
+            <div><dt>Seasonal naive error</dt><dd data-stat="naive">&mdash;</dd></div>
+            <div><dt>Next 12 months</dt><dd data-stat="total">&mdash;</dd></div>
+            <div><dt>95% interval</dt><dd data-stat="interval">&mdash;</dd></div>
+            <div><dt>Hold (90th pct.)</dt><dd data-stat="hold">&mdash;</dd></div>
+          </dl>
+
+          <p class="routing__constraints">
+            <span>Seasonal state space</span>
+            <span>Kalman filter</span>
+            <span>Rolling origin backtest</span>
+          </p>
+
+          <p class="figure-note" data-forecast-caption></p>
+        </aside>
+      </div>
+      </div>
+
+      <div class="systems__panel" id="panel-capacity" role="tabpanel" tabindex="0" aria-labelledby="tab-capacity" data-system-panel="capacity" hidden>
         <h3 class="system__title">Capacity: committing before you know demand</h3>
         <p class="system__lede">Contract volume has to be committed for the quarter before anyone knows what the quarter holds. Commit too little and you buy the rest on the spot market at whatever it costs that week. Commit too much and you pay a shortfall fee on trucks you never used. The fleet is finite, so every load you promise one lane is a load you cannot promise another.</p>
         <p class="system__note">
@@ -256,7 +335,7 @@
       </div>
       </div>
 
-      <div class="systems__panel" id="panel-pricing" role="tabpanel" aria-labelledby="tab-pricing" data-system-panel="pricing" hidden>
+      <div class="systems__panel" id="panel-pricing" role="tabpanel" tabindex="0" aria-labelledby="tab-pricing" data-system-panel="pricing" hidden>
         <h3 class="system__title">Pricing: quoting a lane that barely runs</h3>
         <p class="system__lede">A lane with five loads should not be quoted with the same confidence as a lane with a hundred, but it still needs a price today. The question is how much of the network's rate a thin lane should borrow, and how much of its own history it has earned the right to trust.</p>
         <p class="system__note">
@@ -323,7 +402,7 @@
       </div>
       </div>
 
-      <div class="systems__panel" id="panel-dispatch" role="tabpanel" aria-labelledby="tab-dispatch" data-system-panel="dispatch" hidden>
+      <div class="systems__panel" id="panel-dispatch" role="tabpanel" tabindex="0" aria-labelledby="tab-dispatch" data-system-panel="dispatch" hidden>
         <h3 class="system__title">Dispatch: pickup and delivery routing</h3>
         <p class="system__lede">Eleven orders, four trucks, and nothing can be delivered before it has been picked up. Finding a set of routes that works is easy. Finding a cheap one fast enough that a dispatcher will actually wait for it is the job.</p>
         <p class="system__note">220 candidate routes are built by randomized cheapest insertion under precedence, capacity and range. A greedy pass then covers the orders with the cheapest disjoint set it can build. When the fleet cannot reach all of them, the readout says how many it served. <strong>It is a heuristic: no LP relaxation, no dual bound, no gap.</strong> In production that is what a solver is for. Switch to Data for the instance an operator would receive, or Assignment to see drivers matched to chains of orders.</p>
@@ -429,213 +508,6 @@
 
       </div>
 
-      <div class="systems__panel" id="panel-forecast" role="tabpanel" aria-labelledby="tab-forecast" data-system-panel="forecast" hidden>
-        <h3 class="system__title">Forecast: a year of rebate cash, as a range</h3>
-        <p class="system__lede">Finance has to set cash aside for rebates before anyone knows what the year will owe. The run rate, the last three months averaged and carried forward, ignores the calendar, and a single number hides how wrong it could be. What the decision needs is a range, and a rule for picking the number to hold from inside it.</p>
-        <p class="system__note">
-          A structural time series model in state space form: a level that drifts upward, a
-          seasonal shape that can change, and noise, run through a Kalman filter. How fast the
-          level and the season may move, relative to the noise, is chosen by maximum likelihood
-          over a grid, and the noise variance has a closed form. The model is also refit at
-          thirteen cutoffs and scored on the months it did not see, against the run rate and a
-          seasonal naive forecast, last year's month moved up by the year's growth. Given the same variances, its forecasts match statsmodels'
-          UnobservedComponents to rounding. The series is invented. The model is a smaller cousin
-          of the rebate forecast in my work below, a proof of concept that is Bayesian and sampled
-          with rustmc. This one is fitted by maximum likelihood so it can run in your browser, and
-          its intervals treat the fitted variances as known, so they leave out the uncertainty in
-          those estimates.
-        </p>
-
-      <div class="routing reveal reveal--scale" data-forecast>
-        <div class="routing__board">
-          <div class="routing__pane">
-            <canvas class="forecast__canvas" width="960" height="540" role="img" aria-label="Forecast study on an invented series: five years of monthly rebate cash, rising over time, with spikes at each quarter end. A fitted level line with its interval runs through the middle of it. The vertical axis starts above zero. The model is then backtested at thirteen cutoffs against a run rate and a seasonal naive forecast. Finally the next twelve months are drawn as a forecast line inside a band of monthly 95% intervals, and below the chart the annual total is drawn as a distribution with its expected value, its 95% interval and the 90th percentile marked as the amount to hold. Once the animation finishes, the annual figures and the backtest errors are listed in the readout beside this chart."></canvas>
-          </div>
-          <div class="transport" data-transport="forecast">
-            <button class="transport__btn" type="button" data-t-back aria-label="Back one second">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 19l-7-7 7-7"/><path d="M20 19l-7-7 7-7"/></svg>
-            </button>
-            <button class="transport__btn transport__btn--play" type="button" data-t-play aria-pressed="false" aria-label="Pause">
-              <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg>
-              <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
-            </button>
-            <button class="transport__btn" type="button" data-t-fwd aria-label="Forward one second">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5l7 7-7 7"/><path d="M4 5l7 7-7 7"/></svg>
-            </button>
-            <input class="transport__seek" type="range" min="0" max="1000" value="0" step="1" data-t-seek aria-label="Scrub the animation">
-            <span class="transport__time" data-t-time>0.0s</span>
-            <select class="transport__rate" data-t-rate aria-label="Playback speed">
-              <option value="0.25">0.25x</option>
-              <option value="0.5">0.5x</option>
-              <option value="1" selected>1x</option>
-              <option value="1.5">1.5x</option>
-              <option value="2">2x</option>
-              <option value="4">4x</option>
-            </select>
-          </div>
-
-        </div>
-
-        <aside class="routing__side">
-          <ol class="routing__steps">
-            <li data-step="history" aria-current="true"><span>1</span> Five years of history</li>
-            <li data-step="split" aria-current="false"><span>2</span> Separate level from season</li>
-            <li data-step="backtest" aria-current="false"><span>3</span> Backtest against the run rate</li>
-            <li data-step="forecast" aria-current="false"><span>4</span> Forecast the year as a band</li>
-            <li data-step="decide" aria-current="false"><span>5</span> Pick the number to hold</li>
-          </ol>
-
-          <dl class="routing__stats">
-            <div><dt>History</dt><dd data-stat="history">&mdash;</dd></div>
-            <div><dt>Model error</dt><dd data-stat="err">&mdash;</dd></div>
-            <div><dt>Run rate error</dt><dd data-stat="rr">&mdash;</dd></div>
-            <div><dt>Seasonal naive error</dt><dd data-stat="naive">&mdash;</dd></div>
-            <div><dt>Next 12 months</dt><dd data-stat="total">&mdash;</dd></div>
-            <div><dt>95% interval</dt><dd data-stat="interval">&mdash;</dd></div>
-            <div><dt>Hold (90th pct.)</dt><dd data-stat="hold">&mdash;</dd></div>
-          </dl>
-
-          <p class="routing__constraints">
-            <span>Seasonal state space</span>
-            <span>Kalman filter</span>
-            <span>Rolling origin backtest</span>
-          </p>
-
-          <p class="figure-note" data-forecast-caption></p>
-        </aside>
-      </div>
-      </div>
-
-      <div class="systems__panel" id="panel-agents" role="tabpanel" aria-labelledby="tab-agents" data-system-panel="agents" hidden>
-        <h3 class="system__title">Agents: one deduction case, worked twice</h3>
-        <p class="system__lede">A customer short-pays an invoice and someone has to find out why. Pull the data, check it against the contract, ask whoever knows, write it up. Nearly all of that is looking things up. The part that needs a person is a question or two for a manager.</p>
-        <p class="system__note">On top, an analyst agent works the case. Its first tool call goes to a SQL data agent, which reads a knowledge base on what the data means before it writes the query. The analyst agent then runs its checks as parallel tool calls. When the price will not reconcile, it messages the associate manager on Microsoft Teams through Azure Bot Service, waits for the answer, and writes what it learned to a knowledge base that a vector search index reads, so a later case like this one can look it up. Underneath, a person works the same case by hand: a Power BI report, an export, a workbook, a message and a wait. Then the view pulls back to a whole queue.</p>
-        <p class="system__note system__note--flag"><strong>Drawn, not measured.</strong> This is a drawn walkthrough. The customer, the case, the prices and every elapsed time are invented, and the timings are my guess at the shape of the work. In both panes the manager answers just as fast, and in the queue every case waits on the manager. The queue shows the idea the agents are built on, one agent carrying a queue that takes a team by hand. The agents this is drawn from are designed and through security review but not deployed, so there are no results yet. Read the counts as a picture of that idea, not a measurement.</p>
-
-      <div class="routing reveal reveal--scale" data-agents>
-        <div class="routing__board">
-          <div class="routing__pane">
-            <canvas class="agents__canvas" width="960" height="720" role="img" aria-label="Two panes on one timeline, each with its own invented elapsed clock. Top: an analyst agent takes an invented deduction case, asks a SQL data agent that reads a knowledge base, writes a query and returns the rows, runs four checks in parallel, finds a price mismatch, asks the associate manager on Microsoft Teams, writes what it learned to a knowledge base for later lookups and closes the case. Bottom: a person works the same case through a Power BI export, an Excel workbook and a message to the manager, then waits for the reply. The view then changes to a queue: one agent working many cases at once above eight analysts each working one case at a time, with every case waiting on the manager. Elapsed times and counts are invented and listed in the readout beside this animation."></canvas>
-          </div>
-          <div class="transport" data-transport="agents">
-            <button class="transport__btn" type="button" data-t-back aria-label="Back one second">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 19l-7-7 7-7"/><path d="M20 19l-7-7 7-7"/></svg>
-            </button>
-            <button class="transport__btn transport__btn--play" type="button" data-t-play aria-pressed="false" aria-label="Pause">
-              <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg>
-              <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
-            </button>
-            <button class="transport__btn" type="button" data-t-fwd aria-label="Forward one second">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5l7 7-7 7"/><path d="M4 5l7 7-7 7"/></svg>
-            </button>
-            <input class="transport__seek" type="range" min="0" max="1000" value="0" step="1" data-t-seek aria-label="Scrub the animation">
-            <span class="transport__time" data-t-time>0.0s</span>
-            <select class="transport__rate" data-t-rate aria-label="Playback speed">
-              <option value="0.25">0.25x</option>
-              <option value="0.5">0.5x</option>
-              <option value="1" selected>1x</option>
-              <option value="1.5">1.5x</option>
-              <option value="2">2x</option>
-              <option value="4">4x</option>
-            </select>
-          </div>
-        </div>
-
-        <aside class="routing__side">
-          <ol class="routing__steps">
-            <li data-step="arrive" aria-current="true"><span>1</span> Case arrives</li>
-            <li data-step="data" aria-current="false"><span>2</span> Ask the data</li>
-            <li data-step="checks" aria-current="false"><span>3</span> Check in parallel</li>
-            <li data-step="ask" aria-current="false"><span>4</span> Ask a person</li>
-            <li data-step="learn" aria-current="false"><span>5</span> Remember and close</li>
-            <li data-step="queue" aria-current="false"><span>6</span> The whole queue</li>
-          </ol>
-
-          <dl class="routing__stats">
-            <div><dt>This case, agent</dt><dd data-stat="agent">&mdash;</dd></div>
-            <div><dt>This case, by hand</dt><dd data-stat="person">&mdash;</dd></div>
-            <div><dt>This case, tool calls</dt><dd data-stat="calls">&mdash;</dd></div>
-            <div><dt>This case, questions asked</dt><dd data-stat="asked">&mdash;</dd></div>
-            <div><dt>This case, lessons saved</dt><dd data-stat="learned">&mdash;</dd></div>
-            <div><dt>Queue view, closed so far</dt><dd data-stat="queue">&mdash;</dd></div>
-          </dl>
-
-          <p class="routing__constraints">
-            <span>Drawn, not computed</span>
-            <span>Times invented</span>
-            <span>A person answers the hard part</span>
-          </p>
-
-          <p class="figure-note" data-agents-caption></p>
-        </aside>
-      </div>
-      </div>
-
-      <div class="systems__panel" id="panel-contracts" role="tabpanel" aria-labelledby="tab-contracts" data-system-panel="contracts" hidden>
-        <h3 class="system__title">Contract intelligence: documents to decisions</h3>
-        <p class="system__lede">The rebate terms are three paragraphs buried in a sixty page contract, and a contract estate can run to many thousands of them. Reading all of them into a model costs a fortune and still misses things, so the job is to find the two paragraphs that matter and price the rebate off those.</p>
-        <p class="system__note">Below is one contract going all the way through: it arrives, gets read, lands in the lake, is chunked into a vector index, and an agent pulls back only the clauses it needs. The rebate owed falls out at the end.</p>
-        <p class="system__note system__note--flag"><strong>None of this is real data.</strong> The contract, the customer and every figure on it are invented, and the percentages are arithmetic over those invented figures. It is a drawn walkthrough of the shape of a retrieval pipeline I built in industry, not a window onto one.</p>
-
-      <div class="routing reveal reveal--scale" data-contracts>
-        <div class="routing__board">
-          <div class="routing__pane">
-            <canvas class="contracts__canvas" width="960" height="540" role="img" aria-label="Contract pipeline walkthrough, six stages: a contract arrives, its clauses are read and highlighted, it lands in a data lake, it is split into thirty-eight chunks written to a vector index, three chunks carrying the rebate tiers are retrieved, and the rebate owed is computed from them. The figures at each stage are listed in the readout beside this animation."></canvas>
-          </div>
-          <div class="transport" data-transport="contracts">
-            <button class="transport__btn" type="button" data-t-back aria-label="Back one second">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 19l-7-7 7-7"/><path d="M20 19l-7-7 7-7"/></svg>
-            </button>
-            <button class="transport__btn transport__btn--play" type="button" data-t-play aria-pressed="false" aria-label="Pause">
-              <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg>
-              <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
-            </button>
-            <button class="transport__btn" type="button" data-t-fwd aria-label="Forward one second">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5l7 7-7 7"/><path d="M4 5l7 7-7 7"/></svg>
-            </button>
-            <input class="transport__seek" type="range" min="0" max="1000" value="0" step="1" data-t-seek aria-label="Scrub the animation">
-            <span class="transport__time" data-t-time>0.0s</span>
-            <select class="transport__rate" data-t-rate aria-label="Playback speed">
-              <option value="0.25">0.25x</option>
-              <option value="0.5">0.5x</option>
-              <option value="1" selected>1x</option>
-              <option value="1.5">1.5x</option>
-              <option value="2">2x</option>
-              <option value="4">4x</option>
-            </select>
-          </div>
-
-        </div>
-
-        <aside class="routing__side">
-          <ol class="routing__steps">
-            <li data-step="ingest" aria-current="true"><span>1</span> Contract arrives</li>
-            <li data-step="read" aria-current="false"><span>2</span> Read the clauses</li>
-            <li data-step="store" aria-current="false"><span>3</span> Into the lake</li>
-            <li data-step="index" aria-current="false"><span>4</span> Chunk and index</li>
-            <li data-step="retrieve" aria-current="false"><span>5</span> Agent retrieves</li>
-            <li data-step="answer" aria-current="false"><span>6</span> Rebate owed</li>
-          </ol>
-
-          <dl class="routing__stats">
-            <div><dt>Clauses found</dt><dd data-stat="clauses">&mdash;</dd></div>
-            <div><dt>Chunks indexed</dt><dd data-stat="chunks">&mdash;</dd></div>
-            <div><dt>Prompt tokens</dt><dd data-stat="tokens">&mdash;</dd></div>
-            <div><dt>Token saving</dt><dd data-stat="saved">&mdash;</dd></div>
-            <div><dt>Eligible revenue</dt><dd data-stat="revenue">&mdash;</dd></div>
-            <div><dt>Rebate owed</dt><dd data-stat="owed">&mdash;</dd></div>
-          </dl>
-
-          <p class="routing__constraints">
-            <span>One contract</span>
-            <span>Vector search</span>
-            <span>Retrieval augmented</span>
-          </p>
-
-          <p class="figure-note" data-contracts-caption></p>
-        </aside>
-      </div>
-      </div>
 
 
       </div>
@@ -821,7 +693,7 @@
       <header class="section__head reveal">
         <p class="section__label">Selected work</p>
         <h2 class="section__title">Things I've built</h2>
-        <p class="section__intro">Five, not fifteen. One is open source and you can read it. The other four were built inside companies, so I can describe them but not show you the code. That gap is why the panels above exist.</p>
+        <p class="section__intro">Five, not fifteen. One is open source and you can read it. The other four were built inside companies, so I can describe them but not show you the code. That gap is why the studies above exist, and why the two walkthroughs below the cards do.</p>
       </header>
 
       <div class="card-grid" data-stagger="80">
@@ -883,10 +755,152 @@
             </span>
           </div>
           <h3 class="card__title">Bayesian Rebate Forecast</h3>
-          <p class="card__desc">A seasonal state-space model per business unit, sampled by MCMC with rustmc, with 95% highest-density intervals and a probability calculator on top. In backtests its total-level weighted error was 44 to 53% lower than the run-rate method finance used. Still a proof of concept.</p>
+          <p class="card__desc">A seasonal state-space model per business unit, sampled by MCMC with rustmc, with 95% highest-density intervals and a probability calculator on top. In backtests its total-level weighted error was 44 to 53% lower than the run-rate method finance used. Still a proof of concept. A smaller version, fitted by maximum likelihood on an invented series, runs in the <a href="#routing" data-open-tab="forecast">Forecast study</a> above.</p>
           <div class="card__foot"><span class="tag">Bayesian</span><span class="tag">MCMC</span><span class="tag">Forecasting</span></div>
         </article>
 
+      </div>
+
+      <div class="walkthroughs">
+        <h3 class="walkthroughs__title">Two drawn walkthroughs</h3>
+        <p class="walkthroughs__intro">These two are drawn, not solved. They trace the shape of two systems from my work through invented cases, so the steps can be followed without showing an employer's data.</p>
+      <div class="systems systems--walk" data-systems>
+        <div class="systems__tabs" role="tablist" aria-label="Drawn walkthroughs">
+          <button class="systems__tab" type="button" role="tab" id="tab-agents" aria-controls="panel-agents" data-system="agents" aria-selected="true">Agents</button>
+          <button class="systems__tab" type="button" role="tab" id="tab-contracts" aria-controls="panel-contracts" data-system="contracts" aria-selected="false" tabindex="-1">Contracts</button>
+        </div>
+
+      <div class="systems__panel" id="panel-agents" role="tabpanel" tabindex="0" aria-labelledby="tab-agents" data-system-panel="agents">
+        <h3 class="system__title">Agents: one deduction case, worked twice</h3>
+        <p class="system__lede">A customer short-pays an invoice and someone has to find out why. Pull the data, check it against the contract, ask whoever knows, write it up. Nearly all of that is looking things up. The part that needs a person is a question or two for a manager.</p>
+        <p class="system__note">On top, an analyst agent works the case. Its first tool call goes to a SQL data agent, which reads a knowledge base on what the data means before it writes the query. The analyst agent then runs its checks as parallel tool calls. When the price will not reconcile, it messages the associate manager on Microsoft Teams through Azure Bot Service, waits for the answer, and writes what it learned to a knowledge base that a vector search index reads, so a later case like this one can look it up. Underneath, a person works the same case by hand: a Power BI report, an export, a workbook, a message and a wait. Then the view pulls back to a whole queue.</p>
+        <p class="system__note system__note--flag"><strong>Drawn, not measured.</strong> This is a drawn walkthrough. The customer, the case, the prices and every elapsed time are invented, and the timings are my guess at the shape of the work. In both panes the manager answers just as fast, and in the queue every case waits on the manager. The queue shows the idea the agents are built on, one agent carrying a queue that takes a team by hand. The agents this is drawn from are designed and through security review but not deployed, so there are no results yet. Read the counts as a picture of that idea, not a measurement.</p>
+
+      <div class="routing reveal reveal--scale" data-agents>
+        <div class="routing__board">
+          <div class="routing__pane">
+            <canvas class="agents__canvas" width="960" height="720" role="img" aria-label="Two panes on one timeline, each with its own invented elapsed clock. Top: an analyst agent takes an invented deduction case, asks a SQL data agent that reads a knowledge base, writes a query and returns the rows, runs four checks in parallel, finds a price mismatch, asks the associate manager on Microsoft Teams, writes what it learned to a knowledge base for later lookups and closes the case. Bottom: a person works the same case through a Power BI export, an Excel workbook and a message to the manager, then waits for the reply. The view then changes to a queue: one agent working many cases at once above eight analysts each working one case at a time, with every case waiting on the manager. Elapsed times and counts are invented and listed in the readout beside this animation."></canvas>
+          </div>
+          <div class="transport" data-transport="agents">
+            <button class="transport__btn" type="button" data-t-back aria-label="Back one second">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 19l-7-7 7-7"/><path d="M20 19l-7-7 7-7"/></svg>
+            </button>
+            <button class="transport__btn transport__btn--play" type="button" data-t-play aria-pressed="false" aria-label="Pause">
+              <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg>
+              <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+            </button>
+            <button class="transport__btn" type="button" data-t-fwd aria-label="Forward one second">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5l7 7-7 7"/><path d="M4 5l7 7-7 7"/></svg>
+            </button>
+            <input class="transport__seek" type="range" min="0" max="1000" value="0" step="1" data-t-seek aria-label="Scrub the animation">
+            <span class="transport__time" data-t-time>0.0s</span>
+            <select class="transport__rate" data-t-rate aria-label="Playback speed">
+              <option value="0.25">0.25x</option>
+              <option value="0.5">0.5x</option>
+              <option value="1" selected>1x</option>
+              <option value="1.5">1.5x</option>
+              <option value="2">2x</option>
+              <option value="4">4x</option>
+            </select>
+          </div>
+        </div>
+
+        <aside class="routing__side">
+          <ol class="routing__steps">
+            <li data-step="arrive" aria-current="true"><span>1</span> Case arrives</li>
+            <li data-step="data" aria-current="false"><span>2</span> Ask the data</li>
+            <li data-step="checks" aria-current="false"><span>3</span> Check in parallel</li>
+            <li data-step="ask" aria-current="false"><span>4</span> Ask a person</li>
+            <li data-step="learn" aria-current="false"><span>5</span> Remember and close</li>
+            <li data-step="queue" aria-current="false"><span>6</span> The whole queue</li>
+          </ol>
+
+          <dl class="routing__stats">
+            <div><dt>This case, agent</dt><dd data-stat="agent">&mdash;</dd></div>
+            <div><dt>This case, by hand</dt><dd data-stat="person">&mdash;</dd></div>
+            <div><dt>This case, tool calls</dt><dd data-stat="calls">&mdash;</dd></div>
+            <div><dt>This case, questions asked</dt><dd data-stat="asked">&mdash;</dd></div>
+            <div><dt>This case, lessons saved</dt><dd data-stat="learned">&mdash;</dd></div>
+            <div><dt>Queue view, closed so far</dt><dd data-stat="queue">&mdash;</dd></div>
+          </dl>
+
+          <p class="routing__constraints">
+            <span>Drawn, not computed</span>
+            <span>Times invented</span>
+            <span>A person answers the hard part</span>
+          </p>
+
+          <p class="figure-note" data-agents-caption></p>
+        </aside>
+      </div>
+      </div>
+
+      <div class="systems__panel" id="panel-contracts" role="tabpanel" tabindex="0" aria-labelledby="tab-contracts" data-system-panel="contracts" hidden>
+        <h3 class="system__title">Contract intelligence: documents to decisions</h3>
+        <p class="system__lede">The rebate terms are three paragraphs buried in a sixty page contract, and a contract estate can run to many thousands of them. Reading all of them into a model costs a fortune and still misses things, so the job is to find the two paragraphs that matter and price the rebate off those.</p>
+        <p class="system__note">Below is one contract going all the way through: it arrives, gets read, lands in the lake, is chunked into a vector index, and an agent pulls back only the clauses it needs. The rebate owed falls out at the end.</p>
+        <p class="system__note system__note--flag"><strong>None of this is real data.</strong> The contract, the customer and every figure on it are invented, and the percentages are arithmetic over those invented figures. It is a drawn walkthrough of the shape of a retrieval pipeline I built in industry, not a window onto one.</p>
+
+      <div class="routing reveal reveal--scale" data-contracts>
+        <div class="routing__board">
+          <div class="routing__pane">
+            <canvas class="contracts__canvas" width="960" height="540" role="img" aria-label="Contract pipeline walkthrough, six stages: a contract arrives, its clauses are read and highlighted, it lands in a data lake, it is split into thirty-eight chunks written to a vector index, three chunks carrying the rebate tiers are retrieved, and the rebate owed is computed from them. The figures at each stage are listed in the readout beside this animation."></canvas>
+          </div>
+          <div class="transport" data-transport="contracts">
+            <button class="transport__btn" type="button" data-t-back aria-label="Back one second">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 19l-7-7 7-7"/><path d="M20 19l-7-7 7-7"/></svg>
+            </button>
+            <button class="transport__btn transport__btn--play" type="button" data-t-play aria-pressed="false" aria-label="Pause">
+              <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg>
+              <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+            </button>
+            <button class="transport__btn" type="button" data-t-fwd aria-label="Forward one second">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5l7 7-7 7"/><path d="M4 5l7 7-7 7"/></svg>
+            </button>
+            <input class="transport__seek" type="range" min="0" max="1000" value="0" step="1" data-t-seek aria-label="Scrub the animation">
+            <span class="transport__time" data-t-time>0.0s</span>
+            <select class="transport__rate" data-t-rate aria-label="Playback speed">
+              <option value="0.25">0.25x</option>
+              <option value="0.5">0.5x</option>
+              <option value="1" selected>1x</option>
+              <option value="1.5">1.5x</option>
+              <option value="2">2x</option>
+              <option value="4">4x</option>
+            </select>
+          </div>
+
+        </div>
+
+        <aside class="routing__side">
+          <ol class="routing__steps">
+            <li data-step="ingest" aria-current="true"><span>1</span> Contract arrives</li>
+            <li data-step="read" aria-current="false"><span>2</span> Read the clauses</li>
+            <li data-step="store" aria-current="false"><span>3</span> Into the lake</li>
+            <li data-step="index" aria-current="false"><span>4</span> Chunk and index</li>
+            <li data-step="retrieve" aria-current="false"><span>5</span> Agent retrieves</li>
+            <li data-step="answer" aria-current="false"><span>6</span> Rebate owed</li>
+          </ol>
+
+          <dl class="routing__stats">
+            <div><dt>Clauses found</dt><dd data-stat="clauses">&mdash;</dd></div>
+            <div><dt>Chunks indexed</dt><dd data-stat="chunks">&mdash;</dd></div>
+            <div><dt>Prompt tokens</dt><dd data-stat="tokens">&mdash;</dd></div>
+            <div><dt>Token saving</dt><dd data-stat="saved">&mdash;</dd></div>
+            <div><dt>Eligible revenue</dt><dd data-stat="revenue">&mdash;</dd></div>
+            <div><dt>Rebate owed</dt><dd data-stat="owed">&mdash;</dd></div>
+          </dl>
+
+          <p class="routing__constraints">
+            <span>One contract</span>
+            <span>Vector search</span>
+            <span>Retrieval augmented</span>
+          </p>
+
+          <p class="figure-note" data-contracts-caption></p>
+        </aside>
+      </div>
+      </div>
+      </div>
       </div>
     </div>
   </section>

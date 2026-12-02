@@ -6776,9 +6776,12 @@
      since a hidden element reports zero size. */
 
   function initSystems() {
-    var root = document.querySelector("[data-systems]");
-    if (!root) return;
+    /* Two tab boxes now: the live studies, and the drawn walkthroughs down in
+       the work section. Each one switches only its own panels. */
+    Array.prototype.slice.call(document.querySelectorAll("[data-systems]")).forEach(initTabBox);
+  }
 
+  function initTabBox(root) {
     var tabs = Array.prototype.slice.call(root.querySelectorAll("[data-system]"));
     var panels = Array.prototype.slice.call(root.querySelectorAll("[data-system-panel]"));
     if (!tabs.length || !panels.length) return;
@@ -6805,6 +6808,14 @@
         next.focus();
         select(next.getAttribute("data-system"));
       });
+    });
+
+    /* A link elsewhere on the page that names one of these tabs opens it
+       before the browser scrolls, so it never lands on a different study. */
+    Array.prototype.slice.call(document.querySelectorAll("a[data-open-tab]")).forEach(function (a) {
+      var name = a.getAttribute("data-open-tab");
+      var owns = tabs.some(function (b) { return b.getAttribute("data-system") === name; });
+      if (owns) a.addEventListener("click", function () { select(name); });
     });
   }
 

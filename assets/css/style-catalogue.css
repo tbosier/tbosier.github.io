@@ -358,3 +358,25 @@
 @media (max-width: 40rem) {
   :root[data-style="dossier"] .hero__actions .btn { flex: 0 0 auto; justify-content: flex-start; }
 }
+
+/* The two drawn walkthroughs, moved under the work cards. A heading at the
+   card titles' rank, set apart by space and one rule, not a box. */
+:root[data-style="dossier"] .walkthroughs {
+  margin-top: clamp(2.5rem, 6vh, 4rem);
+  padding-top: clamp(1.5rem, 4vh, 2.2rem);
+  border-top: 1px solid var(--rule);
+}
+:root[data-style="dossier"] .walkthroughs__title {
+  margin: 0 0 0.4rem;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+  color: var(--ink);
+}
+:root[data-style="dossier"] .walkthroughs__intro {
+  margin: 0 0 1.2rem;
+  max-width: 36rem;
+  color: var(--ink-muted);
+}
+/* Panel titles here sit under the block heading, so they step down a rank. */
+:root[data-style="dossier"] .systems--walk .system__title { font-size: clamp(1.1rem, 1.8vw, 1.3rem); }
