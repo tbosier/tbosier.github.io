@@ -1,0 +1,17 @@
+{
+  "url": "https://services.arcgis.com/KTcxiTD9dsQw4r7Z/arcgis/rest/services/TxDOT_Permanent_Count_Stations/FeatureServer/0?f=json",
+  "final_url": "https://services.arcgis.com/KTcxiTD9dsQw4r7Z/arcgis/rest/services/TxDOT_Permanent_Count_Stations/FeatureServer/0?f=json",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-02T08:14:28+00:00",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "sha256": "23842d5b2cf3837c18bb019d9599fa882ea03da5289516d440a6b45ca45db358",
+  "bytes": 13663,
+  "previous_sha256": "23842d5b2cf3837c18bb019d9599fa882ea03da5289516d440a6b45ca45db358",
+  "changed_since_previous": false,
+  "licence": "Copyright Texas Department of Transportation (item licenseInfo, read 2026-12-02): 'provided for informational purposes only ... may not be used for commercial purposes or resold. Distribution of this content to third parties without TxDOT's written consent is strictly prohibited.' Do not redistribute raw files; share the script instead.",
+  "note": "FeatureServer layer definition (field names/aliases)"
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://services.arcgis.com/KTcxiTD9dsQw4r7Z/arcgis/rest/services/TxDOT_AADT_Annuals_(Public_View)/FeatureServer/0?f=json",
+  "final_url": "https://services.arcgis.com/KTcxiTD9dsQw4r7Z/arcgis/rest/services/TxDOT_AADT_Annuals_(Public_View)/FeatureServer/0?f=json",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-02T08:14:28+00:00",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "sha256": "35685869084cc5fe143840f9533e2b176b14a4fcb6cd6a0cb0d157ad62514999",
+  "bytes": 16385,
+  "previous_sha256": "35685869084cc5fe143840f9533e2b176b14a4fcb6cd6a0cb0d157ad62514999",
+  "changed_since_previous": false,
+  "licence": "Copyright Texas Department of Transportation (item licenseInfo, read 2026-12-02): 'provided for informational purposes only ... may not be used for commercial purposes or resold. Distribution of this content to third parties without TxDOT's written consent is strictly prohibited.' Do not redistribute raw files; share the script instead.",
+  "note": "FeatureServer layer definition (field names/aliases)"
+}

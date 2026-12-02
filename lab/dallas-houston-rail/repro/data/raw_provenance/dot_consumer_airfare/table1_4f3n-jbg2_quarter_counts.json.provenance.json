@@ -1,0 +1,22 @@
+{
+  "url": "https://data.transportation.gov/resource/4f3n-jbg2.json",
+  "final_url": "https://data.transportation.gov/resource/4f3n-jbg2.json?%24select=year%2Cquarter%2Ccount%28%2A%29&%24group=year%2Cquarter&%24order=year%2Cquarter&%24limit=1000",
+  "method": "GET",
+  "query": {
+    "$select": "year,quarter,count(*)",
+    "$group": "year,quarter",
+    "$order": "year,quarter",
+    "$limit": "1000"
+  },
+  "post_data": {},
+  "query_string": "%24select=year%2Cquarter%2Ccount%28%2A%29&%24group=year%2Cquarter&%24order=year%2Cquarter&%24limit=1000",
+  "retrieved_utc": "2026-12-02T08:24:10+00:00",
+  "http_status": 200,
+  "content_type": "application/json;charset=utf-8",
+  "sha256": "0f6b4d04a6b0561422637f39d57a5933b949bf30c1860b844e23f70e9e344ea3",
+  "bytes": 5567,
+  "previous_sha256": "0f6b4d04a6b0561422637f39d57a5933b949bf30c1860b844e23f70e9e344ea3",
+  "changed_since_previous": false,
+  "licence": "Public Domain U.S. Government (USGOV_WORKS), https://www.usa.gov/government-works; attribution: US DOT Office of the Assistant Secretary for Aviation and International Affairs",
+  "note": "Row counts per quarter for the whole of table1 (all markets)"
+}

@@ -1,0 +1,34 @@
+{
+  "url": "https://www.transtats.bts.gov/DL_SelectFields.aspx",
+  "query": {
+    "gnoyr_VQ": "FIM",
+    "QO_fu146_anzr": "Nv4 Pn44vr45"
+  },
+  "method": "POST (ASP.NET form postback)",
+  "post_fields": {
+    "cboGeography": "Texas",
+    "cboYear": "2018",
+    "cboPeriod": "All",
+    "btnDownload": "Download",
+    "YEAR": "on",
+    "QUARTER": "on",
+    "MONTH": "on",
+    "UNIQUE_CARRIER": "on",
+    "CARRIER_NAME": "on",
+    "ORIGIN": "on",
+    "DEST": "on",
+    "DEPARTURES_SCHEDULED": "on",
+    "DEPARTURES_PERFORMED": "on",
+    "SEATS": "on",
+    "PASSENGERS": "on",
+    "DISTANCE": "on",
+    "AIRCRAFT_TYPE": "on",
+    "CLASS": "on"
+  },
+  "retrieved_utc": "2026-12-02T08:10:08+00:00",
+  "content_type": "application/zip",
+  "sha256": "160f883be9689e8890d788c54f1bafd94137417471fc1e3ed1311010996fec56",
+  "bytes": 557254,
+  "licence": "US Government work (BTS TranStats), public domain; https://www.bts.gov/ and https://www.usa.gov/government-works",
+  "note": "T-100 Domestic Segment (U.S. Carriers), Geography=Texas, all months of 2018. Segment traffic: includes connecting passengers."
+}

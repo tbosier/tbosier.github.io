@@ -1,0 +1,22 @@
+{
+  "url": "https://data.transportation.gov/resource/tfrh-tu9e.json",
+  "final_url": "https://data.transportation.gov/resource/tfrh-tu9e.json?%24select=citymarketid_2%2Ccity2%2Cairport_2%2Ccount%28%2A%29&%24where=citymarketid_2+in%2832467%2C34027%2C31454%2C34761%29&%24group=citymarketid_2%2Ccity2%2Cairport_2&%24limit=500",
+  "method": "GET",
+  "query": {
+    "$select": "citymarketid_2,city2,airport_2,count(*)",
+    "$where": "citymarketid_2 in(32467,34027,31454,34761)",
+    "$group": "citymarketid_2,city2,airport_2",
+    "$limit": "500"
+  },
+  "post_data": {},
+  "query_string": "%24select=citymarketid_2%2Ccity2%2Cairport_2%2Ccount%28%2A%29&%24where=citymarketid_2+in%2832467%2C34027%2C31454%2C34761%29&%24group=citymarketid_2%2Ccity2%2Cairport_2&%24limit=500",
+  "retrieved_utc": "2026-12-02T09:05:46+00:00",
+  "http_status": 200,
+  "content_type": "application/json;charset=utf-8",
+  "sha256": "8ee4b272ca55da3de2535098e61872aefc596900b92a3ade962fc0ebf34b9f08",
+  "bytes": 647,
+  "previous_sha256": "8ee4b272ca55da3de2535098e61872aefc596900b92a3ade962fc0ebf34b9f08",
+  "changed_since_previous": false,
+  "licence": "Public Domain U.S. Government (USGOV_WORKS), https://www.usa.gov/government-works; attribution: US DOT Office of the Assistant Secretary for Aviation and International Affairs",
+  "note": "Airport codes DOT assigns to each Florida city market (all years, all partners)"
+}

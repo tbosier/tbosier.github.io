@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Would high-speed rail between Dallas and Houston pay off? The lab, Taylor Bosier</title>
+<meta name="description" content="Draft. An independent probabilistic model of demand, cost, financing and benefits for Dallas-Houston high-speed rail, built from public data.">
+<!-- DRAFT: not reviewed. Kept out of search until it is. -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://tbosier.github.io/lab/dallas-houston-rail/">
+<meta name="theme-color" content="#eeede9">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Taylor Bosier">
+<meta property="og:title" content="Would high-speed rail between Dallas and Houston pay off?">
+<meta property="og:description" content="Draft, not yet reviewed. An independent probabilistic model of demand, cost, financing and benefits, built from public data.">
+<meta property="og:url" content="https://tbosier.github.io/lab/dallas-houston-rail/">
+<link rel="icon" href="../../assets/images/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/images/favicon-32x32.png">
+<link rel="apple-touch-icon" href="../../assets/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../lab.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="wr-top">
+  <a class="wr-top__home" href="../../">Taylor Bosier</a>
+  <a class="wr-top__index" href="../">The lab</a>
+</header>
+<main class="wr">
+<article class="st">
+
+  <header class="op__masthead">
+    <p class="op__no">Study 1 <span class="lab-status">Draft, not yet reviewed</span></p>
+    <h1 class="op__hed">Would high-speed rail between<br>Dallas and Houston pay off?</h1>
+    <p class="op__dek">An independent model of who would ride it, what it would cost, and who would pay.</p>
+    <p class="wr-date"><time datetime="2026-12-02">December 2, 2026</time></p>
+  </header>
+
+  <div class="st__answer">
+    <p class="op__lede">Probably not. Running the trains would probably pay for itself.
+      Building the line would not, and the benefits to Texas are unlikely to cover the
+      construction at the discount rate federal guidance now requires. Most of the people
+      the line would need are not flying. They are driving. About
+      {{inputs.air_per_day_2025|f0}} people a day fly between the two cities. Something like
+      {{inputs.car_per_day_lo|f0}} to {{inputs.car_per_day_hi|f0}} drive.</p>
+    <p>The case for the line rests on the sponsor's ridership forecast. Grant that
+      forecast, its fares and a $30 billion line with no overrun, and the line roughly
+      breaks even for Texas. Rail forecasts have historically come in about 40% short, and
+      the estimates of what it costs have only gone up.</p>
+    <p>"Viable" means three different things, and the public argument usually mixes
+      them up, so I tested each one.</p>
+  </div>
+
+  <dl class="st__verdicts">
+    <div class="st__verdict">
+      <dt>Can fares and other revenue pay to run the trains?</dt>
+      <dd><span class="st__p">Probably</span>
+        In {{main.S1_rate_7.P_V1_operating|pct}} of simulated futures in the diversion model and
+        {{main.S2_rate_7.P_V1_operating|pct}} in the reference-class model.</dd>
+    </div>
+    <div class="st__verdict">
+      <dt>Can fares repay the construction?</dt>
+      <dd><span class="st__p">No</span>
+        Chance: {{main.S1_rate_7.P_V2_financial|pct}} and {{main.S2_rate_7.P_V2_financial|pct}}.
+        At a market cost of capital, fares and station development fund a median
+        {{G6_financing.S1.market_wacc.share_of_capex_fares_can_fund.1|pc0}} to
+        {{G6_financing.S2.market_wacc.share_of_capex_fares_can_fund.1|pc0}} of what it costs to build.</dd>
+    </div>
+    <div class="st__verdict">
+      <dt>Do the benefits to Texas exceed the costs?</dt>
+      <dd><span class="st__p">Unlikely</span>
+        At the 7% rate USDOT now requires: {{main.S1_rate_7.P_V3_social|pct}} and
+        {{main.S2_rate_7.P_V3_social|pct}}. At the 3.1% rate it used until 2025:
+        {{main.S1_rate_3_1.P_V3_social|pct}} and {{main.S2_rate_3_1.P_V3_social|pct}}.</dd>
+    </div>
+  </dl>
+
+  <div class="st__body">
+    <p>Each percentage is the share of {{meta.n_draws|f0}} simulated futures in which the
+      line passes, given the model's assumptions. It is not a probability over everything
+      unknown: the inputs are drawn independently, and the structure of the model is fixed.
+      With {{meta.n_draws|f0}} draws, a figure like 0.2% is accurate to about a tenth of a point.</p>
+    <p>Several judgment calls lean toward the railway: the larger logit valuation of
+      travelers' benefits, the share of the air market the train is assumed to take, the
+      residual value of the structures, and a reference-class distribution that is less
+      pessimistic about forecast misses than the record it comes from. Two lean the other
+      way: I grow travel more slowly than the sponsor did, and I center the share of drivers
+      who switch at {{inputs.car_div_mean|pc0}}, below the 20 to 22% the comparisons suggest.
+      The sensitivity runs below vary each of these.</p>
+  </div>
+
+  <h2>Who actually makes this trip</h2>
+  <div class="st__body">
+    <p>The case for the train is usually made against the airplane: ninety minutes
+      downtown to downtown, no security line. That comparison is real and it does not
+      matter much, because the airplane carries very few of these people. In 2025 the
+      DOT airfare survey counted {{inputs.air_per_day_2025|f0}} local passengers a day between the
+      two metro areas, both directions together, at an average fare of
+      {{inputs.air_fare_2025|d0}}. In 2019 it was 2,445. In 2000 it was 5,340.</p>
+    <p>Nobody counts drivers the same way. Two independent estimates exist: FHWA's
+      origin-destination data, built largely from mobile-device location records, puts it
+      at 9.8 million person trips a year in 2022, and the sponsor's consultant put it at
+      15.0 million in 2017. I treat the number as unknown and somewhere in that range. The
+      I-45 traffic counters, which see about 43,000 vehicles a day in the rural middle, a
+      third of them trucks, say neither estimate is absurd.</p>
+  </div>
+  <figure class="fg" data-fig="market">
+    <figcaption class="fg__cap"><b>Figure 1.</b> Trips a year between Dallas and Houston, and the rail
+      ridership three ways. A filled dot is a model estimate with its 90% interval; a ring is observed.</figcaption>
+  </figure>
+  <div class="st__body">
+    <p>The sponsor's forecast has a problem I did not expect to find. It assumes 14% of
+      its riders come from airplanes. By 2029 that is about 910,000 people, which is more
+      than everyone who flew between the two cities in 2025. The air market shrank while
+      the forecast stood still.</p>
+  </div>
+
+  <h2>How many would ride</h2>
+  <div class="st__body">
+    <p>I built ridership two ways and kept both.</p>
+    <p>The diversion model takes each group and asks what share would switch.
+      For air travelers there is evidence from fourteen observations on nine city pairs
+      in Europe and Japan: the train's share of the air-plus-rail market against the
+      train's journey time. A Bayesian fit of that curve says a 1.4-hour train takes
+      {{G5_air_curve.at_dallas_houston.T1_40.1|pc0}} of that market (90% interval
+      {{G5_air_curve.at_dallas_houston.T1_40.0|pc0}} to {{G5_air_curve.at_dallas_houston.T1_40.2|pc0}}).
+      I use that share as the fraction of today's air travelers who would switch, which
+      is generous: abroad, some of the train's share came from people who had never flown.</p>
+  </div>
+  <figure class="fg" data-fig="air">
+    <figcaption class="fg__cap"><b>Figure 2.</b> Rail's share of the air-plus-rail market against rail journey
+      time. Rings are observed city pairs; the line and band are the fitted median and 90% predictive interval.</figcaption>
+  </figure>
+  <div class="st__body">
+    <p>Dallas&ndash;Houston sits to the left of every observed pair, and its Houston
+      station is at the old Northwest Mall, not downtown. I add up to 45 minutes for
+      that. Holding each city pair out and predicting it from the rest, the interval
+      caught every observation of {{G5_air_curve.loo_pairs_all_covered|pc0}} of the pairs.
+      That test is weak: a flat line that ignores travel time passes it too
+      ({{G5_air_curve.loo_flat_pairs_all_covered|pc0}}). None of this matters much, since the
+      whole air market is two-thirds of a million trips a year.</p>
+    <p>Drivers are the whole game, and here the evidence is thin. On Madrid&ndash;Seville
+      about a fifth of the car market moved to the train. The sponsor's forecast implies
+      about the same. A critic claims 18% is the most ever observed. I used a prior
+      centered on {{inputs.car_div_mean|pc0}} with a long right tail, and it is the input that moves every
+      answer most.</p>
+    <p>The reference-class model takes the sponsor's forecast and multiplies it by what
+      rail forecasts have actually delivered. Flyvbjerg, Holm and Buhl's 2005 study of 27
+      rail projects found ridership 39.5% below forecast on average, or 51.4% below if two
+      German outliers are dropped. I use all 27, and apply the ratio for the life of the
+      line, which the study does not establish: it measured the years after opening. The
+      forecast was made at the sponsor's assumed average fare of
+      {{inputs.lek_fare_lo|d0}} to {{inputs.lek_fare_hi|d0}}, so this model charges that fare.
+      Brightline is running at 40 to 60% of its own forecasts.</p>
+    <p>The two models agree on the order of magnitude: a median of
+      {{main.S1_rate_7.riders_y10.1|f1}} million and {{main.S2_rate_7.riders_y10.1|f1}} million
+      riders a year, ten years after opening.</p>
+    <p>Brightline Florida is the only American line to check against, and it is a weak
+      check. Run on Miami&ndash;Orlando with that corridor's own numbers, the diversion
+      model predicts a median {{G5_brightline.predicted_m.1|f2}} million long-distance riders in
+      2025. Brightline carried {{G5_brightline.actual_long_distance_2025_m|f2}} million, inside
+      the model's interval but well below its middle. The model errs toward more riders.</p>
+  </div>
+
+  <h2>What it costs</h2>
+  <div class="st__body">
+    <p>The estimates have climbed every time someone published one: $10 billion at the
+      start, $12 billion in 2017, $16 to 19 billion for construction alone in the 2020
+      environmental statement, $30 billion all-in at the 2020 record of decision, $33.4
+      billion in 2024, and "over $40 billion" in the April 2025 USDOT notice that
+      canceled the federal planning grant. They do not share a scope: the $30 billion
+      includes financing and contingency, and USDOT gave no basis at all. The 2019
+      construction estimate alone comes to $28 billion in 2024 dollars on FHWA's highway
+      construction cost index.</p>
+    <p>I draw the cost between $28 billion and $42 billion and then apply the overrun
+      rail projects have historically had after the decision to build (Flyvbjerg, Holm and
+      Buhl: 44.7% on average over 58 projects), which comes to about 49% on average as
+      sampled. That may partly repeat contingency already inside the estimates, so I also
+      run the model with no overrun at all. The median outturn is
+      {{main.S1_rate_7.capex_b.1|b0}} with the overrun and {{main.S1_no_overrun.capex_b.1|b0}} without.</p>
+    <p>Running the line costs a median {{main.S1_rate_7.om_y10.1|f2}} billion dollars a year in year
+      ten, about {{main.S1_rate_7.om_per_route_mile_y10_m.1|f1}} million a route-mile. That sits above
+      California's projection for its first segment, which runs fewer trains, and near
+      Brightline's reported spending. New trains are bought when the timetable needs them,
+      and every train is replaced after thirty years.</p>
+  </div>
+
+  <h2>The three tests</h2>
+  <figure class="fg" data-fig="bcr">
+    <figcaption class="fg__cap"><b>Figure 3.</b> The benefit-cost ratio under each demand model and discount
+      rate. The dashed line is where benefits equal costs.</figcaption>
+  </figure>
+  <div class="st__body">
+    <p>The ratio follows USDOT's convention: benefits less operating costs, divided by
+      the capital cost. Taking the sponsor's ridership and fares at face value, at $30
+      billion and with no overrun, it is {{G2_baselines.sponsor_face_value_30b.bcr.1|f2}} and the line
+      passes in {{G2_baselines.sponsor_face_value_30b.P_V3_social|pct}} of draws. The forecast does not say
+      what year its fares are in; if they are 2017 dollars, worth about 28% more today, the
+      ratio is {{G2_baselines.sponsor_face_value_30b_fare_2017_dollars.bcr.1|f2}} and the line passes in
+      {{G2_baselines.sponsor_face_value_30b_fare_2017_dollars.P_V3_social|pct}}. That is the honest version of
+      the sponsor's case, and it is close. Without the overrun on my own cost range, the
+      ratios are {{main.S1_no_overrun.bcr.1|f2}} and {{main.S2_no_overrun.bcr.1|f2}}. The benefits
+      counted are what travelers would pay for the trip above its fare, the fares themselves,
+      the crashes avoided on I-45, and what the structures are still worth after thirty years.
+      The base case leaves out wider economic benefits, as USDOT does. Adding 20% for them, at
+      the old 3.1% rate, leaves the median ratio at {{main.S2_rate_3_1_wider20.bcr.1|f2}} in the more
+      generous model.</p>
+    <p>Operations are a different story. In year ten the median outcome is
+      {{main.S1_rate_7.op_ratio_y10.1|f2}} to {{main.S2_rate_7.op_ratio_y10.1|f2}} dollars of revenue for each
+      dollar it costs to run the line. For comparison, Brightline Florida's revenue covered
+      about three quarters of its train operating cost in the first nine months of 2025, and
+      California projects 35 to 49% for its first segment. A fast train between two metros of
+      eight million people each should do better than either, and in the model it usually does.</p>
+  </div>
+  <figure class="fg" data-fig="opratio">
+    <figcaption class="fg__cap"><b>Figure 4.</b> Fare and ancillary revenue divided by operating and
+      maintenance cost, year ten of service.</figcaption>
+  </figure>
+
+  <h2>What would have to be true</h2>
+  <div class="st__body">
+    <p>Pick a test, then read across for the cost and up for the travel market. Each cell
+      is the share of draws in which the line passes. The row labels are the median
+      ridership in that row; each row scales the whole travel market, and ridership within
+      a row still varies widely, so a row is a bigger market, not a line known to carry
+      that many people.</p>
+  </div>
+  <figure class="fg" data-fig="frontier">
+    <figcaption class="fg__cap"><b>Figure 5.</b> The share of draws in which the line passes each test, by
+      capital cost as built and travel market. The ring marks the central estimate.</figcaption>
+  </figure>
+  <div class="st__body">
+    <p>At USDOT's 7%, an even chance of benefits exceeding costs needs a market where the
+      diversion model's median is about {{G6_frontier.S1.thresholds.P_V3_7pct.6.riders_y10_median|f1}} million riders and a final
+      cost of {{G6_frontier.S1.thresholds.P_V3_7pct.6.max_capex_b_for_half|b1}} or less, or about {{G6_frontier.S1.thresholds.P_V3_7pct.8.riders_y10_median|f1}} million at
+      {{G6_frontier.S1.thresholds.P_V3_7pct.8.max_capex_b_for_half|b1}}. The reference-class model gives about {{G6_frontier.S2.thresholds.P_V3_7pct.6.riders_y10_median|f1}} million at
+      {{G6_frontier.S2.thresholds.P_V3_7pct.6.max_capex_b_for_half|b1}}. Paying for itself with no public money needs roughly {{G6_frontier.S1.thresholds.P_V2.8.riders_y10_median|f1}} million
+      riders at {{G6_frontier.S1.thresholds.P_V2.8.max_capex_b_for_half|b1}} in the first model, or {{G6_frontier.S2.thresholds.P_V2.6.riders_y10_median|f1}} million at
+      {{G6_frontier.S2.thresholds.P_V2.6.max_capex_b_for_half|b1}} in the second. These edges are fuzzy, because each cell is a
+      simulation. The sponsor's own numbers, about twelve million riders a year and $30
+      billion, sit near the social edge. The central estimates here sit far from
+      every one of them.</p>
+  </div>
+
+  <h2>What moves the answer</h2>
+  <figure class="fg" data-fig="tornado">
+    <figcaption class="fg__cap"><b>Figure 6.</b> The median benefit-cost ratio with one input held at its
+      5th percentile (ring) and its 95th (dot), everything else left uncertain.</figcaption>
+  </figure>
+  <div class="st__body">
+    <p>The share of drivers who switch matters most, then how much riders value the trip
+      above its fare, then the overrun. No single input, moved across its whole range, brings
+      the median ratio near one.</p>
+  </div>
+
+  <h2>What if we elevated the whole thing</h2>
+  <div class="st__body">
+    <p>The reference design is already 55% viaduct: 129 of its 235 miles. The only clean
+      published comparison of viaduct and embankment costs, the World Bank's 2014 study of
+      Chinese lines, puts viaduct at roughly 1.4 to 3 times the cost per mile. Running that
+      through the line's cost structure, putting the remaining 45% on viaduct adds about
+      {{G6_elevated.premium_share_of_capex.1|pc0}} to the capital cost, somewhere between
+      {{G6_elevated.premium_share_of_capex.0|pc0}} and {{G6_elevated.premium_share_of_capex.2|pc0}},
+      or around {{G6_elevated.premium_b_at_40b.1|b0}} on a $40 billion line.</p>
+    <p>To break even, an all-viaduct line has to save that much on land, road crossings
+      and flood works. Texas Central had bought about a quarter of its 2,000 parcels when
+      it stopped, and a viaduct still needs right of way under it. I could not find a
+      published land cost for the project, so I cannot rule it out. I would not bet on
+      it. And elevating does nothing for the problem underneath: even a cheaper line
+      does not get enough riders.</p>
+  </div>
+
+  <h2>Would the power companies want it</h2>
+  <div class="st__body">
+    <p>Not for the electricity. At about 0.04 kilowatt-hours per seat-kilometer, the
+      service uses a median {{G6_energy.gwh_y10.1|f0}} gigawatt-hours a year. At ERCOT
+      wholesale prices that is {{G6_energy.generator_revenue_y10_musd.1|m0}} a year in sales, which
+      is a rounding error for any generator in Texas. The construction contracts are the
+      bigger prize, and those go to builders, not utilities.</p>
+    <p>For the climate, the net is small: a median
+      {{G6_energy.co2_kt_y10_net_avoided_upper_bound.1|f0}} thousand tonnes of CO<sub>2</sub>
+      a year avoided once the train's own electricity is netted out, on the generous
+      assumption that every diverted air passenger takes a seat off a plane. The emissions
+      from building it are not counted. USDOT's current guidance does not put a dollar value
+      on carbon.</p>
+  </div>
+
+  <h2>Fares</h2>
+  <div class="st__body">
+    <p>The single fare that gives the line its best chance of covering running costs is about
+      {{G6_fares.S1.best_common_fare|d0}} each way, and at that fare it does so in
+      {{G6_fares.S1.P_V1_at_best_common_fare|pct}} of draws. The single fare that does the most good
+      for Texas on average is far lower, about {{G6_fares.S1.social_best_common_fare|d0}}, because once the
+      line is built, an empty seat helps nobody. That gap is the usual argument for a subsidy. Here it
+      is not big enough to rescue the construction.</p>
+  </div>
+
+  <h2>The rest of the Texas Triangle</h2>
+  <figure class="fg" data-fig="triangle">
+    <figcaption class="fg__cap"><b>Figure 7.</b> Each pair screened as a stand-alone line with the same model,
+      cost per mile and fare per mile. Coarse: route lengths are highway distances.</figcaption>
+  </figure>
+  <div class="st__body">
+    <p>No pair passes. Dallas&ndash;Houston and Houston&ndash;Austin come out about level.
+      Austin&ndash;San Antonio scores highest because thirty million car trips a year
+      over fifty miles run between those two metros, but that result leans on a driver
+      prior built from 250-mile corridors, and an 80-mile trip is closer to a commute.
+      Read it as a reason to study regional rail there, not as a ranking.</p>
+  </div>
+
+  <h2>Your sandbox, with the running costs in</h2>
+  <div class="st__body">
+    <p>The back-of-envelope that started this left out operating costs. Here it is
+      with them, at the middle of each range the model samples, with train replacement
+      spread evenly over thirty years. These are point values; the probabilities above
+      come from the full model.</p>
+  </div>
+  <form class="sb" data-sandbox onsubmit="return false">
+    <div class="sb__in">
+      <label>Construction cost per mile, $M <input name="cpm" type="number" min="0" step="5" value="175" inputmode="decimal"></label>
+      <label>One-way trips a year, millions <input name="riders" type="number" min="0" step="0.5" value="8" inputmode="decimal"></label>
+      <label>Average fare, $ <input name="fare" type="number" min="0" step="5" value="100" inputmode="decimal"></label>
+      <label>Interest rate, % <input name="rate" type="number" min="0" step="0.25" value="5" inputmode="decimal"></label>
+      <label>Loan term, years <input name="years" type="number" min="1" step="1" value="40" inputmode="numeric"></label>
+    </div>
+    <dl class="sb__out" aria-live="polite">
+      <div><dt>Construction cost, 240 miles</dt><dd data-out="capex"></dd></div>
+      <div><dt>Ticket revenue a year</dt><dd data-out="rev"></dd></div>
+      <div><dt>Debt service a year</dt><dd data-out="debt"></dd></div>
+      <div><dt>Running costs a year</dt><dd data-out="om"></dd></div>
+      <div><dt>Revenue less debt and running costs</dt><dd data-out="net"></dd></div>
+      <div><dt>Fare that would break even</dt><dd data-out="fare_needed"></dd></div>
+    </dl>
+    <p class="sb__err">Every input has to be a number, zero or more, and the term at least a year.
+      The limits: $5,000M a mile, 200 million trips, a $5,000 fare, 50% interest, 200 years.</p>
+  </form>
+
+  <h2>Where this could be wrong</h2>
+  <div class="st__body">
+    <ul>
+      <li>The driver share is a prior, not a measurement, and in the model it does not depend
+        on how fast the train is. If Texans leave their cars at twice the rate the Spanish did,
+        the operating case gets comfortable. The construction case still does not close.</li>
+      <li>The benefits use a logit demand curve, which values the trip for the people who
+        switch at about {{G5_vtts_check.logit_cs_per_rider.1|d0}} a ride. A rough calculation with
+        USDOT's average values of time gives about {{G5_vtts_check.gc_rule_of_half_per_rider.1|d0}}. The
+        two are not measuring the same people, so neither proves the other wrong. I kept the
+        larger.</li>
+      <li>The cost anchors have different scopes and no line-item estimate is public. Some
+        include financing and property taxes, which are not resource costs, and the overrun
+        may repeat contingency. Charging only three quarters of the capital to Texas lifts
+        the median ratios to {{main.S1_social_capex_75_rate_7.bcr.1|f2}} and
+        {{main.S2_social_capex_75_rate_7.bcr.1|f2}}.</li>
+      <li>When the model is given more riders, it values each one a little less: the logit is
+        calibrated to a fixed fare elasticity, so higher shares imply more price-sensitive
+        riders. That restriction shapes the frontier above.</li>
+      <li>Operating cost is built from foreign and Californian benchmarks, not Texas labor and
+        insurance costs. It is the input that decides the operating test.</li>
+      <li>There is no network effect: a line that later reaches Austin and San Antonio would
+        share stations and trains. The screen above treats each pair alone.</li>
+      <li>Crash savings are counted in full. Drivers already weigh some of their own risk when
+        they choose, so part of that benefit may also sit inside the travelers' valuation. It
+        is about {{main.S1_rate_7.pv_crash_b.1|b1}} in present value.</li>
+    </ul>
+  </div>
+
+  <h2>Method, data and code</h2>
+  <div class="st__body">
+    <p>The full paper, the mathematical appendix, every parameter with its source and
+      class, and the results as JSON are below. The model is about 900 lines of Python
+      with {{meta.n_tests|int}} automated tests. One command rebuilds the results from the
+      processed data. The acquisition scripts rebuild the downloaded datasets from their
+      sources; the literature tables were compiled by hand, with a quote for every value. Raw TxDOT traffic counts are not redistributed, as
+      TxDOT's terms require; the script that fetches them is included.</p>
+    <ul class="st__files">
+      <li><a href="paper.html">The paper</a></li>
+      <li><a href="appendix.html">Mathematical appendix</a></li>
+      <li><a href="results.json">results.json</a></li>
+      <li><a href="repro/">Code, tests and data</a></li>
+    </ul>
+    <p class="st__note">Draft prepared December 2, 2026. Not peer reviewed. Nothing here uses
+      any employer's information.</p>
+  </div>
+
+  <footer class="wr-foot">
+    <p class="wr-share"><button type="button" data-share>[ share ]</button><span class="wr-share__status" data-share-status aria-live="polite"></span></p>
+    <p class="wr-more"><a href="../">[ the lab ]</a> <a href="../../">[ the rest of the site ]</a></p>
+  </footer>
+</article>
+</main>
+<script src="data.js"></script>
+<script src="study.js"></script>
+<script src="../share.js"></script>
+</body>
+</html>

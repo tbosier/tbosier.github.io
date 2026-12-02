@@ -1,0 +1,17 @@
+{
+  "url": "https://www.gobrightline.com/content/dam/brightline/pdfs/investor-relations/brightline-florida-march-2025-revenue-ridership-report.pdf",
+  "final_url": "https://www.gobrightline.com/content/dam/brightline/pdfs/investor-relations/brightline-florida-march-2025-revenue-ridership-report.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-02T09:05:49+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "df6f3bf1bc920c79f22e45fb9409de3ce454f0b5dd7954ef537b6d67ec81bb3f",
+  "bytes": 4551416,
+  "previous_sha256": "df6f3bf1bc920c79f22e45fb9409de3ce454f0b5dd7954ef537b6d67ec81bb3f",
+  "changed_since_previous": false,
+  "licence": "Brightline Florida investor-relations disclosure, (c) Brightline; posted publicly at gobrightline.com/investor-relations. Saved for research citation only; not redistributed.",
+  "note": "Brightline Florida monthly revenue and ridership report, 2025-03"
+}

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Taylor Bosier, the lab</title>
+    <link>https://tbosier.github.io/lab/</link>
+    <atom:link href="https://tbosier.github.io/lab/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Questions worked through with public data.</description>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 02 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Would high-speed rail between Dallas and Houston pay off?</title>
+      <link>https://tbosier.github.io/lab/dallas-houston-rail/</link>
+      <guid isPermaLink="true">https://tbosier.github.io/lab/dallas-houston-rail/</guid>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Draft, not yet reviewed. Running it would probably pay; building it would not. A probabilistic model of who would ride, what it would cost and who would pay, with the code and data.</description>
+    </item>
+  </channel>
+</rss>

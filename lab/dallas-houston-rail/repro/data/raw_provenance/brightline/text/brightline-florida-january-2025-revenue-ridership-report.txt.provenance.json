@@ -1,0 +1,9 @@
+{
+  "derived_from": "data/raw/brightline/brightline-florida-january-2025-revenue-ridership-report.pdf",
+  "derived_from_sha256": "416bde6d48f054ba67afbfbd93e1c8c3527bdb24a90ed7afd290d3a4e299a30d",
+  "method": "pdftoppm -r 300 -png | tesseract --psm 6 (OCR: no usable text layer)",
+  "tool": "tesseract 5.5.5; pdftoppm version 26.11.0",
+  "created_utc": "2026-12-02T09:32:04+00:00",
+  "sha256": "ca1aa23d9316ced18b1dea0c2520077e8c239f44bb5caa63d8fe6ffb27ed732f",
+  "note": "Derived text, not the source of record; the PDF is. OCR text can misread digits and drop decimal points, so OCR'd values are cross-checked in the script."
+}

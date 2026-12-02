@@ -194,9 +194,9 @@
       ["#experience", "Experience"],
       ["#about", "About"],
       ["#contact", "Contact"],
-      /* Last, so it lands on the original Writing link: main.js only tracks
+      /* Last, so it lands on the original Lab link: main.js only tracks
          the "#" links it captured at init, and this one is not among them. */
-      ["writing/", "Writing"]
+      ["lab/", "Lab"]
     ];
 
     /* THE EXISTING LINK NODES ARE REUSED, NEVER REPLACED.

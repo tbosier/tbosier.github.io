@@ -1,0 +1,17 @@
+{
+  "url": "https://www.arcgis.com/sharing/rest/content/items/f2396b7685d04f46a159196a4dc1ca59?f=json",
+  "final_url": "https://www.arcgis.com/sharing/rest/content/items/f2396b7685d04f46a159196a4dc1ca59?f=json",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-02T08:14:29+00:00",
+  "http_status": 200,
+  "content_type": "application/json;charset=utf-8",
+  "sha256": "1984f22c1ea93b2d0467fe3ac540ee0c3fe578274ace880ae3ac2ea6524a0432",
+  "bytes": 2695,
+  "previous_sha256": "1984f22c1ea93b2d0467fe3ac540ee0c3fe578274ace880ae3ac2ea6524a0432",
+  "changed_since_previous": false,
+  "licence": "Copyright Texas Department of Transportation (item licenseInfo, read 2026-12-02): 'provided for informational purposes only ... may not be used for commercial purposes or resold. Distribution of this content to third parties without TxDOT's written consent is strictly prohibited.' Do not redistribute raw files; share the script instead.",
+  "note": "ArcGIS item metadata"
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://data.transportation.gov/resource/yj5y-b2ir.json",
+  "final_url": "https://data.transportation.gov/resource/yj5y-b2ir.json?%24select=year%2Cquarter%2Ccount%28%2A%29&%24where=year%3E%3D2018&%24group=year%2Cquarter&%24order=year%2Cquarter&%24limit=500",
+  "method": "GET",
+  "query": {
+    "$select": "year,quarter,count(*)",
+    "$where": "year>=2018",
+    "$group": "year,quarter",
+    "$order": "year,quarter",
+    "$limit": "500"
+  },
+  "post_data": {},
+  "query_string": "%24select=year%2Cquarter%2Ccount%28%2A%29&%24where=year%3E%3D2018&%24group=year%2Cquarter&%24order=year%2Cquarter&%24limit=500",
+  "retrieved_utc": "2026-12-02T09:05:46+00:00",
+  "http_status": 200,
+  "content_type": "application/json;charset=utf-8",
+  "sha256": "40a45a0094a716eea8a3b4e458e05af75606af1a72a64ff92fc5dddec8abfe53",
+  "bytes": 1519,
+  "previous_sha256": "40a45a0094a716eea8a3b4e458e05af75606af1a72a64ff92fc5dddec8abfe53",
+  "changed_since_previous": false,
+  "licence": "Public Domain U.S. Government (USGOV_WORKS), https://www.usa.gov/government-works; attribution: US DOT Office of the Assistant Secretary for Aviation and International Affairs",
+  "note": "Row counts per quarter for the whole of Table 6, 2018 on"
+}

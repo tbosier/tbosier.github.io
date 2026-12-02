@@ -1,0 +1,17 @@
+{
+  "url": "https://data.transportation.gov/api/views/4f3n-jbg2.json",
+  "final_url": "https://data.transportation.gov/api/views/4f3n-jbg2.json",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-02T08:24:07+00:00",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "sha256": "f01798652737774c3a41027764d0b84a7b87ed1b83946faf28bf3d9d43d2de36",
+  "bytes": 47638,
+  "previous_sha256": "f01798652737774c3a41027764d0b84a7b87ed1b83946faf28bf3d9d43d2de36",
+  "changed_since_previous": false,
+  "licence": "Public Domain U.S. Government (USGOV_WORKS), https://www.usa.gov/government-works; attribution: US DOT Office of the Assistant Secretary for Aviation and International Affairs",
+  "note": "Socrata view metadata (column definitions = data dictionary) for table1"
+}

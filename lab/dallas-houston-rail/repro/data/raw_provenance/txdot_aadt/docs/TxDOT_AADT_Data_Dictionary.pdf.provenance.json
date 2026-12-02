@@ -1,0 +1,17 @@
+{
+  "url": "https://www.arcgis.com/sharing/rest/content/items/f2396b7685d04f46a159196a4dc1ca59/data",
+  "final_url": "https://www.arcgis.com/itemdata/92d347a7683b26a11dab76ccf9a5cac2/f2396b7685d04f46a159196a4dc1ca59/TxDOT_AADT_Data_Dictionary.pdf?response-cache-control=max-age%3D0%2C%20s-maxage%3D600%2C%20v%3D1745431271000&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEH0aCXVzLWVhc3QtMSJGMEQCIDENOSvAj7gnNh%2F4jl9dXqkFwatk9eFMZZ0G%2BC%2FwLuo9AiArKg7P2gJnWL4yUZWiC7FaFDfTLZIHyxcHLtn6R2k7ZCqzBQhGEAAaDDYwNDc1ODEwMjY2NSIMIMd9PPoWQufemU3EKpAFgjlseBs4RmVPcCrEPrev436vcP2RrD7k6mWWWe38O6A3q5PME%2FBtUA8Jwd%2BVtKTNJgpREGLRlHS6%2BhKKEhRetPq7L2egSEQy00Oe%2B2Tcj2RN00tv3ehkJFA72ggbzCoae8Hpqh7Wb3pWyAToLCvuTCcF%2B4eLAyyxpH6vN8WXjAHignLnl30jxckik070QSLtQbDdk5VfyjIl5YcTED65xHmnUVZK1A8DaeNDtkCCS4%2F0azIrkbwILWfMjFQw0W7%2FSus0lq2pzqYR9J5SkLMNdRqb5tV2eWRCggW7JirDB0tCb71n1aP8%2FaF8LTcimYuiwek%2BMXJ2zOxP6Rrs2gGQSzNuY4yEZW3mgke4rEyePxV6%2Fj%2BDs7GTL0hQEVbdWaW7hnnaZPK%2FpjepoOF5FE0cBw05b9%2FbKVg3PQU8BMiSl8VaERWjd6FXd2la9MH1YjgixQgXKaDVH8Pj8NyCBIcWqCGj0zwu3vZ7G92cN8zwsIbEaoXum%2Fn1Y1s3W7F4T6u1aBto%2BUSctIG%2ByPKpwAaw0eBcUjzo7ZVbg0BN4rE4dfPUS8YeHLle4IaziYZ7VNFWOC%2BEMeFY%2FQgO0Wzx20GY5CEztl3Wz2pt4DNUpEV98D9VhlEBWHcQJ5pInCCUdZ2IeWz8ACeitmNIAIa2hzv%2BrHqhDzChFADccoiWa6HZvrLhsYzynV%2BjZaXOcIMb0a51SGZ1VPLds81WVWEpIZSSsUklDM5U295%2BHjAhE6PEAkw8OUp3Efird0KY4N6RTEDzQO1plbvZLhfzV0YAMnDYFKqfGq4QwcErispiwFsZ3McNuEDx%2BU%2B6AlGQNA8XSSqDm2v9uPgOZ9vR8HtA3Qruf1544nTw2CPRYdcWxm0oeTwwksm%2B2AY6sgFStTMDV3zSxq1qQY1OsLQfGqZ3b6l3qX%2BryRPlJeELYqFBJuOS7kkrYE4GjJw5yuR2DcCl9gC%2FmFei%2FIuw%2BqKzN94DlqMjftBTpJIjjAfbwmQwPntAnI1B7A2JATVWuHT0QUw8zpB2szSuMjX5uv0TBD6YCcjcKkUiDSfHxZxo12S51jPXo0gVzhzgxShPd6lFuIGL7UKvN%2FmiDMGwOVehONTZ2%2BFSxEOZpnO0BD9ut254&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20261202T081259Z&X-Amz-SignedHeaders=host&X-Amz-Credential=ASIAYZTTEKKER6ROZKZI%2F20261202%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Expires=600&X-Amz-Signature=8f03df7db38eaf2626adc9fe790766f792a1da5c1894c45796b593b330bd415c",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-02T08:14:30+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "dc0816b04b734d9ac3f9492e3a26c04456423f9e66f30e748bc2d91d647d998f",
+  "bytes": 70470,
+  "previous_sha256": "dc0816b04b734d9ac3f9492e3a26c04456423f9e66f30e748bc2d91d647d998f",
+  "changed_since_previous": false,
+  "licence": "Copyright Texas Department of Transportation (item licenseInfo, read 2026-12-02): 'provided for informational purposes only ... may not be used for commercial purposes or resold. Distribution of this content to third parties without TxDOT's written consent is strictly prohibited.' Do not redistribute raw files; share the script instead.",
+  "note": "data dictionary PDF (not executed)"
+}

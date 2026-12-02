@@ -23,6 +23,8 @@ assets/js/main.js     Every behavior; one module per feature, no dependencies
 assets/js/door.js     The door: kills the page, boots a tty, waits for a keystroke
 brain/                Taylor's Brain. A separate page with its own design
                       system; see below. Marked noindex.
+lab/                  The lab: research studies with their code and data
+writing/              Redirect stubs to lab/ for the removed essays
 resume/               The LaTeX source the PDF is built from
 assets/resume/        The published resume PDF
 assets/images/        Portrait, favicons, social card
@@ -144,39 +146,9 @@ not be a darkroom.
 - **Familiars** (closed) — the cats, hung as a formal exhibition.
 - **Current obsession** — Rust, as a man page crossed with a photocopied zine.
   Replace this room when the obsession changes; that is the point of it.
-- **Opinions nobody requested** — an index of opinions, newest first, and
-  each opinion on its own page: `#/opinions` is the index and
-  `#/opinions/002` is one piece. The room's `page()` hook shows the piece and
-  hides the rest; an id with no piece behind it lands on the index. Each
-  piece also links to its shareable page under `writing/` (below).
-
-  Opinion 002, "Vibe coding is a skill issue", is a plain essay with no
-  exhibit. It comes out of interviewing engineers who were allowed any AI tool
-  in the open. An earlier version mocked candidates (their credentials, an
-  overlay, "Windows-brained"); those lines were cut, and the essay now argues
-  about tools and skill.
-
-  Opinion 001 is argued properly, with the paper that supports it *and* the
-  paper that complicates it, and a live exhibit that demonstrates the claim
-  rather than asserting it.
-
-  The claim is **not** "charts should have transitions". Bars that tween on a
-  filter change are table stakes; Power BI and Tableau have shipped that for
-  years, and the essay concedes it out loud as *act one*. The claim is that **a
-  dashboard should be able to explain any number it shows, and an explanation
-  is a sequence** — so *act two* lets you click any bar and watch it come apart
-  into the four terms that produced it, one at a time, landing back on the
-  height you started from. A BI tool will not do that, because its unit of
-  composition is the chart and the thing being explained is one mark.
-
-  Two rules keep the exhibit honest. **The series is generated from those four
-  terms, not typed in** — see `COMP` and `SEASON` in the opinions module — so
-  the waterfall cannot drift out of agreement with the bar; change a term and
-  every total changes with it. And **both charts in act one carry the hover
-  readout and the drill-down**, so the only difference between them is the
-  transition. Giving the animated one exclusive access to exact values would
-  stop the comparison isolating animation, which is the exact confound the
-  Tversky review it cites is about.
+- **The lab** (was Opinions nobody requested). An index only: each study is
+  its own page under `lab/` (below), and the room links to it. Old addresses
+  (`#/opinions`, `#/opinions/002`) land here through `ALIASES` in the router.
 - **Things which currently have no purpose** — a dead end, and a note to future
   Taylor kept in `localStorage` and sent nowhere.
 
@@ -193,9 +165,7 @@ the shell, and its address opens the map. Delete its line there to open it
 again, once the real photographs are in.
 
 **Constraints that still apply in here.** Reduced motion collapses every
-entrance and every transition — including, pointedly, the one chart that is
-arguing in favour of animation, which then says on the page that it has just
-undercut itself. Nothing uses `innerHTML` for text. No employer's data, corpus,
+entrance and every transition. Nothing uses `innerHTML` for text. No employer's data, corpus,
 customer or commercial term appears anywhere, exactly as on the front of the
 site.
 
@@ -236,31 +206,44 @@ pdfinfo assets/resume/tbosier_resume2.pdf | grep Pages
 Then bump the "Last updated" line in `cv.html`. Both the nav button and the
 hero's download button point at `assets/resume/tbosier_resume2.pdf`.
 
-## Writing
+## The lab
 
-`writing/` is the shareable copy of the opinions room: one static page per
-essay at a clean URL, with a canonical link, Open Graph and Twitter tags (each
-essay has its own 1200x630 card), JSON-LD, a share button (`share.js`: the
-share sheet on phones, the clipboard elsewhere), an RSS feed at
-`writing/feed.xml`, and sitemap entries. These pages are the canonical ones;
-the room in `brain/` keeps its own copy for the art and links to them.
+`lab/` replaced the writing section in December 2026. It holds studies worked
+through with public data, each with its paper, appendix, results, code and
+data. `lab/index.html` lists them, newest first, with a status (Draft until
+reviewed); `lab/feed.xml` is the RSS feed; `lab/share.js` is the share button.
 
-`writing.css` copies sections 1, 2 and 11 of `brain/brain.css`, and
-`exhibit.js` is Opinion 001's exhibit lifted from `brain/brain.js`. Change
-either original and the copy here has to follow.
+The old essays were removed. `writing/index.html` and the two old essay URLs
+are redirect stubs to `lab/` (noindex) so shared links do not 404, and
+`writing/feed.xml` serves the lab's feed so old subscriptions keep working.
 
-Publishing a new essay:
+`lab/lab.css` copies sections 1, 2 and 11 of `brain/brain.css` (by way of the
+old `writing.css`) and adds the figure system: an estimate is a filled dot
+with a 90% interval line, an observed value is a ring, and every figure has a
+table under it. Rows of the dot-and-interval figures and the points of the
+air-share figure take keyboard focus and show their readout; the heat map and
+the tornado chart read out on hover only, so their tables are the keyboard
+path. Escape closes any readout.
 
-1. Add the piece to the opinions room in `brain/index.html` (a
-   `data-op-piece` block and a line in its index), with a `[ shareable page ]`
-   link like the others.
-2. Copy an existing `writing/<slug>/index.html`, change the slug, title,
-   description, date, canonical and og:url, JSON-LD and the essay body.
-3. Make its card: render a 1200x630 PNG to `writing/<slug>/card.png`.
-4. Add it, newest first, to `writing/index.html`, `writing/feed.xml` (and bump
-   `lastBuildDate`) and `sitemap.xml`.
+A study page is generated, not hand-edited. For the Dallas-Houston rail study
+the source of truth is the research folder (`hsr_texas/` outside this repo):
+`scripts/run_all.py` writes `results.json`, and `scripts/build_site.py <this
+repo>/lab` renders `index.html`, `paper.html` and `appendix.html` from
+templates, writes `data.js` from the results and copies the code and data to
+`repro/`. Only `study.js` and `lab.css` are edited here. Every number on the
+page is a template token filled from `results.json`, so the prose cannot
+drift from the model. Two kinds of number are not tokens: the sandbox's
+defaults (the original back-of-envelope) and literal facts from sources
+(dates, past cost estimates). Draft studies carry `noindex` and stay out of
+`sitemap.xml` until reviewed.
 
+GitHub Pages runs Jekyll by default, which may turn the Markdown copies in a
+study's `repro/` into pages of their own without `noindex`. Decide on
+`.nojekyll` or an exclude list before publishing a draft.
 
+Adding a study: build it the same way into `lab/<slug>/`, then add it newest
+first to `lab/index.html`, `lab/feed.xml` (bump `lastBuildDate`),
+`sitemap.xml`, and the lab room's index in `brain/index.html`.
 
 - **Nothing confidential.** No employer's corpus sizes, customer names,
   contract terms, or internal counts, on the page, in the résumé, or in a

@@ -1,0 +1,17 @@
+{
+  "url": "https://nhts.ornl.gov/od/assets/doc/2022_NextGen_NHTS_Passenger_OD_Data_Methodology_Addendum.pdf",
+  "final_url": "https://nhts.ornl.gov/od/assets/doc/2022_NextGen_NHTS_Passenger_OD_Data_Methodology_Addendum.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-02T08:21:11+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "48466188e7c03dd4471a9a036f4dac0d40271c6f4532b71ac7b07097934c9292",
+  "bytes": 351028,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "FHWA NextGen NHTS OD data, US DOT / FHWA public release via nhts.ornl.gov/od; US Government-sponsored data, no licence restriction stated on the portal (check the Technical Release Note before redistribution).",
+  "note": "NextGen NHTS OD documentation (not executed)"
+}

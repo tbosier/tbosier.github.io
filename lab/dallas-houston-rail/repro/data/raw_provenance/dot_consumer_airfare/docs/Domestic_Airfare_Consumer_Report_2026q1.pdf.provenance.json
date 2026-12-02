@@ -1,0 +1,17 @@
+{
+  "url": "https://www.transportation.gov/sites/dot.gov/files/2026-09/Domestic%20Airfare%20Consumer%20Report%202026q1.pdf",
+  "final_url": "https://www.transportation.gov/sites/dot.gov/files/2026-09/Domestic%20Airfare%20Consumer%20Report%202026q1.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-02T08:24:16+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "3336cf2615a4cdfc0b0be839f711367b2102948e0dc7e29e2ebde8ffcf627951",
+  "bytes": 1458670,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public Domain U.S. Government (USGOV_WORKS), https://www.usa.gov/government-works; attribution: US DOT Office of the Assistant Secretary for Aviation and International Affairs",
+  "note": "Consumer Airfare Report PDF"
+}

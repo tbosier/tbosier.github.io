@@ -1,0 +1,17 @@
+{
+  "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/metro/totals/csa-est2025-alldata.csv",
+  "final_url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/metro/totals/csa-est2025-alldata.csv",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-02T08:15:59+00:00",
+  "http_status": 200,
+  "content_type": "text/csv",
+  "sha256": "91fd3621ba852de9970739451e4b539b47e72da5afe31458778c41ac0450210f",
+  "bytes": 632859,
+  "previous_sha256": "91fd3621ba852de9970739451e4b539b47e72da5afe31458778c41ac0450210f",
+  "changed_since_previous": false,
+  "licence": "US Census Bureau, US Government work, public domain (https://www.census.gov/about/policies/open-gov/open-data.html)",
+  "note": "PEP metro/micro totals"
+}

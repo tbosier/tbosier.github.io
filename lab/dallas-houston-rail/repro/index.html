@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code, tests and data, Dallas-Houston rail study</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../assets/images/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../lab.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="wr-top">
+  <a class="wr-top__home" href="../">The study</a>
+  <a class="wr-top__index" href="../../">The lab</a>
+</header>
+<main class="wr">
+<article class="st st--doc">
+<p class="op__no"><span class="lab-status">Draft, not yet reviewed</span></p>
+<h1>Code, tests and data</h1>
+<p>Everything needed to rerun the study, except raw TxDOT counts (not redistributable; <code>scripts/fetch_aadt.py</code> fetches them). Start with <a href="README.md">README.md</a>.</p>
+<ul class="st__files">
+<li><a href="PLAN.md">PLAN.md</a></li>
+<li><a href="README.md">README.md</a></li>
+<li><a href="data/processed/air_car_airportpair_quarterly.csv">data/processed/air_car_airportpair_quarterly.csv</a></li>
+<li><a href="data/processed/air_car_check_airport_vs_city.csv">data/processed/air_car_check_airport_vs_city.csv</a></li>
+<li><a href="data/processed/air_car_citypair_annual.csv">data/processed/air_car_citypair_annual.csv</a></li>
+<li><a href="data/processed/air_car_citypair_quarterly.csv">data/processed/air_car_citypair_quarterly.csv</a></li>
+<li><a href="data/processed/air_crosscheck_airport_pairs.csv">data/processed/air_crosscheck_airport_pairs.csv</a></li>
+<li><a href="data/processed/air_crosscheck_annual.csv">data/processed/air_crosscheck_annual.csv</a></li>
+<li><a href="data/processed/air_rail_share.csv">data/processed/air_rail_share.csv</a></li>
+<li><a href="data/processed/census_msa_population.csv">data/processed/census_msa_population.csv</a></li>
+<li><a href="data/processed/cost_benchmarks.csv">data/processed/cost_benchmarks.csv</a></li>
+<li><a href="data/processed/florida_air_airportpair_quarterly.csv">data/processed/florida_air_airportpair_quarterly.csv</a></li>
+<li><a href="data/processed/florida_air_citypair_quarterly.csv">data/processed/florida_air_citypair_quarterly.csv</a></li>
+<li><a href="data/processed/florida_check.csv">data/processed/florida_check.csv</a></li>
+<li><a href="data/processed/florida_nhts_od_directional.csv">data/processed/florida_nhts_od_directional.csv</a></li>
+<li><a href="data/processed/nhts_od_citypair_annual.csv">data/processed/nhts_od_citypair_annual.csv</a></li>
+<li><a href="data/processed/nhts_od_texas_triangle_directional.csv">data/processed/nhts_od_texas_triangle_directional.csv</a></li>
+<li><a href="data/processed/t100_segment_airport_pair_monthly.csv">data/processed/t100_segment_airport_pair_monthly.csv</a></li>
+<li><a href="data/processed/t100_segment_citypair_annual.csv">data/processed/t100_segment_citypair_annual.csv</a></li>
+<li><a href="data/raw_provenance/brightline/brightline-florida-april-2025-revenue-ridership-report.pdf.provenance.json">data/raw_provenance/brightline/brightline-florida-april-2025-revenue-ridership-report.pdf.provenance.json</a></li>
+<li><a href="data/raw_provenance/brightline/brightline-florida-august-2025-revenue-ridership-report.pdf.provenance.json">data/raw_provenance/brightline/brightline-florida-august-2025-revenue-ridership-report.pdf.provenance.json</a></li>
+<li><a href="data/raw_provenance/brightline/brightline-florida-december-2024-revenue-ridership-report.pdf.provenance.json">data/raw_provenance/brightline/brightline-florida-december-2024-revenue-ridership-report.pdf.provenance.json</a></li>
+<li><a href="data/raw_provenance/brightline/brightline-florida-december-2025-revenue-and-ridership-report.pdf.provenance.json">data/raw_provenance/brightline/brightline-florida-december-2025-revenue-and-ridership-report.pdf.provenance.json</a></li>
+<li><a href="data/raw_provenance/brightline/brightline-florida-february-2025-revenue-ridership-report.pdf.provenance.json">data/raw_provenance/brightline/brightline-florida-february-2025-revenue-ridership-report.pdf.provenance.json</a></li>
+<li><a href="data/raw_provenance/brightline/brightline-florida-january-2025-revenue-ridership-report.pdf.provenance.json">data/raw_provenance/brightline/brightline-florida-january-2025-revenue-ridership-report.pdf.provenance.json</a></li>
+<li><a href="data/raw_provenance/brightline/brightline-florida-july-2025-revenue-and-ridership-report.pdf.provenance.json">data/raw_provenance/brightline/brightline-florida-july-2025-revenue-and-ridership-report.pdf.provenance.json</a></li>
+<li><a href="data/raw_provenance/brightline/brightline-florida-june-2025-revenue-and-ridership-report.pdf.provenance.json">data/raw_provenance/brightline/brightline-florida-june-2025-revenue-and-ridership-report.pdf.provenance.json</a></li>
+<li><a href="data/raw_provenance/brightline/brightline-florida-march-2025-revenue-ridership-report.pdf.provenance.json">data/raw_provenance/brightline/brightline-florida-march-2025-revenue-ridership-report.pdf.provenance.json</a></li>
+<li><a href="data/raw_provenance/brightline/brightline-florida-may-2025-revenue-and-ridership-report.pdf.provenance.json">data/raw_provenance/brightline/brightline-florida-may-2025-revenue-and-ridership-report.pdf.provenance.json</a></li>
+<li><a href="data/raw_provenance/brightline/brightline-florida-november-2025-revenue-and-ridership-report.pdf.provenance.json">data/raw_provenance/brightline/brightline-florida-november-2025-revenue-and-ridership-report.pdf.provenance.json</a></li>
+<li><a href="data/raw_provenance/brightline/brightline-florida-october-2025-revenue-and-ridership-report.pdf.provenance.json">data/raw_provenance/brightline/brightline-florida-october-2025-revenue-and-ridership-report.pdf.provenance.json</a></li>
+<li><a href="data/raw_provenance/brightline/brightline-florida-september-2025-revenue-and-ridership-report.pdf.provenance.json">data/raw_provenance/brightline/brightline-florida-september-2025-revenue-and-ridership-report.pdf.provenance.json</a></li>
+<li><a href="data/raw_provenance/brightline/docs/042325-brightline-fast-facts.pdf.provenance.json">data/raw_provenance/brightline/docs/042325-brightline-fast-facts.pdf.provenance.json</a></li>
+<li><a href="data/raw_provenance/brightline/docs/masstransitmag_brightline_unveils_orlando_station_2023-04-21.html.provenance.json">data/raw_provenance/brightline/docs/masstransitmag_brightline_unveils_orlando_station_2023-04-21.html.provenance.json</a></li>
+<li><a href="data/raw_provenance/brightline/docs/sec_ex99-1_louis_berger_ridership_study_2018.htm.provenance.json">data/raw_provenance/brightline/docs/sec_ex99-1_louis_berger_ridership_study_2018.htm.provenance.json</a></li>
+<li><a href="data/raw_provenance/brightline/text/brightline-florida-april-2025-revenue-ridership-report.txt.provenance.json">data/raw_provenance/brightline/text/brightline-florida-april-2025-revenue-ridership-report.txt.provenance.json</a></li>
+<li><a href="data/raw_provenance/brightline/text/brightline-florida-august-2025-revenue-ridership-report.txt.provenance.json">data/raw_provenance/brightline/text/brightline-florida-august-2025-revenue-ridership-report.txt.provenance.json</a></li>
+<li><a href="data/raw_provenance/brightline/text/brightline-florida-december-2024-revenue-ridership-report.txt.provenance.json">data/raw_provenance/brightline/text/brightline-florida-december-2024-revenue-ridership-report.txt.provenance.json</a></li>
+<li><a href="data/raw_provenance/brightline/text/brightline-florida-december-2025-revenue-and-ridership-report.txt.provenance.json">data/raw_provenance/brightline/text/brightline-florida-december-2025-revenue-and-ridership-report.txt.provenance.json</a></li>
+<li><a href="data/raw_provenance/brightline/text/brightline-florida-february-2025-revenue-ridership-report.txt.provenance.json">data/raw_provenance/brightline/text/brightline-florida-february-2025-revenue-ridership-report.txt.provenance.json</a></li>
+<li><a href="data/raw_provenance/brightline/text/brightline-florida-january-2025-revenue-ridership-report.txt.provenance.json">data/raw_provenance/brightline/text/brightline-florida-january-2025-revenue-ridership-report.txt.provenance.json</a></li>
+<li><a href="data/raw_provenance/brightline/text/brightline-florida-july-2025-revenue-and-ridership-report.txt.provenance.json">data/raw_provenance/brightline/text/brightline-florida-july-2025-revenue-and-ridership-report.txt.provenance.json</a></li>
+<li><a href="data/raw_provenance/brightline/text/brightline-florida-june-2025-revenue-and-ridership-report.txt.provenance.json">data/raw_provenance/brightline/text/brightline-florida-june-2025-revenue-and-ridership-report.txt.provenance.json</a></li>
+<li><a href="data/raw_provenance/brightline/text/brightline-florida-march-2025-revenue-ridership-report.txt.provenance.json">data/raw_provenance/brightline/text/brightline-florida-march-2025-revenue-ridership-report.txt.provenance.json</a></li>
+<li><a href="data/raw_provenance/brightline/text/brightline-florida-may-2025-revenue-and-ridership-report.txt.provenance.json">data/raw_provenance/brightline/text/brightline-florida-may-2025-revenue-and-ridership-report.txt.provenance.json</a></li>
+<li><a href="data/raw_provenance/brightline/text/brightline-florida-november-2025-revenue-and-ridership-report.txt.provenance.json">data/raw_provenance/brightline/text/brightline-florida-november-2025-revenue-and-ridership-report.txt.provenance.json</a></li>
+<li><a href="data/raw_provenance/brightline/text/brightline-florida-october-2025-revenue-and-ridership-report.txt.provenance.json">data/raw_provenance/brightline/text/brightline-florida-october-2025-revenue-and-ridership-report.txt.provenance.json</a></li>
+<li><a href="data/raw_provenance/brightline/text/brightline-florida-september-2025-revenue-and-ridership-report.txt.provenance.json">data/raw_provenance/brightline/text/brightline-florida-september-2025-revenue-and-ridership-report.txt.provenance.json</a></li>
+<li><a href="data/raw_provenance/bts_t100_segment/t100_domestic_segment_texas_2010.zip.provenance.json">data/raw_provenance/bts_t100_segment/t100_domestic_segment_texas_2010.zip.provenance.json</a></li>
+<li><a href="data/raw_provenance/bts_t100_segment/t100_domestic_segment_texas_2011.zip.provenance.json">data/raw_provenance/bts_t100_segment/t100_domestic_segment_texas_2011.zip.provenance.json</a></li>
+<li><a href="data/raw_provenance/bts_t100_segment/t100_domestic_segment_texas_2012.zip.provenance.json">data/raw_provenance/bts_t100_segment/t100_domestic_segment_texas_2012.zip.provenance.json</a></li>
+<li><a href="data/raw_provenance/bts_t100_segment/t100_domestic_segment_texas_2013.zip.provenance.json">data/raw_provenance/bts_t100_segment/t100_domestic_segment_texas_2013.zip.provenance.json</a></li>
+<li><a href="data/raw_provenance/bts_t100_segment/t100_domestic_segment_texas_2014.zip.provenance.json">data/raw_provenance/bts_t100_segment/t100_domestic_segment_texas_2014.zip.provenance.json</a></li>
+<li><a href="data/raw_provenance/bts_t100_segment/t100_domestic_segment_texas_2015.zip.provenance.json">data/raw_provenance/bts_t100_segment/t100_domestic_segment_texas_2015.zip.provenance.json</a></li>
+<li><a href="data/raw_provenance/bts_t100_segment/t100_domestic_segment_texas_2016.zip.provenance.json">data/raw_provenance/bts_t100_segment/t100_domestic_segment_texas_2016.zip.provenance.json</a></li>
+<li><a href="data/raw_provenance/bts_t100_segment/t100_domestic_segment_texas_2017.zip.provenance.json">data/raw_provenance/bts_t100_segment/t100_domestic_segment_texas_2017.zip.provenance.json</a></li>
+<li><a href="data/raw_provenance/bts_t100_segment/t100_domestic_segment_texas_2018.zip.provenance.json">data/raw_provenance/bts_t100_segment/t100_domestic_segment_texas_2018.zip.provenance.json</a></li>
+<li><a href="data/raw_provenance/bts_t100_segment/t100_domestic_segment_texas_2019.zip.provenance.json">data/raw_provenance/bts_t100_segment/t100_domestic_segment_texas_2019.zip.provenance.json</a></li>
+<li><a href="data/raw_provenance/bts_t100_segment/t100_domestic_segment_texas_2020.zip.provenance.json">data/raw_provenance/bts_t100_segment/t100_domestic_segment_texas_2020.zip.provenance.json</a></li>
+<li><a href="data/raw_provenance/bts_t100_segment/t100_domestic_segment_texas_2021.zip.provenance.json">data/raw_provenance/bts_t100_segment/t100_domestic_segment_texas_2021.zip.provenance.json</a></li>
+<li><a href="data/raw_provenance/bts_t100_segment/t100_domestic_segment_texas_2022.zip.provenance.json">data/raw_provenance/bts_t100_segment/t100_domestic_segment_texas_2022.zip.provenance.json</a></li>
+<li><a href="data/raw_provenance/bts_t100_segment/t100_domestic_segment_texas_2023.zip.provenance.json">data/raw_provenance/bts_t100_segment/t100_domestic_segment_texas_2023.zip.provenance.json</a></li>
+<li><a href="data/raw_provenance/bts_t100_segment/t100_domestic_segment_texas_2024.zip.provenance.json">data/raw_provenance/bts_t100_segment/t100_domestic_segment_texas_2024.zip.provenance.json</a></li>
+<li><a href="data/raw_provenance/bts_t100_segment/t100_domestic_segment_texas_2025.zip.provenance.json">data/raw_provenance/bts_t100_segment/t100_domestic_segment_texas_2025.zip.provenance.json</a></li>
+<li><a href="data/raw_provenance/bts_t100_segment/t100_domestic_segment_texas_2026.zip.provenance.json">data/raw_provenance/bts_t100_segment/t100_domestic_segment_texas_2026.zip.provenance.json</a></li>
+<li><a href="data/raw_provenance/census_pep/cbsa-est2020-alldata.csv.provenance.json">data/raw_provenance/census_pep/cbsa-est2020-alldata.csv.provenance.json</a></li>
+<li><a href="data/raw_provenance/census_pep/cbsa-est2025-alldata.csv.provenance.json">data/raw_provenance/census_pep/cbsa-est2025-alldata.csv.provenance.json</a></li>
+<li><a href="data/raw_provenance/census_pep/csa-est2025-alldata.csv.provenance.json">data/raw_provenance/census_pep/csa-est2025-alldata.csv.provenance.json</a></li>
+<li><a href="data/raw_provenance/census_pep/docs/CBSA-EST2025-alldata.pdf.provenance.json">data/raw_provenance/census_pep/docs/CBSA-EST2025-alldata.pdf.provenance.json</a></li>
+<li><a href="data/raw_provenance/dot_consumer_airfare/docs/Domestic_Airfare_Consumer_Report_2026q1.pdf.provenance.json">data/raw_provenance/dot_consumer_airfare/docs/Domestic_Airfare_Consumer_Report_2026q1.pdf.provenance.json</a></li>
+<li><a href="data/raw_provenance/dot_consumer_airfare/docs/rosap_dot_75809_DS1.pdf.provenance.json">data/raw_provenance/dot_consumer_airfare/docs/rosap_dot_75809_DS1.pdf.provenance.json</a></li>
+<li><a href="data/raw_provenance/dot_consumer_airfare/table1_4f3n-jbg2_metadata.json.provenance.json">data/raw_provenance/dot_consumer_airfare/table1_4f3n-jbg2_metadata.json.provenance.json</a></li>
+<li><a href="data/raw_provenance/dot_consumer_airfare/table1_4f3n-jbg2_quarter_counts.json.provenance.json">data/raw_provenance/dot_consumer_airfare/table1_4f3n-jbg2_quarter_counts.json.provenance.json</a></li>
+<li><a href="data/raw_provenance/dot_consumer_airfare/table1_4f3n-jbg2_texas_triangle.json.provenance.json">data/raw_provenance/dot_consumer_airfare/table1_4f3n-jbg2_texas_triangle.json.provenance.json</a></li>
+<li><a href="data/raw_provenance/dot_consumer_airfare/table1a_tfrh-tu9e_metadata.json.provenance.json">data/raw_provenance/dot_consumer_airfare/table1a_tfrh-tu9e_metadata.json.provenance.json</a></li>
+<li><a href="data/raw_provenance/dot_consumer_airfare/table1a_tfrh-tu9e_quarter_counts.json.provenance.json">data/raw_provenance/dot_consumer_airfare/table1a_tfrh-tu9e_quarter_counts.json.provenance.json</a></li>
+<li><a href="data/raw_provenance/dot_consumer_airfare/table1a_tfrh-tu9e_texas_triangle.json.provenance.json">data/raw_provenance/dot_consumer_airfare/table1a_tfrh-tu9e_texas_triangle.json.provenance.json</a></li>
+<li><a href="data/raw_provenance/dot_consumer_airfare/table6_yj5y-b2ir_metadata.json.provenance.json">data/raw_provenance/dot_consumer_airfare/table6_yj5y-b2ir_metadata.json.provenance.json</a></li>
+<li><a href="data/raw_provenance/dot_consumer_airfare/table6_yj5y-b2ir_quarter_counts.json.provenance.json">data/raw_provenance/dot_consumer_airfare/table6_yj5y-b2ir_quarter_counts.json.provenance.json</a></li>
+<li><a href="data/raw_provenance/dot_consumer_airfare/table6_yj5y-b2ir_texas_triangle.json.provenance.json">data/raw_provenance/dot_consumer_airfare/table6_yj5y-b2ir_texas_triangle.json.provenance.json</a></li>
+<li><a href="data/raw_provenance/dot_consumer_airfare_florida/table1a_tfrh-tu9e_florida.json.provenance.json">data/raw_provenance/dot_consumer_airfare_florida/table1a_tfrh-tu9e_florida.json.provenance.json</a></li>
+<li><a href="data/raw_provenance/dot_consumer_airfare_florida/table1a_tfrh-tu9e_florida_market_airports_1.json.provenance.json">data/raw_provenance/dot_consumer_airfare_florida/table1a_tfrh-tu9e_florida_market_airports_1.json.provenance.json</a></li>
+<li><a href="data/raw_provenance/dot_consumer_airfare_florida/table1a_tfrh-tu9e_florida_market_airports_2.json.provenance.json">data/raw_provenance/dot_consumer_airfare_florida/table1a_tfrh-tu9e_florida_market_airports_2.json.provenance.json</a></li>
+<li><a href="data/raw_provenance/dot_consumer_airfare_florida/table1a_tfrh-tu9e_metadata.json.provenance.json">data/raw_provenance/dot_consumer_airfare_florida/table1a_tfrh-tu9e_metadata.json.provenance.json</a></li>
+<li><a href="data/raw_provenance/dot_consumer_airfare_florida/table6_yj5y-b2ir_florida.json.provenance.json">data/raw_provenance/dot_consumer_airfare_florida/table6_yj5y-b2ir_florida.json.provenance.json</a></li>
+<li><a href="data/raw_provenance/dot_consumer_airfare_florida/table6_yj5y-b2ir_metadata.json.provenance.json">data/raw_provenance/dot_consumer_airfare_florida/table6_yj5y-b2ir_metadata.json.provenance.json</a></li>
+<li><a href="data/raw_provenance/dot_consumer_airfare_florida/table6_yj5y-b2ir_quarter_counts_2018on.json.provenance.json">data/raw_provenance/dot_consumer_airfare_florida/table6_yj5y-b2ir_quarter_counts_2018on.json.provenance.json</a></li>
+<li><a href="data/raw_provenance/nhts_nextgen_od/2020_Passenger_OD_Annual_Dictionary.xlsx.provenance.json">data/raw_provenance/nhts_nextgen_od/2020_Passenger_OD_Annual_Dictionary.xlsx.provenance.json</a></li>
+<li><a href="data/raw_provenance/nhts_nextgen_od/2020_Passenger_OD_Annual_v2.zip.provenance.json">data/raw_provenance/nhts_nextgen_od/2020_Passenger_OD_Annual_v2.zip.provenance.json</a></li>
+<li><a href="data/raw_provenance/nhts_nextgen_od/2021_Passenger_OD_Annual.zip.provenance.json">data/raw_provenance/nhts_nextgen_od/2021_Passenger_OD_Annual.zip.provenance.json</a></li>
+<li><a href="data/raw_provenance/nhts_nextgen_od/2021_Passenger_OD_Annual_Dictionary.xlsx.provenance.json">data/raw_provenance/nhts_nextgen_od/2021_Passenger_OD_Annual_Dictionary.xlsx.provenance.json</a></li>
+<li><a href="data/raw_provenance/nhts_nextgen_od/2022_Passenger_OD_Annual.zip.provenance.json">data/raw_provenance/nhts_nextgen_od/2022_Passenger_OD_Annual.zip.provenance.json</a></li>
+<li><a href="data/raw_provenance/nhts_nextgen_od/2022_Passenger_OD_Annual_Dictionary.xlsx.provenance.json">data/raw_provenance/nhts_nextgen_od/2022_Passenger_OD_Annual_Dictionary.xlsx.provenance.json</a></li>
+<li><a href="data/raw_provenance/nhts_nextgen_od/NextGen_OD_Zone_ESRI_11152022.zip.provenance.json">data/raw_provenance/nhts_nextgen_od/NextGen_OD_Zone_ESRI_11152022.zip.provenance.json</a></li>
+<li><a href="data/raw_provenance/nhts_nextgen_od/docs/2020_NextGen_NHTS_Passenger_OD_Data_Methodology_v2.pdf.provenance.json">data/raw_provenance/nhts_nextgen_od/docs/2020_NextGen_NHTS_Passenger_OD_Data_Methodology_v2.pdf.provenance.json</a></li>
+<li><a href="data/raw_provenance/nhts_nextgen_od/docs/2022_NextGen_NHTS_Passenger_OD_Data_Methodology_Addendum.pdf.provenance.json">data/raw_provenance/nhts_nextgen_od/docs/2022_NextGen_NHTS_Passenger_OD_Data_Methodology_Addendum.pdf.provenance.json</a></li>
+<li><a href="data/raw_provenance/nhts_nextgen_od/docs/NextGen_NHTS_OD_Quick_Start_Guide_20231129.pdf.provenance.json">data/raw_provenance/nhts_nextgen_od/docs/NextGen_NHTS_OD_Quick_Start_Guide_20231129.pdf.provenance.json</a></li>
+<li><a href="data/raw_provenance/nhts_nextgen_od/docs/NextGen_NHTS_Passenger_OD_Data_Methodology_summary.pdf.provenance.json">data/raw_provenance/nhts_nextgen_od/docs/NextGen_NHTS_Passenger_OD_Data_Methodology_summary.pdf.provenance.json</a></li>
+<li><a href="data/raw_provenance/nhts_nextgen_od/docs/NextGen_NHTS_Passenger_OD_Technical_Release_Note.pdf.provenance.json">data/raw_provenance/nhts_nextgen_od/docs/NextGen_NHTS_Passenger_OD_Technical_Release_Note.pdf.provenance.json</a></li>
+<li><a href="data/raw_provenance/txdot_aadt/aadt_annuals_layer_metadata.json.provenance.json">data/raw_provenance/txdot_aadt/aadt_annuals_layer_metadata.json.provenance.json</a></li>
+<li><a href="data/raw_provenance/txdot_aadt/aadt_annuals_public_item.json.provenance.json">data/raw_provenance/txdot_aadt/aadt_annuals_public_item.json.provenance.json</a></li>
+<li><a href="data/raw_provenance/txdot_aadt/aadt_annuals_routes_p00.json.provenance.json">data/raw_provenance/txdot_aadt/aadt_annuals_routes_p00.json.provenance.json</a></li>
+<li><a href="data/raw_provenance/txdot_aadt/docs/TxDOT_AADT_Data_Dictionary.pdf.item.json.provenance.json">data/raw_provenance/txdot_aadt/docs/TxDOT_AADT_Data_Dictionary.pdf.item.json.provenance.json</a></li>
+<li><a href="data/raw_provenance/txdot_aadt/docs/TxDOT_AADT_Data_Dictionary.pdf.provenance.json">data/raw_provenance/txdot_aadt/docs/TxDOT_AADT_Data_Dictionary.pdf.provenance.json</a></li>
+<li><a href="data/raw_provenance/txdot_aadt/docs/TxDOT_Truck_Percent_Data_Dictionary.pdf.item.json.provenance.json">data/raw_provenance/txdot_aadt/docs/TxDOT_Truck_Percent_Data_Dictionary.pdf.item.json.provenance.json</a></li>
+<li><a href="data/raw_provenance/txdot_aadt/docs/TxDOT_Truck_Percent_Data_Dictionary.pdf.provenance.json">data/raw_provenance/txdot_aadt/docs/TxDOT_Truck_Percent_Data_Dictionary.pdf.provenance.json</a></li>
+<li><a href="data/raw_provenance/txdot_aadt/docs/txdot-aadt-counts-data-dictionary.pdf.item.json.provenance.json">data/raw_provenance/txdot_aadt/docs/txdot-aadt-counts-data-dictionary.pdf.item.json.provenance.json</a></li>
+<li><a href="data/raw_provenance/txdot_aadt/docs/txdot-aadt-counts-data-dictionary.pdf.provenance.json">data/raw_provenance/txdot_aadt/docs/txdot-aadt-counts-data-dictionary.pdf.provenance.json</a></li>
+<li><a href="data/raw_provenance/txdot_aadt/permanent_ih0045_p00.json.provenance.json">data/raw_provenance/txdot_aadt/permanent_ih0045_p00.json.provenance.json</a></li>
+<li><a href="data/raw_provenance/txdot_aadt/permanent_stations_item.json.provenance.json">data/raw_provenance/txdot_aadt/permanent_stations_item.json.provenance.json</a></li>
+<li><a href="data/raw_provenance/txdot_aadt/permanent_stations_layer_metadata.json.provenance.json">data/raw_provenance/txdot_aadt/permanent_stations_layer_metadata.json.provenance.json</a></li>
+<li><a href="data/raw_provenance/txdot_aadt/truck_percent_ih0045_p00.json.provenance.json">data/raw_provenance/txdot_aadt/truck_percent_ih0045_p00.json.provenance.json</a></li>
+<li><a href="data/raw_provenance/txdot_aadt/truck_percent_item.json.provenance.json">data/raw_provenance/txdot_aadt/truck_percent_item.json.provenance.json</a></li>
+<li><a href="data/raw_provenance/txdot_aadt/truck_percent_layer_metadata.json.provenance.json">data/raw_provenance/txdot_aadt/truck_percent_layer_metadata.json.provenance.json</a></li>
+<li><a href="notes/criteria_log.md">notes/criteria_log.md</a></li>
+<li><a href="notes/g0_literature.md">notes/g0_literature.md</a></li>
+<li><a href="notes/g1_costs.md">notes/g1_costs.md</a></li>
+<li><a href="notes/g1_data.md">notes/g1_data.md</a></li>
+<li><a href="notes/g3_params.md">notes/g3_params.md</a></li>
+<li><a href="notes/g5_brightline.md">notes/g5_brightline.md</a></li>
+<li><a href="notes/g7_review.md">notes/g7_review.md</a></li>
+<li><a href="notes/gate_log.md">notes/gate_log.md</a></li>
+<li><a href="paper/appendix.md">paper/appendix.md</a></li>
+<li><a href="paper/paper.md">paper/paper.md</a></li>
+<li><a href="paper/paper.template.md">paper/paper.template.md</a></li>
+<li><a href="pyproject.toml">pyproject.toml</a></li>
+<li><a href="scripts/build_site.py">scripts/build_site.py</a></li>
+<li><a href="scripts/build_site_data.py">scripts/build_site_data.py</a></li>
+<li><a href="scripts/check_site.mjs">scripts/check_site.mjs</a></li>
+<li><a href="scripts/crosscheck_air.py">scripts/crosscheck_air.py</a></li>
+<li><a href="scripts/fetch_aadt.py">scripts/fetch_aadt.py</a></li>
+<li><a href="scripts/fetch_air.py">scripts/fetch_air.py</a></li>
+<li><a href="scripts/fetch_census.py">scripts/fetch_census.py</a></li>
+<li><a href="scripts/fetch_florida.py">scripts/fetch_florida.py</a></li>
+<li><a href="scripts/fetch_nhts_od.py">scripts/fetch_nhts_od.py</a></li>
+<li><a href="scripts/fetch_t100.py">scripts/fetch_t100.py</a></li>
+<li><a href="scripts/prov.py">scripts/prov.py</a></li>
+<li><a href="scripts/render.py">scripts/render.py</a></li>
+<li><a href="scripts/run_all.py">scripts/run_all.py</a></li>
+<li><a href="site/study.template.html">site/study.template.html</a></li>
+<li><a href="src/hsr/__init__.py">src/hsr/__init__.py</a></li>
+<li><a href="src/hsr/air_curve.py">src/hsr/air_curve.py</a></li>
+<li><a href="src/hsr/analysis.py">src/hsr/analysis.py</a></li>
+<li><a href="src/hsr/finance.py">src/hsr/finance.py</a></li>
+<li><a href="src/hsr/model.py">src/hsr/model.py</a></li>
+<li><a href="src/hsr/params.py">src/hsr/params.py</a></li>
+<li><a href="tests/test_finance.py">tests/test_finance.py</a></li>
+<li><a href="tests/test_model.py">tests/test_model.py</a></li>
+<li><a href="tests/test_render.py">tests/test_render.py</a></li>
+</ul>
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "url": "https://www.masstransitmag.com/home/press-release/53058108/brightline-brightline-unveils-its-orlando-station",
+  "final_url": "https://www.masstransitmag.com/technology/facilities/shelters-stations-fixtures-parking-lighting/press-release/53058108/brightline-brightline-unveils-its-orlando-station",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-02T09:05:56+00:00",
+  "http_status": 200,
+  "content_type": "text/html;charset=utf-8",
+  "sha256": "f6b0e00800a51f3471b5d505593c767973f03820cebef27c16e5b2e2800e0e8d",
+  "bytes": 209506,
+  "previous_sha256": "20787960319c729584a047b14efe307830f30404a38b1842c62653904af77bc3",
+  "changed_since_previous": true,
+  "licence": "Brightline press release as reposted by Mass Transit magazine; saved for citation only.",
+  "note": "Repost of Brightline's 2023-04-21 release 'Brightline unveils its Orlando station'. The gobrightline.com press-room page returned a 403 bot wall to scripts."
+}

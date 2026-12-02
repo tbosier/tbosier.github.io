@@ -1,0 +1,17 @@
+{
+  "url": "https://www.sec.gov/Archives/edgar/data/1737516/000114036118043289/s002218x4_ex99-1.htm",
+  "final_url": "https://www.sec.gov/Archives/edgar/data/1737516/000114036118043289/s002218x4_ex99-1.htm",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-02T09:05:56+00:00",
+  "http_status": 200,
+  "content_type": "text/html",
+  "sha256": "eae57176fd2ff7456b7c3f5069bd227e0005d36c8b4efe883664837d3eb8abd2",
+  "bytes": 1533886,
+  "previous_sha256": "eae57176fd2ff7456b7c3f5069bd227e0005d36c8b4efe883664837d3eb8abd2",
+  "changed_since_previous": false,
+  "licence": "SEC EDGAR public filing (Virgin Trains USA, exhibit 99.1).",
+  "note": "Louis Berger 'Brightline Ridership and Revenue Study', September 2018"
+}

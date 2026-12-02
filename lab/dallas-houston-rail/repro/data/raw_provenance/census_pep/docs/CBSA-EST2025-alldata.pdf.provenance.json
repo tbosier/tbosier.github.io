@@ -1,0 +1,17 @@
+{
+  "url": "https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2020-2025/CBSA-EST2025-ALLDATA.pdf",
+  "final_url": "https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2020-2025/CBSA-EST2025-ALLDATA.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-02T08:15:59+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "002c5fe389c18a52b5534cc79e4c74a9231c51bf86e79e30437ecb8fa3f30408",
+  "bytes": 132098,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "US Census Bureau, US Government work, public domain (https://www.census.gov/about/policies/open-gov/open-data.html)",
+  "note": "file layout (not executed)"
+}

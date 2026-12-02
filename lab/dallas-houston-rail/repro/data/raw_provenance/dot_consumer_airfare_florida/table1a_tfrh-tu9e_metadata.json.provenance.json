@@ -1,0 +1,17 @@
+{
+  "url": "https://data.transportation.gov/api/views/tfrh-tu9e.json",
+  "final_url": "https://data.transportation.gov/api/views/tfrh-tu9e.json",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-02T09:05:45+00:00",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "sha256": "6609b993e6247d098da4fec8ac98ae6bd584be13dca414d89bd6fcbb03e66729",
+  "bytes": 58937,
+  "previous_sha256": "6609b993e6247d098da4fec8ac98ae6bd584be13dca414d89bd6fcbb03e66729",
+  "changed_since_previous": false,
+  "licence": "Public Domain U.S. Government (USGOV_WORKS), https://www.usa.gov/government-works; attribution: US DOT Office of the Assistant Secretary for Aviation and International Affairs",
+  "note": "Socrata view metadata (data dictionary) for table1a"
+}

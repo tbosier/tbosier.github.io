@@ -1,0 +1,17 @@
+{
+  "url": "https://nhts.ornl.gov/od/assets/data/NextGen_OD_Zone_ESRI_11152022.zip",
+  "final_url": "https://nhts.ornl.gov/od/assets/data/NextGen_OD_Zone_ESRI_11152022.zip",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-02T08:21:11+00:00",
+  "http_status": 200,
+  "content_type": "application/x-zip-compressed",
+  "sha256": "c93d94d81a2ada119b2f977cbc08de23644f2fe8c23536151c9c843bf16c6d07",
+  "bytes": 7140331,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "FHWA NextGen NHTS OD data, US DOT / FHWA public release via nhts.ornl.gov/od; US Government-sponsored data, no licence restriction stated on the portal (check the Technical Release Note before redistribution).",
+  "note": "NextGen NHTS OD data file (not executed; read from memory)"
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://rosap.ntl.bts.gov/view/dot/75809/dot_75809_DS1.pdf",
+  "final_url": "https://rosap.ntl.bts.gov/view/dot/75809/dot_75809_DS1.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-02T08:24:17+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "a6000e215c593951b60e001ab57320cae8c3571ccce5d5e5d73083b6802a6d58",
+  "bytes": 678086,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public Domain U.S. Government (USGOV_WORKS), https://www.usa.gov/government-works; attribution: US DOT Office of the Assistant Secretary for Aviation and International Affairs",
+  "note": "Consumer Airfare Report PDF"
+}

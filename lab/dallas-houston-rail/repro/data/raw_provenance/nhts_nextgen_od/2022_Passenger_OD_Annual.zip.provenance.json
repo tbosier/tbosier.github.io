@@ -1,0 +1,17 @@
+{
+  "url": "https://nhts.ornl.gov/od/assets/data/2022_Passenger_OD_Annual.zip",
+  "final_url": "https://nhts.ornl.gov/od/assets/data/2022_Passenger_OD_Annual.zip",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-02T08:21:05+00:00",
+  "http_status": 200,
+  "content_type": "application/x-zip-compressed",
+  "sha256": "036e66d72ba5feb32f8b88b24437d360a546e613d38a0232eb1d8fb1214d29be",
+  "bytes": 24193283,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "FHWA NextGen NHTS OD data, US DOT / FHWA public release via nhts.ornl.gov/od; US Government-sponsored data, no licence restriction stated on the portal (check the Technical Release Note before redistribution).",
+  "note": "NextGen NHTS OD data file (not executed; read from memory)"
+}

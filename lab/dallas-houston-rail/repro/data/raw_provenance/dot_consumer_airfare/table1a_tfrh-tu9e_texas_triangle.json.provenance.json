@@ -1,0 +1,21 @@
+{
+  "url": "https://data.transportation.gov/resource/tfrh-tu9e.json",
+  "final_url": "https://data.transportation.gov/resource/tfrh-tu9e.json?%24where=citymarketid_1+in%2830194%2C31453%2C30423%2C33214%29+AND+citymarketid_2+in%2830194%2C31453%2C30423%2C33214%29&%24order=year%2Cquarter%2Ccitymarketid_1%2Ccitymarketid_2&%24limit=50000",
+  "method": "GET",
+  "query": {
+    "$where": "citymarketid_1 in(30194,31453,30423,33214) AND citymarketid_2 in(30194,31453,30423,33214)",
+    "$order": "year,quarter,citymarketid_1,citymarketid_2",
+    "$limit": "50000"
+  },
+  "post_data": {},
+  "query_string": "%24where=citymarketid_1+in%2830194%2C31453%2C30423%2C33214%29+AND+citymarketid_2+in%2830194%2C31453%2C30423%2C33214%29&%24order=year%2Cquarter%2Ccitymarketid_1%2Ccitymarketid_2&%24limit=50000",
+  "retrieved_utc": "2026-12-02T08:24:13+00:00",
+  "http_status": 200,
+  "content_type": "application/json;charset=utf-8",
+  "sha256": "24904b2d9f36e27f2a1333e92faa85f25b37767d9df6921b072c02285c9a28f9",
+  "bytes": 940224,
+  "previous_sha256": "24904b2d9f36e27f2a1333e92faa85f25b37767d9df6921b072c02285c9a28f9",
+  "changed_since_previous": false,
+  "licence": "Public Domain U.S. Government (USGOV_WORKS), https://www.usa.gov/government-works; attribution: US DOT Office of the Assistant Secretary for Aviation and International Affairs",
+  "note": "Consumer Airfare Report table1a, all quarters, Texas Triangle city markets only"
+}

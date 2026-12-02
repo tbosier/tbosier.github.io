@@ -1,0 +1,22 @@
+{
+  "url": "https://data.transportation.gov/resource/tfrh-tu9e.json",
+  "final_url": "https://data.transportation.gov/resource/tfrh-tu9e.json?%24select=year%2Cquarter%2Ccount%28%2A%29&%24group=year%2Cquarter&%24order=year%2Cquarter&%24limit=1000",
+  "method": "GET",
+  "query": {
+    "$select": "year,quarter,count(*)",
+    "$group": "year,quarter",
+    "$order": "year,quarter",
+    "$limit": "1000"
+  },
+  "post_data": {},
+  "query_string": "%24select=year%2Cquarter%2Ccount%28%2A%29&%24group=year%2Cquarter&%24order=year%2Cquarter&%24limit=1000",
+  "retrieved_utc": "2026-12-02T08:24:16+00:00",
+  "http_status": 200,
+  "content_type": "application/json;charset=utf-8",
+  "sha256": "f551e0f6105533a76b88c601df2a38f6f8e88b5245a2635c7e07454246934b1b",
+  "bytes": 5797,
+  "previous_sha256": "f551e0f6105533a76b88c601df2a38f6f8e88b5245a2635c7e07454246934b1b",
+  "changed_since_previous": false,
+  "licence": "Public Domain U.S. Government (USGOV_WORKS), https://www.usa.gov/government-works; attribution: US DOT Office of the Assistant Secretary for Aviation and International Affairs",
+  "note": "Row counts per quarter for the whole of table1a (all markets)"
+}

@@ -1,0 +1,26 @@
+{
+  "url": "https://services.arcgis.com/KTcxiTD9dsQw4r7Z/arcgis/rest/services/TxDOT_AADT_Annuals_(Public_View)/FeatureServer/0/query",
+  "final_url": "https://services.arcgis.com/KTcxiTD9dsQw4r7Z/arcgis/rest/services/TxDOT_AADT_Annuals_(Public_View)/FeatureServer/0/query?where=ON_ROAD+IN+%28%27IH+45%27%2C%27IH0045%27%2C%27SH0006%27%2C%27SH0249%27%2C%27US0290%27%29&outFields=%2A&returnGeometry=true&outSR=4326&orderByFields=OBJECTID_1&resultOffset=0&resultRecordCount=1000&f=json",
+  "method": "GET",
+  "query": {
+    "where": "ON_ROAD IN ('IH 45','IH0045','SH0006','SH0249','US0290')",
+    "outFields": "*",
+    "returnGeometry": "true",
+    "outSR": "4326",
+    "orderByFields": "OBJECTID_1",
+    "resultOffset": "0",
+    "resultRecordCount": "1000",
+    "f": "json"
+  },
+  "post_data": {},
+  "query_string": "where=ON_ROAD+IN+%28%27IH+45%27%2C%27IH0045%27%2C%27SH0006%27%2C%27SH0249%27%2C%27US0290%27%29&outFields=%2A&returnGeometry=true&outSR=4326&orderByFields=OBJECTID_1&resultOffset=0&resultRecordCount=1000&f=json",
+  "retrieved_utc": "2026-12-02T08:14:31+00:00",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "sha256": "a5ff28495a239d813bc783e76000b9b2f6dfe8420d48f685d548bf9085feeeba",
+  "bytes": 784240,
+  "previous_sha256": "a5ff28495a239d813bc783e76000b9b2f6dfe8420d48f685d548bf9085feeeba",
+  "changed_since_previous": false,
+  "licence": "Copyright Texas Department of Transportation (item licenseInfo, read 2026-12-02): 'provided for informational purposes only ... may not be used for commercial purposes or resold. Distribution of this content to third parties without TxDOT's written consent is strictly prohibited.' Do not redistribute raw files; share the script instead.",
+  "note": "ArcGIS FeatureServer query page 0"
+}

@@ -222,7 +222,7 @@
     "bayesian-inference", "cats", "stochastic-control", "rust",
     "photography", "espresso", "byzantium", "decision-theory",
     "weird-computers", "urbanism", "marginalia", "unfinished-essays",
-    "cast-iron", "film-grain", "optimization", "opinions-nobody-requested"
+    "cast-iron", "film-grain", "optimization", "lab-notebooks"
   ];
 
   function packageBlock() {
@@ -340,7 +340,7 @@
     await type("");
     await type("Proceeding may expose you to unfinished ideas,", "dim", 9);
     await type("excessive marginalia, photographs of cats,", "dim", 9);
-    await type("mathematical notation, and opinions that nobody", "dim", 9);
+    await type("mathematical notation, and research that nobody", "dim", 9);
     await type("requested.", "dim", 9);
     await type("");
     if (cancelled) return;

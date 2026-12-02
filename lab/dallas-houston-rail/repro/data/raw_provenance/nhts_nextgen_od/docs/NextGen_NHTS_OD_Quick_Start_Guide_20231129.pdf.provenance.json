@@ -1,0 +1,17 @@
+{
+  "url": "https://nhts.ornl.gov/od/assets/doc/NextGen_NHTS_OD_Quick_Start_Guide_20231129.pdf",
+  "final_url": "https://nhts.ornl.gov/od/assets/doc/NextGen_NHTS_OD_Quick_Start_Guide_20231129.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-02T08:21:18+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "87e170ee71bf60d4c3039aa4904855c0d4f49c406d33ec1010e35c62bf5c5a4a",
+  "bytes": 1064954,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "FHWA NextGen NHTS OD data, US DOT / FHWA public release via nhts.ornl.gov/od; US Government-sponsored data, no licence restriction stated on the portal (check the Technical Release Note before redistribution).",
+  "note": "NextGen NHTS OD documentation (not executed)"
+}

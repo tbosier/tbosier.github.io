@@ -1,0 +1,21 @@
+{
+  "url": "https://data.transportation.gov/resource/tfrh-tu9e.json",
+  "final_url": "https://data.transportation.gov/resource/tfrh-tu9e.json?%24where=citymarketid_1+in%2832467%2C34027%2C31454%2C34761%29+AND+citymarketid_2+in%2832467%2C34027%2C31454%2C34761%29&%24order=year%2Cquarter%2Ccitymarketid_1%2Ccitymarketid_2&%24limit=50000",
+  "method": "GET",
+  "query": {
+    "$where": "citymarketid_1 in(32467,34027,31454,34761) AND citymarketid_2 in(32467,34027,31454,34761)",
+    "$order": "year,quarter,citymarketid_1,citymarketid_2",
+    "$limit": "50000"
+  },
+  "post_data": {},
+  "query_string": "%24where=citymarketid_1+in%2832467%2C34027%2C31454%2C34761%29+AND+citymarketid_2+in%2832467%2C34027%2C31454%2C34761%29&%24order=year%2Cquarter%2Ccitymarketid_1%2Ccitymarketid_2&%24limit=50000",
+  "retrieved_utc": "2026-12-02T09:05:45+00:00",
+  "http_status": 200,
+  "content_type": "application/json;charset=utf-8",
+  "sha256": "6b9fa7e972e47c071fdffdfdd0e8ec8ff857dfcb7cf148d139c1a1896b1ac667",
+  "bytes": 155985,
+  "previous_sha256": "6b9fa7e972e47c071fdffdfdd0e8ec8ff857dfcb7cf148d139c1a1896b1ac667",
+  "changed_since_previous": false,
+  "licence": "Public Domain U.S. Government (USGOV_WORKS), https://www.usa.gov/government-works; attribution: US DOT Office of the Assistant Secretary for Aviation and International Affairs",
+  "note": "Consumer Airfare Report table1a, all quarters, every pair among DOT city markets 32467,34027,31454,34761 (Miami metro, West Palm Beach, Orlando, Sanford)"
+}

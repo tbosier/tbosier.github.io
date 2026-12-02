@@ -1,0 +1,26 @@
+{
+  "url": "https://services.arcgis.com/KTcxiTD9dsQw4r7Z/arcgis/rest/services/TxDOT_Permanent_Count_Stations/FeatureServer/0/query",
+  "final_url": "https://services.arcgis.com/KTcxiTD9dsQw4r7Z/arcgis/rest/services/TxDOT_Permanent_Count_Stations/FeatureServer/0/query?where=ON_ROAD+LIKE+%27IH0045%25%27+OR+ON_ROAD+%3D+%27IH+45%27&outFields=%2A&returnGeometry=true&outSR=4326&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=1000&f=json",
+  "method": "GET",
+  "query": {
+    "where": "ON_ROAD LIKE 'IH0045%' OR ON_ROAD = 'IH 45'",
+    "outFields": "*",
+    "returnGeometry": "true",
+    "outSR": "4326",
+    "orderByFields": "OBJECTID",
+    "resultOffset": "0",
+    "resultRecordCount": "1000",
+    "f": "json"
+  },
+  "post_data": {},
+  "query_string": "where=ON_ROAD+LIKE+%27IH0045%25%27+OR+ON_ROAD+%3D+%27IH+45%27&outFields=%2A&returnGeometry=true&outSR=4326&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=1000&f=json",
+  "retrieved_utc": "2026-12-02T08:14:32+00:00",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "sha256": "d3e0e02771e9e125161c8bf7faaebaadd31e4a3c9dfbcda0f70faa39fe7c1c11",
+  "bytes": 7659,
+  "previous_sha256": "d3e0e02771e9e125161c8bf7faaebaadd31e4a3c9dfbcda0f70faa39fe7c1c11",
+  "changed_since_previous": false,
+  "licence": "Copyright Texas Department of Transportation (item licenseInfo, read 2026-12-02): 'provided for informational purposes only ... may not be used for commercial purposes or resold. Distribution of this content to third parties without TxDOT's written consent is strictly prohibited.' Do not redistribute raw files; share the script instead.",
+  "note": "ArcGIS FeatureServer query page 0"
+}
