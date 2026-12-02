@@ -165,10 +165,10 @@
     <div class="container">
       <header class="section__head reveal">
         <p class="section__label">Decision systems</p>
-        <h2 class="section__title">Five systems, three of them solving live</h2>
+        <h2 class="section__title">Six systems, four of them solving live</h2>
         <p class="section__intro">
-          The kinds of systems I build. <strong>Capacity</strong>, <strong>Pricing</strong>
-          and <strong>Dispatch</strong> solve in your browser, live.
+          The kinds of systems I build. <strong>Capacity</strong>, <strong>Pricing</strong>,
+          <strong>Dispatch</strong> and <strong>Forecast</strong> solve in your browser, live.
           Every number in those readouts comes off the solution on screen.
           <strong>Agents</strong> and <strong>Contracts</strong> are drawn walkthroughs: their
           cases, customers and figures are invented. Each panel opens on its answer. Press play
@@ -181,6 +181,7 @@
           <button class="systems__tab" type="button" role="tab" id="tab-capacity" aria-controls="panel-capacity" data-system="capacity" aria-selected="true">Capacity</button>
           <button class="systems__tab" type="button" role="tab" id="tab-pricing" aria-controls="panel-pricing" data-system="pricing" aria-selected="false" tabindex="-1">Pricing</button>
           <button class="systems__tab" type="button" role="tab" id="tab-dispatch" aria-controls="panel-dispatch" data-system="dispatch" aria-selected="false" tabindex="-1">Dispatch</button>
+          <button class="systems__tab" type="button" role="tab" id="tab-forecast" aria-controls="panel-forecast" data-system="forecast" aria-selected="false" tabindex="-1">Forecast</button>
           <button class="systems__tab" type="button" role="tab" id="tab-agents" aria-controls="panel-agents" data-system="agents" aria-selected="false" tabindex="-1">Agents</button>
           <button class="systems__tab" type="button" role="tab" id="tab-contracts" aria-controls="panel-contracts" data-system="contracts" aria-selected="false" tabindex="-1">Contracts</button>
         </div>
@@ -426,6 +427,83 @@
         </aside>
       </div>
 
+      </div>
+
+      <div class="systems__panel" id="panel-forecast" role="tabpanel" aria-labelledby="tab-forecast" data-system-panel="forecast" hidden>
+        <h3 class="system__title">Forecast: a year of rebate cash, as a range</h3>
+        <p class="system__lede">Finance has to set cash aside for rebates before anyone knows what the year will owe. The run rate, the last three months averaged and carried forward, ignores the calendar, and a single number hides how wrong it could be. What the decision needs is a range, and a rule for picking the number to hold from inside it.</p>
+        <p class="system__note">
+          A structural time series model in state space form: a level that drifts upward, a
+          seasonal shape that can change, and noise, run through a Kalman filter. How fast the
+          level and the season may move, relative to the noise, is chosen by maximum likelihood
+          over a grid, and the noise variance has a closed form. The model is also refit at
+          thirteen cutoffs and scored on the months it did not see, against the run rate and a
+          seasonal naive forecast, last year's month moved up by the year's growth. Given the same variances, its forecasts match statsmodels'
+          UnobservedComponents to rounding. The series is invented. The model is a smaller cousin
+          of the rebate forecast in my work below, a proof of concept that is Bayesian and sampled
+          with rustmc. This one is fitted by maximum likelihood so it can run in your browser, and
+          its intervals treat the fitted variances as known, so they leave out the uncertainty in
+          those estimates.
+        </p>
+
+      <div class="routing reveal reveal--scale" data-forecast>
+        <div class="routing__board">
+          <div class="routing__pane">
+            <canvas class="forecast__canvas" width="960" height="540" role="img" aria-label="Forecast study on an invented series: five years of monthly rebate cash, rising over time, with spikes at each quarter end. A fitted level line with its interval runs through the middle of it. The vertical axis starts above zero. The model is then backtested at thirteen cutoffs against a run rate and a seasonal naive forecast. Finally the next twelve months are drawn as a forecast line inside a band of monthly 95% intervals, and below the chart the annual total is drawn as a distribution with its expected value, its 95% interval and the 90th percentile marked as the amount to hold. Once the animation finishes, the annual figures and the backtest errors are listed in the readout beside this chart."></canvas>
+          </div>
+          <div class="transport" data-transport="forecast">
+            <button class="transport__btn" type="button" data-t-back aria-label="Back one second">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 19l-7-7 7-7"/><path d="M20 19l-7-7 7-7"/></svg>
+            </button>
+            <button class="transport__btn transport__btn--play" type="button" data-t-play aria-pressed="false" aria-label="Pause">
+              <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg>
+              <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+            </button>
+            <button class="transport__btn" type="button" data-t-fwd aria-label="Forward one second">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5l7 7-7 7"/><path d="M4 5l7 7-7 7"/></svg>
+            </button>
+            <input class="transport__seek" type="range" min="0" max="1000" value="0" step="1" data-t-seek aria-label="Scrub the animation">
+            <span class="transport__time" data-t-time>0.0s</span>
+            <select class="transport__rate" data-t-rate aria-label="Playback speed">
+              <option value="0.25">0.25x</option>
+              <option value="0.5">0.5x</option>
+              <option value="1" selected>1x</option>
+              <option value="1.5">1.5x</option>
+              <option value="2">2x</option>
+              <option value="4">4x</option>
+            </select>
+          </div>
+
+        </div>
+
+        <aside class="routing__side">
+          <ol class="routing__steps">
+            <li data-step="history" aria-current="true"><span>1</span> Five years of history</li>
+            <li data-step="split" aria-current="false"><span>2</span> Separate level from season</li>
+            <li data-step="backtest" aria-current="false"><span>3</span> Backtest against the run rate</li>
+            <li data-step="forecast" aria-current="false"><span>4</span> Forecast the year as a band</li>
+            <li data-step="decide" aria-current="false"><span>5</span> Pick the number to hold</li>
+          </ol>
+
+          <dl class="routing__stats">
+            <div><dt>History</dt><dd data-stat="history">&mdash;</dd></div>
+            <div><dt>Model error</dt><dd data-stat="err">&mdash;</dd></div>
+            <div><dt>Run rate error</dt><dd data-stat="rr">&mdash;</dd></div>
+            <div><dt>Seasonal naive error</dt><dd data-stat="naive">&mdash;</dd></div>
+            <div><dt>Next 12 months</dt><dd data-stat="total">&mdash;</dd></div>
+            <div><dt>95% interval</dt><dd data-stat="interval">&mdash;</dd></div>
+            <div><dt>Hold (90th pct.)</dt><dd data-stat="hold">&mdash;</dd></div>
+          </dl>
+
+          <p class="routing__constraints">
+            <span>Seasonal state space</span>
+            <span>Kalman filter</span>
+            <span>Rolling origin backtest</span>
+          </p>
+
+          <p class="figure-note" data-forecast-caption></p>
+        </aside>
+      </div>
       </div>
 
       <div class="systems__panel" id="panel-agents" role="tabpanel" aria-labelledby="tab-agents" data-system-panel="agents" hidden>
@@ -976,6 +1054,7 @@
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg>
 </button>
 
+<script src="assets/js/forecast-model.js" defer></script>
 <script src="assets/js/main.js" defer></script>
 <script src="assets/js/style-extras.js" defer></script>
 <script src="assets/js/door.js" defer></script>

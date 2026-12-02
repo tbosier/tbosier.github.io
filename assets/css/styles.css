@@ -1344,7 +1344,8 @@ html:not(.js) .routing__views { display: none; }
 .pricing__canvas,
 .contracts__canvas,
 .agents__canvas,
-.capacity__canvas {
+.capacity__canvas,
+.forecast__canvas {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -1626,12 +1627,15 @@ html:not(.js) .routing__views { display: none; }
      box once the canvas is phone width. */
   .capacity__canvas { aspect-ratio: 4 / 5; }
   .contracts__canvas { aspect-ratio: 4 / 5; }
+  /* A chart over a strip: the strip needs its own height on a phone. */
+  .forecast__canvas { aspect-ratio: 4 / 5; }
   /* Two stacked panes, each with a chat window in it: give them height. */
   .agents__canvas { aspect-ratio: 4 / 5; }
 }
 @media (max-width: 520px) {
   .capacity__canvas { aspect-ratio: 3 / 4; }
   .contracts__canvas { aspect-ratio: 3 / 4; }
+  .forecast__canvas { aspect-ratio: 3 / 4; }
   .agents__canvas { aspect-ratio: 2 / 3; }
 }
 

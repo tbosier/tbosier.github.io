@@ -339,7 +339,8 @@
   font-family: var(--f-display); font-style: italic; font-weight: 300; font-size: 1.08rem;
 }
 [data-style="dossier"] .contracts__canvas,
-[data-style="dossier"] .capacity__canvas { aspect-ratio: 4 / 3; min-height: 25rem; }
+[data-style="dossier"] .capacity__canvas,
+[data-style="dossier"] .forecast__canvas { aspect-ratio: 4 / 3; min-height: 25rem; }
 [data-style="dossier"] .agents__canvas { min-height: 30rem; }
 [data-style="dossier"] .routing__canvas,
 [data-style="dossier"] .routing__assign { min-height: 15rem; }

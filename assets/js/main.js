@@ -3592,6 +3592,694 @@
     });
   }
 
+  /* --- Forecast: a year of cash as a range, then the number to hold ------ */
+  /* The model lives in forecast-model.js so it can be checked outside the
+     page; it was checked against statsmodels on this exact series. Every
+     figure drawn here comes out of that file at load: the fit, thirteen
+     refits for the backtest, the forecast and its annual total. The series
+     is invented and seeded, so the page draws the same picture every time. */
+
+  function initForecast() {
+    var root = document.querySelector("[data-forecast]");
+    var FM = window.ForecastModel;
+    if (!root || !FM) return;
+
+    var canvas = root.querySelector(".forecast__canvas");
+    if (!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext("2d");
+
+    var caption = root.querySelector("[data-forecast-caption]");
+    var stepEls = Array.prototype.slice.call(root.querySelectorAll("[data-step]"));
+    var out = {};
+    root.querySelectorAll("[data-stat]").forEach(function (el) {
+      out[el.getAttribute("data-stat")] = el;
+    });
+    var NOVALUE = "—";
+
+    /* ---- the instance ---------------------------------------------------- */
+
+    var SEED = 20261201, MONTHS = 60, H = 12, Z95 = 1.959964, Z90 = 1.281552;
+    var y = FM.series(SEED, MONTHS);
+    var model = FM.fit(y);
+    var fc = FM.forecast(model, H);
+    var origins = [];
+    for (var o = 36; o <= MONTHS - H; o++) origins.push(o);
+    var rows = FM.backtest(y, origins, H);
+    var score = FM.wape(rows, H);
+    var hold = fc.total + Z90 * fc.totalSd;
+    var lo95 = fc.total - Z95 * fc.totalSd, hi95 = fc.total + Z95 * fc.totalSd;
+    var BURN = FM.N;  // months before the filter can tell level, drift and season apart
+    var HOLD_F = 0.72; // share of the last phase after which the hold is shown, canvas and readout alike
+    var DOT_F = 0.38;  // after which the expected total and its interval are shown
+    var LINE = 0.6;    // share of a backtest slot spent drawing that cutoff's line
+
+    /* The vertical range covers everything that will ever be drawn, so the
+       axis never moves mid-animation. */
+    var vMin = Infinity, vMax = -Infinity;
+    function cover(v) { if (v < vMin) vMin = v; if (v > vMax) vMax = v; }
+    y.forEach(cover);
+    fc.mean.forEach(function (m, h) { cover(m - Z95 * fc.sd[h]); cover(m + Z95 * fc.sd[h]); });
+    rows.forEach(function (r) { r.model.forEach(cover); cover(r.runRate); });
+    var STEP = (vMax - vMin) > 600 ? 200 : 100;
+    var LO = Math.floor(vMin / STEP) * STEP, HI = Math.ceil(vMax / STEP) * STEP;
+
+    /* ---- canvas plumbing ------------------------------------------------- */
+
+    var W = 0, Ht = 0, dpr = 1, C = {}, sized = false, booted = false;
+
+    function readColours() {
+      var cs = getComputedStyle(document.documentElement);
+      function v(n, f) { return (cs.getPropertyValue(n) || "").trim() || f; }
+      C.brand = v("--brand", "#47515f");
+      C.strong = v("--brand-strong", "#2a323c");
+      C.ink = v("--ink", "#12161c");
+      C.muted = v("--ink-muted", "#59636f");
+      C.faint = v("--ink-faint", "#8b96a3");
+      C.line = v("--line", "#dfe2e7");
+      C.surface = v("--bg-elevated", "#ffffff");
+      C.family = getComputedStyle(document.body).fontFamily || "sans-serif";
+    }
+    function rgba(hex, a) {
+      hex = (hex || "").replace("#", "");
+      if (hex.length === 3) hex = hex[0] + hex[0] + hex[1] + hex[1] + hex[2] + hex[2];
+      var n = parseInt(hex, 16);
+      if (isNaN(n)) return "rgba(71,81,95," + a + ")";
+      return "rgba(" + (n >> 16 & 255) + "," + (n >> 8 & 255) + "," + (n & 255) + "," + a + ")";
+    }
+    function resize() {
+      var rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return false;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = rect.width; Ht = rect.height;
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(Ht * dpr);
+      sized = true;
+      return true;
+    }
+
+    function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+    function seg(t, a, b) { return clamp01((t - a) / (b - a)); }
+    function ease(v) { var u = 1 - clamp01(v); return 1 - u * u * u; }
+    function pct(v) { return (100 * v).toFixed(1) + "%"; }
+    /* The series is in thousands of dollars. */
+    function k(v) { return "$" + Math.round(v).toLocaleString("en-US") + "k"; }
+    function mm(v) { return "$" + (v / 1000).toFixed(2) + "M"; }
+    function setFont(px, weight) { ctx.font = (weight || 500) + " " + px + "px " + C.family; }
+    function text(str, x, y0, colour, align, px, weight) {
+      setFont(px, weight);
+      ctx.textAlign = align || "left";
+      ctx.fillStyle = colour;
+      ctx.fillText(str, x, y0);
+    }
+    function textFit(options, x, y0, colour, align, px, weight, maxW) {
+      for (var i = 0; i < options.length; i++) {
+        setFont(px, weight);
+        if (ctx.measureText(options[i]).width <= maxW) {
+          text(options[i], x, y0, colour, align, px, weight);
+          return;
+        }
+      }
+      var last = options[options.length - 1], p = px;
+      setFont(p, weight);
+      while (p > 7 && ctx.measureText(last).width > maxW) { p -= 0.4; setFont(p, weight); }
+      text(last, x, y0, colour, align, p, weight);
+    }
+
+    /* ---- timeline -------------------------------------------------------- */
+
+    var T_HIST = 3.4, T_SPLIT = 6.6, T_BACK = 12.6, T_FC = 15.0, T_END = 19.4;
+    var PER = (T_BACK - T_SPLIT - 0.4) / origins.length;
+    var clock = 0;
+
+    function geom() {
+      var narrow = W < 560;
+      var padX = Math.max(12, W * 0.024);
+      var axisW = narrow ? 40 : 50;
+      var g = {
+        narrow: narrow,
+        padX: padX,
+        x0: padX + axisW,
+        x1: W - padX,
+        cy0: Ht * (narrow ? 0.075 : 0.09),
+        cy1: Ht * (narrow ? 0.53 : 0.6),
+        by0: Ht * (narrow ? 0.64 : 0.73),
+        by1: Ht * 0.955
+      };
+      g.xm = function (i) { return g.x0 + (i + 0.5) / (MONTHS + H) * (g.x1 - g.x0); };
+      g.yv = function (v) { return g.cy1 - (v - LO) / (HI - LO) * (g.cy1 - g.cy0); };
+      return g;
+    }
+
+    function path(g, from, to, val) {
+      ctx.beginPath();
+      for (var i = from; i <= to; i++) {
+        var X = g.xm(i), Y = g.yv(val(i));
+        if (i === from) ctx.moveTo(X, Y); else ctx.lineTo(X, Y);
+      }
+    }
+
+    /* ---- drawing --------------------------------------------------------- */
+
+    function drawAxes(g) {
+      var v;
+      ctx.lineWidth = 1;
+      for (v = LO; v <= HI + 0.5; v += STEP) {
+        var Y = Math.round(g.yv(v)) + 0.5;
+        ctx.strokeStyle = C.line;
+        ctx.beginPath(); ctx.moveTo(g.x0, Y); ctx.lineTo(g.x1, Y); ctx.stroke();
+        text(k(v), g.x0 - 6, Y + 3.5, C.faint, "right", 10, 500);
+      }
+      textFit(["Monthly rebate cash, invented. The axis starts at " + k(LO) + ", not zero.",
+               "Monthly cash, invented. Axis starts at " + k(LO) + ".",
+               "Axis starts at " + k(LO)],
+              g.x0, g.cy0 - 10, C.faint, "left", 10, 500, g.x1 - g.x0 - (g.narrow ? 84 : 230));
+
+      for (var yr = 0; yr <= MONTHS / 12; yr++) {
+        var X = Math.round(g.x0 + yr * 12 / (MONTHS + H) * (g.x1 - g.x0)) + 0.5;
+        if (yr > 0) {
+          ctx.strokeStyle = yr === MONTHS / 12 ? C.muted : C.line;
+          ctx.setLineDash(yr === MONTHS / 12 ? [3, 3] : []);
+          ctx.beginPath(); ctx.moveTo(X, g.cy0); ctx.lineTo(X, g.cy1 + 4); ctx.stroke();
+          ctx.setLineDash([]);
+        }
+        var label = yr < MONTHS / 12 ? (g.narrow ? "Y" + (yr + 1) : "Year " + (yr + 1)) :
+                    (g.narrow ? "Next" : "Next year");
+        text(label, X + 6 / (MONTHS + H) * (g.x1 - g.x0), g.cy1 + 15, yr < MONTHS / 12 ? C.faint : C.ink,
+             "center", 10, yr < MONTHS / 12 ? 500 : 600);
+      }
+    }
+
+    function drawHistory(g, upTo) {
+      if (upTo < 0) return;
+      ctx.strokeStyle = C.muted;
+      ctx.lineWidth = 1.1;
+      path(g, 0, upTo, function (i) { return y[i]; });
+      ctx.stroke();
+      ctx.fillStyle = C.muted;
+      for (var i = 0; i <= upTo; i++) {
+        ctx.beginPath();
+        ctx.arc(g.xm(i), g.yv(y[i]), (i % 12 === 11) ? 2.6 : 1.7, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function drawLevel(g, f, alpha) {
+      var last = BURN + Math.floor(f * (MONTHS - 1 - BURN));
+      if (last <= BURN) return;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      /* The level is an estimate too, so it carries its 95% interval. */
+      ctx.fillStyle = rgba(C.brand, 0.12);
+      ctx.beginPath();
+      var i;
+      for (i = BURN; i <= last; i++) {
+        var up = model.run.level[i] + Z95 * Math.sqrt(model.run.levelVar[i]);
+        if (i === BURN) ctx.moveTo(g.xm(i), g.yv(up)); else ctx.lineTo(g.xm(i), g.yv(up));
+      }
+      for (i = last; i >= BURN; i--) {
+        ctx.lineTo(g.xm(i), g.yv(model.run.level[i] - Z95 * Math.sqrt(model.run.levelVar[i])));
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = C.brand;
+      ctx.lineWidth = 2;
+      path(g, BURN, last, function (i2) { return model.run.level[i2]; });
+      ctx.stroke();
+      ctx.restore();
+      /* Keyed at the top right rather than labelled in place: the end of the
+         line sits inside the December spikes, where no label stays legible. */
+      var kx = g.x1 - 70;
+      ctx.strokeStyle = C.brand; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(kx, g.cy0 - 13.5); ctx.lineTo(kx + 14, g.cy0 - 13.5); ctx.stroke();
+      text("fitted level", kx + 19, g.cy0 - 10, C.ink, "left", 10, 500);
+    }
+
+    function drawBacktest(g, t) {
+      var u = (t - T_SPLIT - 0.2) / PER;
+      var cur = Math.min(origins.length - 1, Math.floor(u));
+      if (u < 0) return;
+      for (var j = 0; j <= cur; j++) {
+        var r = rows[j], o = r.origin, live = j === cur;
+        /* A line takes 0.6 of a slot to draw and reaches its last month only
+           when it is complete, which is when doneAt counts it. */
+        var f = live ? ease(clamp01((u - j) / LINE)) : 1;
+        var to = o + Math.floor(f * (H - 1) + 1e-9);
+        ctx.save();
+        ctx.globalAlpha = live ? 1 : 0.13;
+        ctx.strokeStyle = C.brand;
+        ctx.lineWidth = live ? 1.8 : 1.2;
+        path(g, o, to, function (i) { return r.model[i - o]; });
+        ctx.stroke();
+        if (live) {
+          ctx.strokeStyle = C.ink;
+          ctx.lineWidth = 1.2;
+          ctx.setLineDash([4, 3]);
+          ctx.beginPath();
+          ctx.moveTo(g.xm(o), g.yv(r.runRate)); ctx.lineTo(g.xm(to), g.yv(r.runRate));
+          ctx.stroke();
+          ctx.setLineDash([]);
+          var X = Math.round(g.xm(o) - (g.xm(1) - g.xm(0)) / 2) + 0.5;
+          ctx.strokeStyle = C.muted;
+          ctx.beginPath(); ctx.moveTo(X, g.cy0); ctx.lineTo(X, g.cy1); ctx.stroke();
+          text("cutoff", X - 4, g.cy0 + 11, C.muted, "right", 10, 500);
+        }
+        ctx.restore();
+      }
+      var r0 = rows[cur];
+      if (!g.narrow) {
+        textFit(["model", "model"], g.xm(r0.origin + H - 1) + 6, g.yv(r0.model[H - 1]) + 3, C.strong, "left", 10, 600, 60);
+      }
+    }
+
+    function drawForecast(g, f) {
+      if (f <= 0) return;
+      var last = Math.max(0, Math.min(H - 1, Math.floor(f * (H - 1) + 0.0001)));
+      var i;
+      ctx.fillStyle = rgba(C.brand, 0.13);
+      ctx.beginPath();
+      for (i = 0; i <= last; i++) {
+        var X = g.xm(MONTHS + i), Y = g.yv(fc.mean[i] + Z95 * fc.sd[i]);
+        if (i === 0) ctx.moveTo(X, Y); else ctx.lineTo(X, Y);
+      }
+      for (i = last; i >= 0; i--) ctx.lineTo(g.xm(MONTHS + i), g.yv(fc.mean[i] - Z95 * fc.sd[i]));
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.strokeStyle = rgba(C.brand, 0.6);
+      ctx.lineWidth = 1;
+      path(g, MONTHS, MONTHS + last, function (i2) { return fc.mean[i2 - MONTHS] + Z95 * fc.sd[i2 - MONTHS]; });
+      ctx.stroke();
+      path(g, MONTHS, MONTHS + last, function (i2) { return fc.mean[i2 - MONTHS] - Z95 * fc.sd[i2 - MONTHS]; });
+      ctx.stroke();
+
+      ctx.strokeStyle = C.brand;
+      ctx.lineWidth = 2;
+      path(g, MONTHS, MONTHS + last, function (i2) { return fc.mean[i2 - MONTHS]; });
+      ctx.stroke();
+      ctx.fillStyle = C.brand;
+      for (i = 0; i <= last; i++) {
+        ctx.beginPath(); ctx.arc(g.xm(MONTHS + i), g.yv(fc.mean[i]), 1.8, 0, Math.PI * 2); ctx.fill();
+      }
+      if (last === H - 1) {
+        if (g.narrow) {
+          text("95%", g.xm(MONTHS + H - 1), g.yv(fc.mean[H - 1] + Z95 * fc.sd[H - 1]) - 6,
+               C.strong, "right", 10, 600);
+        } else {
+          var bx = g.x1 - 216;
+          ctx.fillStyle = rgba(C.brand, 0.13);
+          ctx.fillRect(bx, g.cy0 - 18, 14, 9);
+          ctx.strokeStyle = rgba(C.brand, 0.6);
+          ctx.lineWidth = 1;
+          ctx.strokeRect(bx + 0.5, g.cy0 - 17.5, 13, 8);
+          text("95% interval, each month", bx + 19, g.cy0 - 10, C.ink, "left", 10, 500);
+        }
+      }
+    }
+
+    function drawScore(g, nDone, x, y0, w) {
+      var s = nDone ? FM.wape(rows.slice(0, nDone), H) : null;
+      text("Backtest", x, y0, C.ink, "left", 11, 600);
+      textFit([nDone + " of " + origins.length + " cutoffs, 1 to 12 months ahead", nDone + " of " + origins.length + " cutoffs"],
+              x, y0 + 15, C.faint, "left", 10, 500, w);
+      var rowY = y0 + 34;
+      ctx.fillStyle = C.brand;
+      ctx.fillRect(x, rowY - 5, 14, 2);
+      text("Model error " + (s ? pct(s.model) : NOVALUE), x + 20, rowY, C.ink, "left", 11, 500);
+      ctx.strokeStyle = C.ink; ctx.lineWidth = 1.2; ctx.setLineDash([4, 3]);
+      ctx.beginPath(); ctx.moveTo(x, rowY + 13); ctx.lineTo(x + 14, rowY + 13); ctx.stroke();
+      ctx.setLineDash([]);
+      text("Run rate error " + (s ? pct(s.runRate) : NOVALUE), x + 20, rowY + 17, C.ink, "left", 11, 500);
+      text("Seasonal naive error " + (s ? pct(s.naive) : NOVALUE), x + 20, rowY + 34, C.ink, "left", 11, 500);
+      if (s && nDone === origins.length) {
+        textFit(["Error as a share of actual cash", "Share of actual cash"], x, rowY + 51, C.faint, "left", 10, 500, w);
+      }
+    }
+
+    /* The annual total as a distribution: an estimate gets a dot and an
+       interval, and the number to hold is marked where it sits in it. */
+    function drawDecision(g, f, x0, y0, x1, y1) {
+      if (f <= 0) return;
+      var sd = fc.totalSd, mu = fc.total;
+      var a = mu - 3.3 * sd, b = mu + 3.3 * sd;
+      function xs(v) { return x0 + (v - a) / (b - a) * (x1 - x0); }
+      var base = y1 - 32, top = y0 + 26, amp = base - top;
+      function dens(v) { var z = (v - mu) / sd; return Math.exp(-0.5 * z * z); }
+
+      text("Next 12 months, total", x0, y0 + 2, C.ink, "left", 11, 600);
+      setFont(11, 600);
+      var tw = ctx.measureText("Next 12 months, total").width;
+      textFit(["axis shows the likely range, not zero", "axis not from zero", ""],
+              x0 + tw + 10, y0 + 2, C.faint, "left", 10, 500, x1 - x0 - tw - 10);
+
+      var fc1 = ease(seg(f, 0, 0.35));
+      var steps = 80, i, v;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(x0, y0, (x1 - x0) * fc1, y1 - y0);
+      ctx.clip();
+      ctx.fillStyle = rgba(C.brand, 0.10);
+      ctx.beginPath();
+      ctx.moveTo(xs(hold), base);
+      for (i = 0; i <= steps; i++) {
+        v = hold + (b - hold) * i / steps;
+        ctx.lineTo(xs(v), base - amp * dens(v));
+      }
+      ctx.lineTo(xs(b), base);
+      ctx.closePath();
+      if (f > HOLD_F) ctx.fill();
+      ctx.strokeStyle = C.muted;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      for (i = 0; i <= steps; i++) {
+        v = a + (b - a) * i / steps;
+        var X = xs(v), Y = base - amp * dens(v);
+        if (i === 0) ctx.moveTo(X, Y); else ctx.lineTo(X, Y);
+      }
+      ctx.stroke();
+      ctx.strokeStyle = C.line;
+      ctx.beginPath(); ctx.moveTo(x0, base + 0.5); ctx.lineTo(x1, base + 0.5); ctx.stroke();
+      ctx.restore();
+      /* The axis covers the likely range, not zero to the top, so its ends
+         are labelled. */
+      if (f > 0) {
+        text(mm(a), x0, base + 28, C.faint, "left", 10, 500);
+        text(mm(b), x1, base + 28, C.faint, "right", 10, 500);
+      }
+
+      if (f > DOT_F) {
+        ctx.save();
+        ctx.globalAlpha = ease(seg(f, DOT_F, DOT_F + 0.22));
+        var wy = base + 8;
+        ctx.strokeStyle = C.brand;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(xs(lo95), wy); ctx.lineTo(xs(hi95), wy);
+        ctx.moveTo(xs(lo95), wy - 4); ctx.lineTo(xs(lo95), wy + 4);
+        ctx.moveTo(xs(hi95), wy - 4); ctx.lineTo(xs(hi95), wy + 4);
+        ctx.stroke();
+        ctx.fillStyle = C.brand;
+        ctx.beginPath(); ctx.arc(xs(mu), wy, 4, 0, Math.PI * 2); ctx.fill();
+        text(mm(lo95), xs(lo95) - 6, wy + 4, C.muted, "right", 10, 500);
+        text(mm(hi95), xs(hi95) + 6, wy + 4, C.muted, "left", 10, 500);
+        text("expected " + mm(mu), xs(mu), top - 6, C.ink, "center", 10, 500);
+        ctx.restore();
+      }
+      if (f > HOLD_F) {
+        ctx.save();
+        ctx.globalAlpha = ease(seg(f, HOLD_F, HOLD_F + 0.18));
+        var hx = Math.round(xs(hold)) + 0.5;
+        ctx.strokeStyle = C.strong;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(hx, top + 6); ctx.lineTo(hx, base); ctx.stroke();
+        /* Paper behind the two labels, so the curve passes under them. */
+        setFont(11, 600);
+        var lw = Math.min(x1 - hx - 3, Math.max(ctx.measureText("hold " + mm(hold)).width,
+                 (setFont(10, 500), ctx.measureText("the 90th percentile").width)) + 6);
+        ctx.fillStyle = C.surface;
+        ctx.fillRect(hx + 2, top + 4, lw, 31);
+        textFit(["hold " + mm(hold), mm(hold)], hx + 5, top + 16, C.strong, "left", 11, 600, x1 - hx - 5);
+        textFit(["the 90th percentile", "90th pct."], hx + 5, top + 30, C.muted, "left", 10, 500, x1 - hx - 5);
+        ctx.restore();
+      }
+    }
+
+    function frameAt(t) {
+      var g = geom();
+      drawAxes(g);
+
+      var hist = t < T_HIST ? Math.floor(seg(t, 0.2, T_HIST - 0.3) * (MONTHS - 1)) : MONTHS - 1;
+      drawHistory(g, hist);
+
+      if (t >= T_HIST) {
+        var lf = ease(seg(t, T_HIST + 0.2, T_SPLIT - 0.4));
+        /* Hidden during the backtest: this level is fitted on all sixty
+           months, which no cutoff had. */
+        if (t < T_SPLIT || t >= T_BACK) drawLevel(g, lf, t < T_SPLIT ? 1 : 0.6);
+      }
+      if (t >= T_SPLIT && t < T_BACK) drawBacktest(g, t);
+      if (t >= T_BACK) drawForecast(g, ease(seg(t, T_BACK + 0.1, T_FC - 0.3)));
+
+      /* The strip under the chart: the backtest score on the left, the
+         decision on the right. Stacked on a phone. */
+      var nDone = doneAt(t);
+      var showScore = t >= T_SPLIT;
+      var df = t >= T_FC ? seg(t, T_FC, T_END - 0.4) : 0;
+      if (g.narrow) {
+        if (showScore && df <= 0) drawScore(g, nDone, g.padX, g.by0 + 6, W - 2 * g.padX);
+        if (df > 0) drawDecision(g, df, g.padX + 4, g.by0, W - g.padX - 4, g.by1);
+      } else {
+        var split = g.x0 + (g.x1 - g.x0) * 0.32;
+        if (showScore) drawScore(g, nDone, g.x0, g.by0 + 6, split - g.x0 - 16);
+        drawDecision(g, df, split + 24, g.by0, g.x1, g.by1);
+      }
+    }
+
+    function render(t) {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, Ht);
+      ctx.lineJoin = "round";
+      ctx.lineCap = "butt";
+      ctx.textBaseline = "alphabetic";
+      frameAt(t);
+    }
+
+    /* ---- readouts -------------------------------------------------------- */
+
+    var phase = "";
+    function setPhase(name) {
+      if (phase === name) return;
+      phase = name;
+      stepEls.forEach(function (el) {
+        el.setAttribute("aria-current", String(el.getAttribute("data-step") === name));
+      });
+    }
+    function stat(key, value) { if (out[key]) out[key].textContent = value; }
+    function blank(keys) { for (var i = 0; i < keys.length; i++) stat(keys[i], NOVALUE); }
+
+    function doneAt(t) {
+      if (t < T_SPLIT) return 0;
+      if (t >= T_BACK) return origins.length;
+      /* A cutoff counts once its line is fully drawn, LINE of a slot after
+         it starts. */
+      return Math.min(origins.length, Math.max(0, Math.floor((t - T_SPLIT - 0.2) / PER - LINE) + 1));
+    }
+
+    function readouts(t) {
+      if (t < T_HIST) {
+        setPhase("history");
+        var shown = Math.floor(seg(t, 0.2, T_HIST - 0.3) * (MONTHS - 1)) + 1;
+        stat("history", shown + " of " + MONTHS + " months");
+        blank(["err", "rr", "naive", "total", "interval", "hold"]);
+        return;
+      }
+      stat("history", MONTHS + " months");
+      if (t < T_SPLIT) {
+        setPhase("split");
+        blank(["err", "rr", "naive", "total", "interval", "hold"]);
+        return;
+      }
+      var n = doneAt(t);
+      if (n) {
+        var s = FM.wape(rows.slice(0, n), H);
+        stat("err", pct(s.model));
+        stat("rr", pct(s.runRate));
+        stat("naive", pct(s.naive));
+      } else blank(["err", "rr", "naive"]);
+      if (t < T_BACK) {
+        setPhase("backtest");
+        blank(["total", "interval", "hold"]);
+        return;
+      }
+      if (t < T_FC) {
+        setPhase("forecast");
+        blank(["total", "interval", "hold"]);
+        return;
+      }
+      setPhase("decide");
+      var df = seg(t, T_FC, T_END - 0.4);
+      if (df > DOT_F) { stat("total", mm(fc.total)); stat("interval", mm(lo95) + " to " + mm(hi95)); }
+      else blank(["total", "interval"]);
+      stat("hold", df > HOLD_F ? mm(hold) : NOVALUE);
+    }
+
+    function setCaption(t) {
+      if (!caption) return;
+      var txt;
+      if (t < T_HIST) {
+        txt = "Five years of monthly rebate cash for one invented business unit. Rebates settle " +
+              "at quarter end and December carries the annual true-ups, so the calendar says " +
+              "more about next month than last month does.";
+      } else if (t < T_SPLIT) {
+        txt = "The Kalman filter splits each month into a level that wanders upward and a " +
+              "seasonal shape that can drift from year to year. It needs a little over a year of data before " +
+              "it can tell them apart, so the level line, with its 95% interval, starts early in year two.";
+      } else if (t < T_BACK) {
+        var nd = doneAt(t);
+        txt = "At each cutoff the model is refit on the months before it and asked for the next " +
+              "twelve. Two simple methods take the same test: the run rate, the last three months " +
+              "carried flat, and a seasonal naive forecast, last year's month moved up by the " +
+              "year's growth.";
+        if (nd) {
+          var s = FM.wape(rows.slice(0, nd), H);
+          txt += " After " + nd + " of " + origins.length + " cutoffs the model misses by " +
+                 pct(s.model) + " of actual cash, the run rate by " + pct(s.runRate) +
+                 " and the seasonal naive by " + pct(s.naive) + ".";
+        }
+      } else if (t < T_FC) {
+        txt = "Refit on all sixty months, each month ahead gets a 95% interval. The band " +
+              "widens with the horizon because the level and the seasonal shape can both keep " +
+              "moving after the data stops.";
+      } else {
+        var cf = seg(t, T_FC, T_END - 0.4);
+        txt = "Summed over the year, the twelve months become one distribution. Its interval " +
+              "accounts for how the months move together, so it is not the monthly band added up.";
+        if (cf > DOT_F) {
+          txt = "Summed over the year, the expected total is " + mm(fc.total) + ", with a 95% " +
+                "interval of " + mm(lo95) + " to " + mm(hi95) + ". The annual interval accounts " +
+                "for how the months move together, so it is not the monthly band added up.";
+        }
+        if (cf > HOLD_F) {
+          txt += " Under the model, holding " + mm(hold) + ", the 90th percentile, leaves a one " +
+                 "in ten chance of coming up short. Choosing that percentile is the decision " +
+                 "the forecast exists to support.";
+        }
+      }
+      caption.textContent = txt;
+    }
+
+    function paint(t) {
+      if (!sized && !resize()) return;
+      render(t);
+      readouts(t);
+    }
+
+    /* ---- loop ------------------------------------------------------------ */
+
+    var running = false, paused = false, last = 0, accum = 0, tick = 0;
+    var transportReg = null, rate = 1;
+    var FRAME_MS = 1000 / 30;
+
+    var rafId = 0;
+    function frame(now) {
+      if (!running) return;
+      rafId = window.requestAnimationFrame(frame);
+      var dt = last ? Math.min(now - last, 60) : 16;
+      last = now;
+      clock += dt / 1000 * rate;
+      if (clock > T_END) { endPass(); return; }
+      accum += dt;
+      if (accum < FRAME_MS) return;
+      accum = 0;
+      paint(clock);
+      /* Every frame, not every sixth: the caption quotes running counts
+         that have to match the canvas. */
+      setCaption(clock);
+      if (transportReg && transportReg.onTick) transportReg.onTick(clock);
+    }
+    function start() {
+      if (paused) return;
+      if (running || prefersReduced() || !sized) return;
+      running = true; last = 0; accum = FRAME_MS;
+      rafId = window.requestAnimationFrame(frame);
+    }
+    function stop() {
+      running = false;
+      if (rafId) { window.cancelAnimationFrame(rafId); rafId = 0; }
+    }
+
+    /* The panel opens on the finished answer: the band, the total and the
+       number to hold are already on screen. */
+    var armed = false;
+    function settle() {
+      clock = T_END - 0.4;
+      render(clock);
+      readouts(clock);
+      setCaption(clock);
+      if (transportReg && transportReg.onTick) transportReg.onTick(clock);
+    }
+    function arm(on) {
+      armed = !!on;
+      if (!transportReg) return;
+      if (transportReg.onArm) transportReg.onArm(armed);
+      if (transportReg.onTick) transportReg.onTick(clock);
+    }
+    function endPass() { paused = true; stop(); settle(); arm(true); }
+    function runPass() {
+      paused = false; arm(false);
+      clock = 0; last = 0; accum = FRAME_MS;
+      paint(clock); setCaption(clock);
+      start();
+    }
+    function boot() {
+      if (booted || !resize()) return false;
+      booted = true;
+      settle();
+      paused = true;
+      if (!prefersReduced()) arm(true);
+      else if (transportReg && transportReg.onTick) transportReg.onTick(clock);
+      return true;
+    }
+
+    readColours();
+    boot();
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        entries[0].isIntersecting ? start() : stop();
+      }, { threshold: 0 }).observe(root);
+    }
+    document.addEventListener("visibilitychange", function () {
+      document.hidden ? stop() : (root.offsetParent && start());
+    });
+
+    var resizeTimer;
+    window.addEventListener("resize", function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        if (!booted) { boot(); return; }
+        if (!resize()) return;
+        /* Repaint where the reader is. Tab switches fire this too, so
+           settling here would throw away a scrub. */
+        paint(clock); setCaption(clock);
+      }, 150);
+    });
+
+    new MutationObserver(function () {
+      readColours();
+      if (!booted) { boot(); return; }
+      if (prefersReduced()) settle();
+      else paint(clock);
+    }).observe(document.documentElement, {
+      attributes: true, attributeFilter: ["data-theme", "data-style", "data-print"]
+    });
+
+    transportReg = TRANSPORTS["forecast"] = {
+      isArmed: function () { return armed; },
+      run: runPass,
+      disarm: function () { if (armed) arm(false); },
+      onArm: null,
+      setRate: function (r) { rate = r; },
+      getRate: function () { return rate; },
+      duration: T_END,
+      now: function () { return clock; },
+      isPaused: function () { return paused; },
+      setPaused: function (v) {
+        paused = !!v;
+        if (paused) stop(); else { last = 0; accum = FRAME_MS; start(); }
+      },
+      seek: function (t) {
+        clock = t;
+        paint(clock);
+        setCaption(clock);
+      },
+      onTick: null
+    };
+
+    reduceMotion.addEventListener("change", function () {
+      if (prefersReduced()) { stop(); settle(); } else { start(); }
+    });
+  }
+
   /* --- Contracts: one agreement, followed end to end --------------------- */
   /* A scatter of hundreds of chunks reads as decoration. One document, six
      beats, is something a visitor can actually follow: it arrives, a model
@@ -6761,6 +7449,7 @@
     initRouting();
     initPricing();
     initContracts();
+    initForecast();
     initCapacity();
     initAgents();
     initSystems();
