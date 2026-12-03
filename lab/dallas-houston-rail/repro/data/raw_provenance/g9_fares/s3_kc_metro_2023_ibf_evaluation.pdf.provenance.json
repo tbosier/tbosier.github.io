@@ -1,0 +1,17 @@
+{
+  "url": "https://mkcclegisearch.kingcounty.gov/View.ashx?M=F&ID=13063870&GUID=7E0296CA-E261-43A2-9310-6A3885586BDF",
+  "final_url": "https://mkcclegisearch.kingcounty.gov/View.ashx?M=F&ID=13063870&GUID=7E0296CA-E261-43A2-9310-6A3885586BDF",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:48:06+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "7f1a1de40cb7798c443a4c824d028caedf6949c91ee9e66487083db15462175c",
+  "bytes": 824764,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "King County Metro 2023 Evaluation Report for Income-Based Fares, June 28 2024 (2024-RPT0078, Motion 15600)"
+}

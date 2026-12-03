@@ -1,0 +1,17 @@
+{
+  "url": "https://static.tti.tamu.edu/tti.tamu.edu/documents/0-7053-R1.pdf",
+  "final_url": "https://static.tti.tamu.edu/tti.tamu.edu/documents/0-7053-R1.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:47:23+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "b764a107b4e7c1e579489f37fa298d8868664cc718fc0d3f347f452789d83072",
+  "bytes": 3360947,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "TTI 0-7053-R1 valuation of TxDOT ROW"
+}

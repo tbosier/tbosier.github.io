@@ -1,0 +1,17 @@
+{
+  "url": "https://whyy.org/articles/septa-board-approves-renaming-pattison-station-to-att-station/",
+  "final_url": "https://whyy.org/articles/septa-board-approves-renaming-pattison-station-to-att-station/",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:54:20+00:00",
+  "http_status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "sha256": "aceacbecd61dbfeda33fab0544facea6ad068a4f19515e7c90c92bed2883aed5",
+  "bytes": 75383,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "WHYY news: SEPTA board approves AT&T Station naming (secondary)"
+}

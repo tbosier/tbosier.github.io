@@ -1,0 +1,11 @@
+{
+  "url": "https://www.irs.gov/pub/irs-soi/2324inpublicmigdoc.pdf",
+  "final_url": "https://www.irs.gov/pub/irs-soi/2324inpublicmigdoc.pdf",
+  "method": "GET",
+  "retrieved_utc": "2026-12-03T15:57:01+00:00",
+  "http_status": 200,
+  "sha256": "76da673856510fddab7f082570dbe9e17f3d91544df4b6a3a2507f7aa0b24b6a",
+  "bytes": 469200,
+  "licence": "US Government work, public domain",
+  "note": "IRS SOI migration data users guide 2023-2024"
+}

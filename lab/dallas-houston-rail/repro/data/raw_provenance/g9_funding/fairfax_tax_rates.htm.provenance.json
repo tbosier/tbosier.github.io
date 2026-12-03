@@ -1,0 +1,17 @@
+{
+  "url": "https://www.fairfaxcounty.gov/taxes/real-estate/tax-rates",
+  "final_url": "https://www.fairfaxcounty.gov/taxes/real-estate/tax-rates",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:58:50+00:00",
+  "http_status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "sha256": "3e8ce7475e68e0d7b0294da4a4b2afd4c16e406a8790451d4cfbd637c2d03cfa",
+  "bytes": 114234,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Fairfax County public page",
+  "note": "G9"
+}

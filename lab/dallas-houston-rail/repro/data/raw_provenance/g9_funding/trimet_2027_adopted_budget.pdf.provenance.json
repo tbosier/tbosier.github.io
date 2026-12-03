@@ -1,0 +1,17 @@
+{
+  "url": "https://trimet.org/budget/pdf/2027-adopted-budget.pdf",
+  "final_url": "https://trimet.org/budget/pdf/2027-adopted-budget.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:56:52+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "fd4f8187d58c4edec4b4392a2811e0e098093f4410815027f57f35e56c73e23a",
+  "bytes": 33714353,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "TriMet public budget document",
+  "note": "G9 payroll tax revenue"
+}

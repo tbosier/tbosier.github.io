@@ -1,0 +1,17 @@
+{
+  "url": "https://www.whitehouse.gov/wp-content/uploads/2025/12/a094.pdf",
+  "final_url": "https://www.whitehouse.gov/wp-content/uploads/2025/12/a094.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:57:31+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "02d30f28039cae85466058d6d1647aa4836e56db28bba37ae048fa74c7414aad",
+  "bytes": 204293,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "US government work",
+  "note": "G9 MCPF guidance"
+}

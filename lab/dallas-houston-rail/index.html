@@ -35,7 +35,7 @@
     <p class="op__no">Study 1 <span class="lab-status">Draft, not yet reviewed</span></p>
     <h1 class="op__hed">Would high-speed rail between<br>Dallas and Houston pay off?</h1>
     <p class="op__dek">An independent model of who would ride it, what it would cost, and who would pay.</p>
-    <p class="wr-date"><time datetime="2026-12-02">December 2, 2026</time></p>
+    <p class="wr-date"><time datetime="2026-12-02">December 2, 2026</time>, revised <time datetime="2026-12-03">December 3, 2026</time></p>
   </header>
 
   <div class="st__answer">
@@ -55,15 +55,18 @@
 
   <dl class="st__verdicts">
     <div class="st__verdict">
-      <dt>Can fares and other revenue pay to run the trains?</dt>
+      <dt>Over 50 years, can fares and other revenue pay to run the trains?</dt>
       <dd><span class="st__p">Probably</span>
         In 81% of simulated futures in the diversion model and
-        91% in the reference-class model.</dd>
+        91% in the reference-class model. Not from day one: the
+        first year loses money in 77% of the diversion
+        model's futures, and if running costs are half again what I assumed, the 50-year test
+        passes in only 51%.</dd>
     </div>
     <div class="st__verdict">
       <dt>Can fares repay the construction?</dt>
       <dd><span class="st__p">No</span>
-        Chance: under 0.1% and 0.7%.
+        Chance: under 0.1% and 0.6%.
         At a market cost of capital, fares and station development fund a median
         6% to
         15% of what it costs to build.</dd>
@@ -71,7 +74,7 @@
     <div class="st__verdict">
       <dt>Do the benefits to Texas exceed the costs?</dt>
       <dd><span class="st__p">Unlikely</span>
-        At the 7% rate USDOT now requires: 0.1% and
+        At the 7% rate USDOT now requires: 0.2% and
         2%. At the 3.1% rate it used until 2025:
         4% and 24%.</dd>
     </div>
@@ -83,12 +86,18 @@
       unknown: the inputs are drawn independently, and the structure of the model is fixed.
       With 20,000 draws, a figure like 0.2% is accurate to about a tenth of a point.</p>
     <p>Several judgment calls lean toward the railway: the larger logit valuation of
-      travelers' benefits, the share of the air market the train is assumed to take, the
-      residual value of the structures, and a reference-class distribution that is less
-      pessimistic about forecast misses than the record it comes from. Two lean the other
-      way: I grow travel more slowly than the sponsor did, and I center the share of drivers
-      who switch at 15%, below the 20 to 22% the comparisons suggest.
-      The sensitivity runs below vary each of these.</p>
+      travelers' benefits, the share of the air market the train is assumed to take, and the
+      residual value of the structures. Some lean the other way: I grow travel more slowly
+      than the sponsor did, I center the share of drivers who switch at
+      15%, below the 20 to 22% the comparisons suggest, and I assume a
+      forecast shortfall never closes. The sensitivity runs below vary each of these.</p>
+    <p>An outside reviewer pushed on the last point and on the capital cost, and the answer
+      at 7% held. At the older 3.1% rate it does not. Take the sponsor's forecast at face
+      value and the line passes in 62% of futures; drop the overrun and
+      charge only three quarters of the all-in cost, and the reference-class model passes in
+      60%. Which discount rate is right is a policy choice.
+      So is how you count the capital. This is a screening study. It says where the
+      argument turns, not what Texas should decide.</p>
   </div>
 
   <h2>Who actually makes this trip</h2>
@@ -159,7 +168,7 @@
       riders a year, ten years after opening.</p>
     <p>Brightline Florida is the only American line to check against, and it is a weak
       check. Run on Miami&ndash;Orlando with that corridor's own numbers, the diversion
-      model predicts a median 3.40 million long-distance riders in
+      model predicts a median 3.42 million long-distance riders in
       2025. Brightline carried 1.89 million, inside
       the model's interval but well below its middle. The model errs toward more riders.</p>
   </div>
@@ -205,7 +214,7 @@
       counted are what travelers would pay for the trip above its fare, the fares themselves,
       the crashes avoided on I-45, and what the structures are still worth after thirty years.
       The base case leaves out wider economic benefits, as USDOT does. Adding 20% for them, at
-      the old 3.1% rate, leaves the median ratio at 0.71 in the more
+      the old 3.1% rate, leaves the median ratio at 0.72 in the more
       generous model.</p>
     <p>Operations are a different story. In year ten the median outcome is
       1.52 to 2.33 dollars of revenue for each
@@ -235,11 +244,14 @@
     <p>At USDOT's 7%, an even chance of benefits exceeding costs needs a market where the
       diversion model's median is about 9.7 million riders and a final
       cost of $20.0B or less, or about 15.5 million at
-      $32.5B. The reference-class model gives about 14.5 million at
+      $32.5B. The reference-class model gives about 14.2 million at
       $35.0B. Paying for itself with no public money needs roughly 15.5 million
-      riders at $15.0B in the first model, or 14.5 million at
+      riders at $15.0B in the first model, or 14.2 million at
       $20.0B in the second. These edges are fuzzy, because each cell is a
-      simulation. The sponsor's own numbers, about twelve million riders a year and $30
+      simulation, and they are not ridership targets: they come from scaling the whole
+      travel market. Winning the same riders out of today's market is worth less per rider,
+      and at $20 billion it passes in 41% of draws instead of
+      53%. The sponsor's own numbers, about twelve million riders a year and $30
       billion, sit near the social edge. The central estimates here sit far from
       every one of them.</p>
   </div>
@@ -275,8 +287,8 @@
   <h2>Would the power companies want it</h2>
   <div class="st__body">
     <p>Not for the electricity. At about 0.04 kilowatt-hours per seat-kilometer, the
-      service uses a median 141 gigawatt-hours a year. At ERCOT
-      wholesale prices that is $7M a year in sales, which
+      service uses a median 140 gigawatt-hours a year. At ERCOT
+      wholesale prices that is $5M a year in sales, which
       is a rounding error for any generator in Texas. The construction contracts are the
       bigger prize, and those go to builders, not utilities.</p>
     <p>For the climate, the net is small: a median
@@ -290,11 +302,174 @@
   <h2>Fares</h2>
   <div class="st__body">
     <p>The single fare that gives the line its best chance of covering running costs is about
-      $140 each way, and at that fare it does so in
+      $130 each way, and at that fare it does so in
       81% of draws. The single fare that does the most good
       for Texas on average is far lower, about $30, because once the
       line is built, an empty seat helps nobody. That gap is the usual argument for a subsidy. Here it
       is not big enough to rescue the construction.</p>
+  </div>
+
+  <h2>What the drive costs</h2>
+  <div class="st__body">
+    <p>Take a 2024 Camry, the last one Toyota sold without a hybrid. It is rated 39 mpg on
+      the highway, which at 75 mph is closer to 32.5 if the label holds at 65 (my
+      assumption, scaled on fueleconomy.gov's speed curve). Downtown Houston to
+      downtown Dallas and back is 478 miles. At $3.01 a
+      gallon the gas comes to about $44, anywhere from $28 to
+      $65 depending on speed and the price that week. Count the wear on the
+      car and the extra depreciation and it is about $135; at the IRS
+      mileage rate, $334.</p>
+    <p>People decide on the gas. A $40 ticket is $80 round trip, and $320 for a family of
+      four, against $44 in the tank. The train wins the solo traveler who
+      counts the whole cost of the car, or the two hours of the drive. It does not win the
+      family going to see relatives at any fare I tested, and the model agrees: at $40 it
+      pulls a median 5.1 million riders out of cars, more
+      than twice as many as at $125, and most drivers still drive.</p>
+  </div>
+
+  <h2>Tiered tickets</h2>
+  <div class="st__body">
+    <p>I split riders into business, leisure and low-income travelers, with business
+      travelers a third to a half as sensitive to price, and added first class as an upgrade
+      on the train. Brightline in Florida sells its premium car to about 17% of long-distance
+      riders at $56 over the standard fare, and Texas Central's own plan had two premium cars
+      in eight. The income-qualified card works like Seattle's ORCA LIFT or New York's Fair
+      Fares: prove income once, scan the card to board. Those programs sign up 15 to 41% of
+      the people who qualify. Administration runs about $18 a year per person for New
+      York's program and $87 for King County's subsidized pass. Brightline's premium cars
+      were selling out, so its 17% understates what people would buy.</p>
+  </div>
+  <table class="st__table">
+    <caption>Diversion model, year ten of service. "Running costs" is the share of futures in which fares and other revenue cover operations over 50 years.</caption>
+    <thead><tr><th>Fares each way</th><th class="n">Riders</th><th class="n">First class</th><th class="n">Running costs</th><th class="n">Benefit-cost</th></tr></thead>
+    <tbody>
+      <tr><td>One fare, $125</td><td class="n">3.9M</td><td class="n"></td><td class="n">83%</td><td class="n">0.21</td></tr>
+      <tr><td>One fare, $40</td><td class="n">7.4M</td><td class="n"></td><td class="n">13%</td><td class="n">0.25</td></tr>
+      <tr><td>$40, $20 with the income card, first class $75</td><td class="n">7.9M</td><td class="n">2.0M</td><td class="n">19%</td><td class="n">0.27</td></tr>
+      <tr><td>$40, $20 with the income card, first class $120</td><td class="n">7.6M</td><td class="n">0.7M</td><td class="n">27%</td><td class="n">0.27</td></tr>
+      <tr><td>$125, half price with the card, first class $188</td><td class="n">4.2M</td><td class="n">0.6M</td><td class="n">87%</td><td class="n">0.23</td></tr>
+    </tbody>
+  </table>
+  <div class="st__body">
+    <p>A $40 ticket nearly doubles the riders and nudges the benefit-cost ratio up, since a
+      cheap seat on a train that is running anyway helps someone. It also means the fares no
+      longer pay to run the trains, so the public would cover operations as well as
+      construction. The $20 card barely changes ridership and costs the operator more than
+      it brings in, through the discount, some leakage and the cost of running it. First class is the lever
+      that works. Charging business travelers more and everyone else less helps the operating
+      test and, a little, the social one. None of these structures repays the construction:
+      under 1% of futures in every row. The paper has the same table for the reference-class
+      model, which shows the same pattern.</p>
+    <p>Then there is the money that isn't fares. Food, parking, sponsorship and advertising at
+      Brightline's rate (station naming deals sit inside that), a co-brand credit card
+      earning up to a quarter of what airlines get per passenger, and fiber leases on the
+      right-of-way come to about $83M a year, $25M of it from
+      the card. The card figure is generous: part of what airlines earn from cards buys
+      award seats. ERCOT's new transmission line to Houston doesn't follow this route, so
+      I count no transmission lease.
+      It decides whether a $40 fare can cover operations at all, and it is a rounding error
+      next to the construction bill.</p>
+  </div>
+
+  <h2>Paying for it with a tax</h2>
+  <table class="st__table">
+    <caption>What each tax would raise a year, if nobody changed what they buy.</caption>
+    <thead><tr><th>Tax</th><th class="n">A year</th></tr></thead>
+    <tbody>
+      <tr><td>2% on groceries, statewide, less SNAP purchases</td><td class="n">$1.3B</td></tr>
+      <tr><td>2% on gasoline, statewide</td><td class="n">$0.8B</td></tr>
+      <tr><td>Both, only in the Houston, DFW and Brazos counties</td><td class="n">$1.1B</td></tr>
+      <tr><td>A quarter more on the state franchise tax</td><td class="n">$1.8B</td></tr>
+      <tr><td>Portland's 0.82% transit payroll tax, Houston and DFW metros</td><td class="n">$4.3B</td></tr>
+    </tbody>
+  </table>
+  <div class="st__body">
+    <p>The money is there. Thirty years of a 2% tax on groceries and gasoline across Texas,
+      growing a little each year, matches the construction gap in present value in
+      86% of futures, or
+      66% if the base doesn't grow. That is a
+      present-value match, not a bond plan. The corridor counties alone cover it in 20%. A payroll
+      tax of about 0.29% in the two metros, a third of Portland's,
+      closes the gap in the median future; at Portland's full rate it closes it in
+      100% of them.</p>
+    <p>That settles who pays. It does not make the line worth more than it costs. Raising a
+      public dollar costs the economy something on top of the dollar, which OMB puts at 25
+      cents, so the ratio falls, from 0.18 to
+      0.14 in the diversion model.</p>
+    <p>The gas half also has a legal problem. The Texas constitution sends every tax on
+      motor fuel to roads and schools, so it would take an amendment. Groceries and gasoline
+      are exempt from sales tax today, Houston and Dallas are already at the 8.25% cap, and
+      SNAP purchases cannot be taxed. And a grocery tax costs the poorest fifth of Texas
+      households up to about 0.45% of their income against
+      0.03% for the richest fifth, for a train the poorest
+      are least likely to ride. A business tax has better precedent. London paid for part of
+      Crossrail with a surcharge on large business properties, Paris runs its transit on a
+      payroll tax, and Washington's Silver Line put 14% of its first phase on a commercial
+      property district.</p>
+  </div>
+
+  <h2>Why Houston's oil companies might want it</h2>
+  <div class="st__body">
+    <p>The best reason is structural. Harris County has 34,059 oil and gas extraction jobs;
+      Dallas, Tarrant and Collin together have 5,368. Dallas and Collin have 97,920
+      computer systems design jobs to Harris County's 31,144, and the DFW metro has about
+      three times Houston's software developer jobs. The energy is in Houston. The software
+      jobs are up the road.</p>
+    <p>My own guess was that the train would let a Houston company hire the engineer who
+      moved from California to Dallas and won't move again. The evidence is consistent with
+      that and doesn't prove it. Census records show about 91,000 Houston-area jobs held by
+      people with DFW addresses, and 12% of people hired since 2020 live more than 50 miles
+      from their employer. But ExxonMobil has expected its headquarters staff in the office
+      five days a week since 2021, which no 240-mile commute meets, and Exxon and Chevron are
+      both building large engineering and data science centers in Bengaluru. The strongest
+      version of the argument is the household, not the commuter: the data scientist whose
+      spouse works in Dallas may be a hire a Houston firm can't make today, and a 90-minute
+      train on a three-day office week changes that. Nobody has measured it.</p>
+    <p>The rest is weaker. About 3.7 million business trips a year cross between the two
+      regions, and a rail day trip at the sponsor's fare would save maybe an hour each way
+      against flying. The pipeline industry backed Texas Central in the 2022 Supreme Court
+      case over eminent domain, but that was about keeping its own power to condemn land, not
+      about wanting a train. The electricity is worth about five million dollars a year to
+      every generator in the state combined, and ERCOT's new transmission to Houston runs
+      through East Texas, not along the rail line. The lost gasoline would be about 0.2% of
+      what Texas burns. If the companies believed the talent argument, the test would be
+      cheap: sign a corporate pass program or sponsor a station now. I found no record of
+      any of them doing it.</p>
+  </div>
+
+  <h2>Five judges</h2>
+  <div class="st__body">
+    <p>I gave five role-played judges the same fact sheet and asked each to score the
+      proposals from 1 (fight it) to 5 (back it). They are written by a language model, one
+      run each. They are not survey results and not the views of any real person, and since
+      they share a model and a sheet they agree more than real people would. I used them to
+      see how the same numbers read from different chairs.</p>
+  </div>
+  <table class="st__table">
+    <caption>Scores from 1 (strongly oppose) to 5 (strongly support). Role-play, not survey evidence.</caption>
+    <thead><tr><th>Proposal</th><th class="n">Oil exec</th><th class="n">Gas exec</th><th class="n">Council member</th><th class="n">River Oaks</th><th class="n">Middle class</th></tr></thead>
+    <tbody>
+      <tr><td>Build it with public money</td><td class="n">2</td><td class="n">2</td><td class="n">3</td><td class="n">2</td><td class="n">2</td></tr>
+      <tr><td>2% on groceries and gas, statewide</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">1</td></tr>
+      <tr><td>Same, corridor counties only</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">1</td></tr>
+      <tr><td>A quarter more on the franchise tax</td><td class="n">1</td><td class="n">1</td><td class="n">3</td><td class="n">1</td><td class="n">2</td></tr>
+      <tr><td>About 0.3% payroll tax, two metros</td><td class="n">1</td><td class="n">1</td><td class="n">2</td><td class="n">2</td><td class="n">2</td></tr>
+      <tr><td>$40, $20 income card, $75 first class</td><td class="n">2</td><td class="n">2</td><td class="n">3</td><td class="n">2</td><td class="n">2</td></tr>
+      <tr><td>Card deal, naming rights, leases</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td></tr>
+      <tr><td>Their own commitment (asked differently by role)</td><td class="n">2</td><td class="n">2</td><td class="n">2</td><td class="n">3</td><td class="n">2</td></tr>
+    </tbody>
+  </table>
+  <div class="st__body">
+    <p>All five turned down the grocery and gas tax for the same reasons: the gas half can't
+      legally go to rail, and the grocery half lands hardest on the poorest households. All
+      five liked the side revenue and said in the same breath that it doesn't close the gap.
+      The council member, whose district would get the Northwest Mall station, was the only
+      one near neutral on building it. The River Oaks resident would ride first class four
+      to six times a year to see their children in Dallas and still wouldn't invest. The middle-class
+      judge wouldn't switch a family of four: $320 in tickets against $44 of gas, and no car
+      at the Dallas end. The two executives would stay quiet in public. They share the
+      pipelines' interest in eminent-domain law, and they need the landowners who oppose
+      the line.</p>
   </div>
 
   <h2>The rest of the Texas Triangle</h2>
@@ -343,6 +518,11 @@
       <li>The driver share is a prior, not a measurement, and in the model it does not depend
         on how fast the train is. If Texans leave their cars at twice the rate the Spanish did,
         the operating case gets comfortable. The construction case still does not close.</li>
+      <li>The dollar value of the benefits comes from an assumption. The logit is set so that
+        a given share of travelers switch at a reference fare of $125, and that fare sets what
+        each rider's trip is worth. At $75 the median ratio is
+        0.10; at $175, 0.25.
+        Ridership does not change.</li>
       <li>The benefits use a logit demand curve, which values the trip for the people who
         switch at about $128 a ride. A rough calculation with
         USDOT's average values of time gives about $19. The
@@ -360,6 +540,13 @@
         insurance costs. It is the input that decides the operating test.</li>
       <li>There is no network effect: a line that later reaches Austin and San Antonio would
         share stations and trains. The screen above treats each pair alone.</li>
+      <li>Airlines' lost profit and the congestion relief for drivers who stay on I-45 are
+        both left out. They pull in opposite directions. Counting every lost airline dollar
+        as profit, the bound, moves the median ratio from 0.18 to
+        0.14.</li>
+      <li>The forecast record measures ridership in the first year. I apply the same
+        shortfall to every later year. If half of it closes by year ten, the
+        reference-class ratio rises to 0.43 at 7%.</li>
       <li>Crash savings are counted in full. Drivers already weigh some of their own risk when
         they choose, so part of that benefit may also sit inside the travelers' valuation. It
         is about $0.3B in present value.</li>
@@ -369,8 +556,8 @@
   <h2>Method, data and code</h2>
   <div class="st__body">
     <p>The full paper, the mathematical appendix, every parameter with its source and
-      class, and the results as JSON are below. The model is about 900 lines of Python
-      with 30 automated tests. One command rebuilds the results from the
+      class, and the results as JSON are below. The model is about 1,600 lines of Python
+      with 40 automated tests. One command rebuilds the results from the
       processed data. The acquisition scripts rebuild the downloaded datasets from their
       sources; the literature tables were compiled by hand, with a quote for every value. Raw TxDOT traffic counts are not redistributed, as
       TxDOT's terms require; the script that fetches them is included.</p>
@@ -380,7 +567,7 @@
       <li><a href="results.json">results.json</a></li>
       <li><a href="repro/">Code, tests and data</a></li>
     </ul>
-    <p class="st__note">Draft prepared December 2, 2026. Not peer reviewed. Nothing here uses
+    <p class="st__note">Draft prepared December 2, 2026, revised December 3. Not peer reviewed. Nothing here uses
       any employer's information.</p>
   </div>
 

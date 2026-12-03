@@ -1,0 +1,17 @@
+{
+  "url": "https://www.seattle.gov/Documents/Departments/Transit/TAB_IncomeBasedFares_July2019.pdf",
+  "final_url": "https://www.seattle.gov/Documents/Departments/Transit/TAB_IncomeBasedFares_July2019.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:48:46+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "d16524cef1208e90551be88ebc81331fb1b81aa4e636fdfe3fd04860e7d77ae4",
+  "bytes": 487733,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "Seattle TAB income-based fares program update July 2019"
+}

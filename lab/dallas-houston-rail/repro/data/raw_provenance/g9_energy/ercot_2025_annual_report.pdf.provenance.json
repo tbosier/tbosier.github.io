@@ -1,0 +1,11 @@
+{
+  "url": "https://www.ercot.com/files/docs/2026/03/19/2025-ERCOT-Annual-Report-Final-Single-Pages-March-19-2026.pdf",
+  "final_url": "https://www.ercot.com/files/docs/2026/03/19/2025-ERCOT-Annual-Report-Final-Single-Pages-March-19-2026.pdf",
+  "method": "GET",
+  "retrieved_utc": "2026-12-03T15:46:55+00:00",
+  "http_status": 200,
+  "sha256": "397a4c38a3dadbed04d02041f1fdaa970bb50b122366594ac01652f13be19cfb",
+  "bytes": 5269402,
+  "licence": "ERCOT publication; research copy",
+  "note": "ERCOT 2025 annual report"
+}

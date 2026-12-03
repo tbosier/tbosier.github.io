@@ -21,7 +21,8 @@ def logit(p):
 
 
 def expit(x):
-    return 1.0 / (1.0 + np.exp(-np.asarray(x, dtype=float)))
+    x = np.clip(np.asarray(x, dtype=float), -700.0, 700.0)  # avoid overflow warnings; exact in float64
+    return 1.0 / (1.0 + np.exp(-x))
 
 
 @dataclass(frozen=True)

@@ -1,0 +1,17 @@
+{
+  "url": "https://en.wikipedia.org/w/index.php?title=Acela_Express_(trainset)&action=raw",
+  "final_url": "https://en.wikipedia.org/w/index.php?title=Acela_Express_(trainset)&action=raw",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:51:05+00:00",
+  "http_status": 200,
+  "content_type": "text/x-wiki; charset=UTF-8",
+  "sha256": "4333f3c2c595ff78642beb90d51b2f0605454521b9fc129e42e95cb366ac76c1",
+  "bytes": 34433,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "Wikipedia raw wikitext, Acela Express (trainset); secondary"
+}

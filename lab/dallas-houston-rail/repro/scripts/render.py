@@ -62,7 +62,8 @@ def _file(name):
     return lambda: (ROOT / "notes" / name).read_text().strip()
 
 
-SPECIAL = {"@param_table": param_table, "@gate_log": _file("gate_log.md"), "@g7_review": _file("g7_review.md")}
+SPECIAL = {"@param_table": param_table, "@gate_log": _file("gate_log.md"), "@g7_review": _file("g7_review.md"),
+           "@panel": _file("g9_panel.md")}
 
 
 def render(text):

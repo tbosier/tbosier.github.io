@@ -1,0 +1,17 @@
+{
+  "url": "https://mtc.ca.gov/sites/default/files/meetings/attachments/5916/5aii_Attachment_B.pdf",
+  "final_url": "https://mtc.ca.gov/sites/default/files/meetings/attachments/5916/5aii_Attachment_B_5.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:47:13+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "66b371746e723376173d8ac25602eb2b0c96c7d9044e7941cd54f7d88e6514c0",
+  "bytes": 254062,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "MTC Clipper START Attachment B meeting 5916"
+}

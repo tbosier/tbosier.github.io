@@ -80,3 +80,41 @@ saying what changed and why. Silent relaxation is not allowed.
   statement, machine-readable results, interactive page.
 - C8.2 Site draft prepared on a branch. Nothing pushed, deployed or merged
   without human review.
+
+## G9 Funding, fares and who wants it (added 2026-12-03, before any G9 result)
+
+Requested by the author after G8: taxes to pay for the line, tiered fares,
+other revenue, the cost of driving, why the energy industry might want it, and
+a panel of five stakeholder judges. Criteria written before the numbers.
+
+- C9.1 Funding taxes. For a 2% tax on gasoline and groceries (statewide and
+  corridor counties only) and for a business tax (a franchise-tax surcharge
+  and a payroll or property levy on the Crossrail or versement mobilite
+  model), report the annual yield with an interval from sourced bases, the
+  share of the capital gap its present value covers, the legal barriers, and
+  who pays by income. State plainly that a tax changes who pays (V2), not
+  whether benefits exceed costs (V3), and report V3 with a marginal cost of
+  public funds above 1 on the tax-funded share.
+- C9.2 Cost of driving. Fuel-only and full-cost round trip Houston to Dallas
+  in a 2024 non-hybrid Camry, with a range, compared with each proposed fare
+  per traveler and per party of two and four.
+- C9.3 Tiered fares. A segmented demand model (business, leisure,
+  income-qualified) with first class as an upsell. Acceptance: with every
+  tier at the reference fare and no first class, riders and the aggregate
+  elasticity equal the base model's exactly (a test). Evaluate the proposed
+  structure ($40 standard, $20 income-qualified, first class) against single
+  fares on riders, revenue, V1, V2 and V3. Segment shares and sensitivities
+  without a source are labeled assumptions and get a sensitivity.
+- C9.4 Other revenue. Co-brand credit card, naming rights, right-of-way
+  leases, parking, advertising: each sized from a public analog or reported
+  as unsized, and the total compared with the capital gap.
+- C9.5 Energy-industry incentives. An evidence memo: each incentive rated
+  strong, plausible or weak and sized where a number exists, with the case
+  against.
+- C9.6 Stakeholder panel. Five judges (an oil executive, a natural gas
+  executive, a Houston city council member, a wealthy River Oaks resident and
+  a middle-class commuter) scored independently from one shared fact sheet.
+  Labeled everywhere as role-play written by a language model, not survey
+  evidence or the views of real people. No real names.
+- C9.7 An independent hostile review of the G9 material, findings verified
+  and fixed or rejected with a reason.

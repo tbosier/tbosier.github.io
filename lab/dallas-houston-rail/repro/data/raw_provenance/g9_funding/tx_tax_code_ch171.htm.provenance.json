@@ -1,0 +1,17 @@
+{
+  "url": "https://tcss.legis.texas.gov/resources/TX/htm/TX.171.htm",
+  "final_url": "https://tcss.legis.texas.gov/resources/TX/htm/TX.171.htm",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:45:00+00:00",
+  "http_status": 200,
+  "content_type": "text/html",
+  "sha256": "c2991f08337f8ab379317645feb06ae09a49b24b103e07e0e5d7fb900774064e",
+  "bytes": 383676,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Texas Legislature public statutes (tcss.legis.texas.gov backs statutes.capitol.texas.gov)",
+  "note": "G9 funding research"
+}

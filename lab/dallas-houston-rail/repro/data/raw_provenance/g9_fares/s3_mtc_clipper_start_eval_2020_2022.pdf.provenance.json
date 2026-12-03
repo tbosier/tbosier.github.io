@@ -1,0 +1,17 @@
+{
+  "url": "https://es.mtc.ca.gov/sites/default/files/documents/2023-06/Draft_Clipper_Start_Evaluation_Technical_Memo_July_2020_July_2022.pdf",
+  "final_url": "https://es.mtc.ca.gov/sites/default/files/documents/2023-06/Draft_Clipper_Start_Evaluation_Technical_Memo_July_2020_July_2022.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:47:11+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "90ebe33e6822a1f3cf6878d0d92d023f88e3359fb4f32dfdd4d09c1a1f0a5eae",
+  "bytes": 1732387,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "Draft Clipper START evaluation technical memo (Nelson Nygaard) Jul 2020-Jul 2022"
+}

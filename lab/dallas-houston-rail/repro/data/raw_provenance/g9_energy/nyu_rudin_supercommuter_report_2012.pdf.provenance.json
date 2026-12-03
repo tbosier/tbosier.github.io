@@ -1,0 +1,11 @@
+{
+  "url": "https://wagner.nyu.edu/files/rudincenter/supercommuter_report.pdf",
+  "final_url": "https://wagner.nyu.edu/files/rudincenter/supercommuter_report.pdf",
+  "method": "GET",
+  "retrieved_utc": "2026-12-03T15:45:33+00:00",
+  "http_status": 200,
+  "sha256": "68864a50b756a63d818875c79476472195f91a4fe676b8a7356d6e71144cc6c1",
+  "bytes": 2023551,
+  "licence": "Copyright NYU; research copy",
+  "note": "Moss and Qing 2012; curl got 403, saved from WebFetch binary capture"
+}

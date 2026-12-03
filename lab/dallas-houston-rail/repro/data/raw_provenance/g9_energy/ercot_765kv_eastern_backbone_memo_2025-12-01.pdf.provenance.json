@@ -1,0 +1,11 @@
+{
+  "url": "https://www.ercot.com/files/docs/2025/12/01/14.1-25RPG025-AEP-Texas-CPS-Energy-Oncor-and-CNP-Texas-765-kV-STEP-Eastern-Backbone-Project.pdf",
+  "final_url": "https://www.ercot.com/files/docs/2025/12/01/14.1-25RPG025-AEP-Texas-CPS-Energy-Oncor-and-CNP-Texas-765-kV-STEP-Eastern-Backbone-Project.pdf",
+  "method": "GET",
+  "retrieved_utc": "2026-12-03T15:46:55+00:00",
+  "http_status": 200,
+  "sha256": "778a1618bf07b7aaefad520806b2ad5447aab44359d2a556b34fffc895bce2b8",
+  "bytes": 861722,
+  "licence": "ERCOT publication; research copy",
+  "note": "ERCOT board item 14.1 independent review, Eastern Backbone"
+}

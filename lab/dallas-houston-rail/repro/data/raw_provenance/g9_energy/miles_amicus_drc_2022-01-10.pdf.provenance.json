@@ -1,0 +1,11 @@
+{
+  "url": "https://search.txcourts.gov/SearchMedia.aspx?MediaVersionID=6516b086-a915-4b83-bf76-4375de80928a&coa=cossup&DT=BRIEFS&MediaID=e38cf4e6-3872-47a8-aa80-00f5f1377d58",
+  "final_url": "https://search.txcourts.gov/SearchMedia.aspx?MediaVersionID=6516b086-a915-4b83-bf76-4375de80928a&coa=cossup&DT=BRIEFS&MediaID=e38cf4e6-3872-47a8-aa80-00f5f1377d58",
+  "method": "GET",
+  "retrieved_utc": "2026-12-03T15:51:47+00:00",
+  "http_status": 200,
+  "sha256": "9c3dd64a19f04e5978181306d267c8a90f56243656023cde9b2ba5d821e99481",
+  "bytes": 360739,
+  "licence": "Public court record",
+  "note": "Miles v. TCR, No. 20-0393, amicus brief of Dallas Regional Chamber et al."
+}

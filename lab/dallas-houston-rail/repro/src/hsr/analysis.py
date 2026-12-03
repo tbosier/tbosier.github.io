@@ -378,3 +378,67 @@ def inputs():
             "air_od_m_2025": AIR_PER_DAY * 365 / 1e6, "car_trips_m_q05": car[0], "car_trips_m_q95": car[1],
             "car_trips_m_median": float(np.sqrt(car[0] * car[1])),
             "car_per_day_lo": car[0] * 1e6 / 365, "car_per_day_hi": car[1] * 1e6 / 365}
+
+
+def robustness(n=N):
+    """G7 round 3: the checks an outside reviewer asked for. Each is a sensitivity,
+    not a correction; the base case is unchanged."""
+    out = {}
+    # 1. The reference fare sets the dollar scale of user benefits (logit lambda).
+    for f in (75.0, 125.0, 175.0):
+        o = model.simulate(n, structure="S1", overrides={"ref_fare": f})
+        out[f"S1_ref_fare_{int(f)}"] = {"riders_y10": q(o["riders_y10"]), "cs_per_rider": q(o["cs_per_rider_y10"]),
+                                        "bcr": q(o["bcr"]), "P_V3": float(o["v3"].mean()),
+                                        "P_V1": float(o["v1"].mean())}
+    # 2. Capital: no overrun and only 75% of the all-in figure charged, together.
+    for S in ("S1", "S2"):
+        for lab, rate in (("7", 0.07), ("3_1", 0.031)):
+            o = model.simulate(n, structure=S, overrun=False, social_capex_share=0.75, social_rate=rate)
+            out[f"{S}_capital_low_rate_{lab}"] = {"bcr": q(o["bcr"]), "P_V3": float(o["v3"].mean())}
+    # 3. The forecast shortfall: at face value, or closing half the gap by year 10.
+    for lab, kw in (("q1", {"ref_ratio": 1.0}), ("catchup50", {"ref_catchup": 0.5})):
+        for rl, rate in (("7", 0.07), ("3_1", 0.031)):
+            o = model.simulate(n, structure="S2", social_rate=rate, **kw)
+            out[f"S2_{lab}_rate_{rl}"] = {"bcr": q(o["bcr"]), "P_V3": float(o["v3"].mean()),
+                                          "P_V1": float(o["v1"].mean()), "riders_y10": q(o["riders_y10"])}
+    # 4. Operating cost level and cash in the early years.
+    for S in ("S1", "S2"):
+        base = model.simulate(n, structure=S)
+        row = {"P_V1_base": float(base["v1"].mean()),
+               "share_cash_negative_y1": float((base["cash_y1_m"] < 0).mean()),
+               "share_cash_negative_y5": float((base["cash_y5_m"] < 0).mean()),
+               "cash_y1_m": q(base["cash_y1_m"]), "cash_y5_m": q(base["cash_y5_m"]),
+               "worst_cum_cash_b": q(base["worst_cum_cash_b"]),
+               "share_v1_pass_with_y1_loss": float(((base["cash_y1_m"] < 0) & base["v1"]).sum()
+                                                   / max(base["v1"].sum(), 1))}
+        for m in (1.25, 1.5):
+            o = model.simulate(n, structure=S, om_mult=m)
+            row[f"P_V1_om_x{m:.2f}".replace(".", "_")] = float(o["v1"].mean())
+            row[f"P_V3_om_x{m:.2f}".replace(".", "_")] = float(o["v3"].mean())
+        out[f"{S}_operating"] = row
+    # 5. Airline surplus lost to the train.
+    for S in ("S1", "S2"):
+        for m in (0.15, 1.0):
+            o = model.simulate(n, structure=S, airline_margin=m)
+            out[f"{S}_airline_margin_{int(m * 100)}"] = {"bcr": q(o["bcr"]), "pv_airline_b": q(o["pv_airline_b"]),
+                                                          "P_V3": float(o["v3"].mean())}
+    # 6. The frontier scales the markets. Reach the same riders by winning more of
+    #    today's travelers instead, at the frontier's $20B and 2.5x point.
+    for S in ("S1", "S2"):
+        big = model.simulate(n, structure=S, capex_b=20.0, demand_mult=2.5)
+        cap = model.simulate(n, structure=S, capex_b=20.0, capture_mult=2.5)
+        out[f"{S}_frontier_20b_2_5x"] = {
+            "bigger_markets": {"riders_y10": q(big["riders_y10"]), "bcr": q(big["bcr"]),
+                               "P_V3": float(big["v3"].mean()), "cs_per_rider": q(big["cs_per_rider_y10"])},
+            "more_capture": {"riders_y10": q(cap["riders_y10"]), "bcr": q(cap["bcr"]),
+                             "P_V3": float(cap["v3"].mean()), "cs_per_rider": q(cap["cs_per_rider_y10"])},
+        }
+    # 7. Traveler heterogeneity: business riders less price sensitive, same riders
+    #    and aggregate elasticity at the reference fare (tiers.py, one fare).
+    for S in ("S1", "S2"):
+        b = model.simulate(n, structure=S)
+        t = model.simulate(n, structure=S, tiers={"F_std": b["fare_ref"]})
+        out[f"{S}_heterogeneous"] = {"bcr": q(t["bcr"]), "P_V3": float(t["v3"].mean()),
+                                     "cs_per_rider": q(t["cs_per_rider_y10"]),
+                                     "bcr_base": q(b["bcr"]), "cs_per_rider_base": q(b["cs_per_rider_y10"])}
+    return out

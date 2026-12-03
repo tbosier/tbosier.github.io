@@ -90,8 +90,10 @@ binary logit. The two segments share one cost coefficient lambda > 0:
 s_m(F) = 1 / (1 + exp(-(alpha_m - lambda F)))
 ```
 
-Calibration at the reference fare F0 = $125, given an elasticity draw
-epsilon ~ N(-0.9, 0.42) truncated to [-2, -0.2]:
+Calibration at the reference fare F0 (S1: $125, an analyst choice; S2: the
+sponsor's assumed fare, a draw from U(130, 180) per draw, times 1.28 in the
+2017-dollar sensitivity), given an elasticity draw epsilon ~ N(-0.9, 0.42)
+truncated to [-2, -0.2]:
 
 ```
 w        = sum_m R_m,0 (1 - s_m,0) / sum_m R_m,0,     R_m,0 = N_m s_m,0
@@ -100,7 +102,10 @@ alpha_m  = logit(s_m,0) + lambda F0
 ```
 
 This makes the aggregate own-fare elasticity of diverted riders equal epsilon
-at F0, since dR_m/dF = -lambda R_m (1 - s_m). The test
+at F0, since dR_m/dF = -lambda R_m (1 - s_m). Note that lambda is proportional
+to 1/F0, so for fixed shares and elasticity the dollar value of consumer
+surplus scales with the reference fare. Section 8 of the paper reports that
+dependence. The test
 `test_fare_elasticity_matches_sampled_value` checks it numerically.
 
 Riders, with induced share phi:
@@ -216,3 +221,74 @@ G_car = v_car (T_car - T_rail) + 240 c_op / occupancy - F - z
 where v_hsr = 86.00 b + 53.50 (1 - b) with b ~ U(0.3, 0.5), v_car = 28.20, and
 c_op = $0.2904 a mile. Door-to-door times are drawn from the ranges in
 `notes/g3_params.md`. The rule-of-a-half benefit per switcher is (1/2) max(G, 0).
+
+## A12. Robustness levers (`model.simulate`, `analysis.robustness`)
+
+```
+OM'(t)   = m_om OM(t)                                   operating cost scale
+q(t)     = q + (1 - q) c min(1, k/10)                   S2 shortfall closing by year 10
+s'_air,0 = min(0.97, m_cap s_air,0)                     capture instead of market size
+s'_car,0 = (m_cap (N_air s_air,0 + N_car s_car,0) - N_air s'_air,0) / N_car
+B'       = B - PV_r(g R_air F_air)                      airline surplus lost, margin g
+```
+
+Operating cash in year t is Rev - OM - RS, undiscounted; the worst cumulative
+position is min over t of its running sum, floored at zero.
+
+## A13. Tiered fares (`tiers.py`)
+
+Each origin market m splits into types tau in {business, leisure,
+low-income enrolled, low-income not enrolled} with shares pi_m,tau (business
+share by origin; eligible share by origin times take-up u). Each type has its
+own cost coefficient lambda kappa_tau, with raw multipliers 1/r for business
+(r = leisure / business elasticity ratio), 1 for leisure and h for low-income,
+scaled per draw and year so that
+
+```
+sum_m sum_tau N_m s_m,0 (1 - s_m,0) pi_m,tau kappa_tau = sum_m N_m s_m,0 (1 - s_m,0)
+```
+
+which keeps the aggregate elasticity at F0 equal to the base model's. Every
+type has the base share s_m,0 at F0: alpha_m,tau = logit(s_m,0) + lambda
+kappa_tau F0. The train's utility, with standard fare F (F_low for enrolled
+low-income riders) and an optional first-class fare F_1, is a nested log-sum
+with cabin nest parameter mu:
+
+```
+V = alpha - l F                                         (no first class)
+V = alpha + mu ln(exp(-l F / mu) + exp((beta - l F_1) / mu)),   l = lambda kappa_tau
+P(first | rail) = 1 / (1 + exp(-((beta - l F_1) + l F) / mu))
+```
+
+beta is solved per draw by bisection so that the rider-weighted first-class
+share at F = F0, F_1 = F0 + D equals the sourced share, with D Brightline's
+dollar premium. Consumer surplus is sum over m, tau of N_m pi_m,tau ln(1 +
+exp(V)) / l, so dCS/dF = -(standard riders) and dCS/dF_1 = -(first-class
+riders) (tested). Train count uses seat equivalents R + R_first (a - 1), with
+a = 53/30 standard seats per first-class seat. Operating cost adds a per-trip
+first-class service cost and an administration cost per discounted trip.
+Revenue to the operator subtracts leakage, a share of standard tickets sold at
+F_low; the social test counts the gross fare, since leakage is a transfer.
+In G9 runs the ancillary share of fare revenue is replaced by revenue per
+rider plus fixed annual streams (naming, fiber, transmission), all outside the
+social test.
+
+## A14. Funding (`g9.funding`)
+
+For a tax with annual yield Y (static, 2025), real base growth g ~ U(0.01,
+0.02), collected for 30 years from t = 2 and discounted at rate r (the draw's
+cost of capital, or 3.2% real for tax-backed bonds):
+
+```
+PV_tax = Y sum_{t=2}^{31} (1 + g)^(t-2) (1 + r)^(-t)
+gap    = max(0, -NPV_fin)            at the same r
+covers = PV_tax >= gap
+rate needed on a base X = 100 gap / (X sum_{t=2}^{31} (1 + g)^(t-2) (1 + r)^(-t))
+```
+
+With a marginal cost of public funds M on the tax-funded share s = min(1,
+gap / PV_capex):
+
+```
+BCR_M = BCR / (1 + (M - 1) s)
+```

@@ -1,0 +1,17 @@
+{
+  "url": "https://web.archive.org/web/20180108133906id_/http://www.fin.gc.ca:80/consultresp/Airtravel/airtravStdy_-eng.asp",
+  "final_url": "https://web.archive.org/web/20180108133906id_/http://www.fin.gc.ca:80/consultresp/Airtravel/airtravStdy_-eng.asp",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:50:10+00:00",
+  "http_status": 200,
+  "content_type": "text/html",
+  "sha256": "b14bae179510139cb46e346192a379c627d4cb7d27199f5f8ef7d087c9f2f7a1",
+  "bytes": 32302,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "Gillen Morrison Stewart Air Travel Demand Elasticities, Finance Canada page (Wayback)"
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://www.fueleconomy.gov/ws/rest/vehicle/47090",
+  "final_url": "https://www.fueleconomy.gov/ws/rest/vehicle/47090",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:45:02+00:00",
+  "http_status": 200,
+  "content_type": "application/xml",
+  "sha256": "28e499870e556af0641e147da7fde48170b1a72280c802409a970f8291c7bd14",
+  "bytes": 3084,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "US government work, public domain",
+  "note": ""
+}

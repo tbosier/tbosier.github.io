@@ -1,0 +1,17 @@
+{
+  "url": "https://newsroom.aaa.com/wp-content/uploads/2025/09/UPDATE-AAA-Fact-Sheet-Your-Driving-Cost-9.2025-1.pdf",
+  "final_url": "https://newsroom.aaa.com/wp-content/uploads/2025/09/UPDATE-AAA-Fact-Sheet-Your-Driving-Cost-9.2025-1.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:51:46+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "0898752e7381b87f4f93389bc31f408acff29a50e912bbf077dd54945eabf265",
+  "bytes": 368409,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "AAA publication, quoted for research",
+  "note": "G9"
+}

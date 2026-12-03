@@ -1,0 +1,11 @@
+{
+  "url": "https://search.txcourts.gov/SearchMedia.aspx?MediaVersionID=1700963a-d578-418a-a15e-514021d9c916&coa=cossup&DT=BRIEFS&MediaID=cfc4e29b-abc6-4d2c-80f3-89d79af09c92",
+  "final_url": "https://search.txcourts.gov/SearchMedia.aspx?MediaVersionID=1700963a-d578-418a-a15e-514021d9c916&coa=cossup&DT=BRIEFS&MediaID=cfc4e29b-abc6-4d2c-80f3-89d79af09c92",
+  "method": "GET",
+  "retrieved_utc": "2026-12-03T15:51:47+00:00",
+  "http_status": 200,
+  "sha256": "8d747f1c00cae1761da06539897673d6e32fd2e2b0a12ce1fe9f26d228dc1ae7",
+  "bytes": 380801,
+  "licence": "Public court record",
+  "note": "Miles v. TCR amicus brief of Greater Houston Partnership and North Texas Commission"
+}

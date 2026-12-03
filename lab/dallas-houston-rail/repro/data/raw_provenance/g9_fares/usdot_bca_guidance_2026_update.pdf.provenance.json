@@ -1,0 +1,17 @@
+{
+  "url": "https://www.transportation.gov/sites/dot.gov/files/2025-12/Benefit%20Cost%20Analysis%20Guidance%202026%20Update%20%28Final%29.pdf",
+  "final_url": "https://www.transportation.gov/sites/dot.gov/files/2025-12/Benefit%20Cost%20Analysis%20Guidance%202026%20Update%20%28Final%29.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:48:56+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "e0a557c8112320b6d81889d2d508373064eaed7ddd3e6dcc97ece3b5e63fffaf",
+  "bytes": 1212339,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "USDOT BCA Guidance for Discretionary Grant Programs, 2026 Update (Dec 2025)"
+}

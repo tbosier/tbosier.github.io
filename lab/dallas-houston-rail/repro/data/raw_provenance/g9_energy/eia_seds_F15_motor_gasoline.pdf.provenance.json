@@ -1,0 +1,11 @@
+{
+  "url": "https://www.eia.gov/state/seds/sep_fuel/html/pdf/fuel_use_mg.pdf",
+  "final_url": "https://www.eia.gov/state/seds/sep_fuel/html/pdf/fuel_use_mg.pdf",
+  "method": "GET",
+  "retrieved_utc": "2026-12-03T15:47:51+00:00",
+  "http_status": 200,
+  "sha256": "2d3bd884bb4031159ce19057d8322e6b3f43a9b23aa88c90b9d98d793fc1cf23",
+  "bytes": 62043,
+  "licence": "US Government work, public domain",
+  "note": "EIA SEDS 2024 Table F15 motor gasoline"
+}

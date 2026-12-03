@@ -1,0 +1,17 @@
+{
+  "url": "https://www.fhwa.dot.gov/ipd/value_capture/case_studies/silver_line_dulles_metrorail_special_assessment_district.aspx",
+  "final_url": "https://www.fhwa.dot.gov/ipd/value_capture/case_studies/silver_line_dulles_metrorail_special_assessment_district.aspx",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:58:51+00:00",
+  "http_status": 200,
+  "content_type": "text/html; charset=utf-8",
+  "sha256": "cbb209301e5861f6184f1d7e6b7771e70c815c12e33e34bab72700cc5c5f69b4",
+  "bytes": 53641,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "US government work",
+  "note": "G9"
+}

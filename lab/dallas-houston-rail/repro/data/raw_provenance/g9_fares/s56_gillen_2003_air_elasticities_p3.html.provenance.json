@@ -1,0 +1,17 @@
+{
+  "url": "https://web.archive.org/web/20090430014947id_/http://www.fin.gc.ca:80/consultresp/Airtravel/airtravStdy_3-eng.asp",
+  "final_url": "https://web.archive.org/web/20090430014947id_/http://www.fin.gc.ca:80/consultresp/Airtravel/airtravStdy_3-eng.asp",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:50:57+00:00",
+  "http_status": 200,
+  "content_type": "text/html",
+  "sha256": "96f3ecadaa2acdc451e86245574c666efe5cb3c2ac305848eb8aaa7e0a88f418",
+  "bytes": 167609,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "Gillen Morrison Stewart, part 3 (section 5 conclusions, bibliography), Finance Canada via Wayback"
+}

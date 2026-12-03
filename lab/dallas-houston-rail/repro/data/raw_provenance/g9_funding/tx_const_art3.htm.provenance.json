@@ -1,0 +1,17 @@
+{
+  "url": "https://tcss.legis.texas.gov/resources/CN/htm/CN.3.htm",
+  "final_url": "https://tcss.legis.texas.gov/resources/CN/htm/CN.3.htm",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:45:45+00:00",
+  "http_status": 200,
+  "content_type": "text/html",
+  "sha256": "4173f3beb2fb52ba4d8b377e36db5b8fa3d02d5aa3af4cfede8cab1af00c2a45",
+  "bytes": 292314,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Texas Legislature public statutes",
+  "note": "G9: Art. 3 Sec. 49-g (Prop 1, 2014)"
+}

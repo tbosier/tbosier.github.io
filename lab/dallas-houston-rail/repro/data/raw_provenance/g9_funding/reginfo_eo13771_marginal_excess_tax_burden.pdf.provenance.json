@@ -1,0 +1,17 @@
+{
+  "url": "https://www.reginfo.gov/public/pdf/eo13771/EO13771_marginal_excess_tax_burden.pdf",
+  "final_url": "https://www.reginfo.gov/public/pdf/eo13771/EO13771_marginal_excess_tax_burden.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:57:32+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "4636cacb35f8663289a546260647a4c14828f98cb9516df39cc26683dcc91f80",
+  "bytes": 272286,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "US government work",
+  "note": "G9 MCPF guidance"
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://itep.org/whopays/texas-who-pays-7th-edition/",
+  "final_url": "https://itep.org/whopays/texas-who-pays-7th-edition/",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:58:49+00:00",
+  "http_status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "sha256": "6fa17f72cfdf7996f3bde7908942f9f0e8afc6f46b4bb264996481c8b61c17ad",
+  "bytes": 72649,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "ITEP publication, quoted for research",
+  "note": "G9"
+}

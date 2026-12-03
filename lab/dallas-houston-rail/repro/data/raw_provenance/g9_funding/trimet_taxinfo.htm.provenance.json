@@ -1,0 +1,17 @@
+{
+  "url": "https://trimet.org/taxinfo/",
+  "final_url": "https://trimet.org/taxinfo/",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:58:51+00:00",
+  "http_status": 200,
+  "content_type": "text/html",
+  "sha256": "fed0ddf7e72b2bb1088f087d93edf645285071a384368daee14bb75dcbb66820",
+  "bytes": 30542,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "TriMet public page",
+  "note": "G9"
+}

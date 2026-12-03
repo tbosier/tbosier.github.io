@@ -1,0 +1,17 @@
+{
+  "url": "https://content.govdelivery.com/attachments/TXCOMPT/2025/12/18/file_attachments/3499192/96-1774.pdf",
+  "final_url": "https://content.govdelivery.com/attachments/TXCOMPT/2025/12/18/file_attachments/3499192/96-1774.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:48:26+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "fe31f98dee2a12abd7cfc08ef474d1b4f4940e66c8eec66d6084b17244ba77d2",
+  "bytes": 1233233,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Texas Comptroller public report",
+  "note": "G9"
+}

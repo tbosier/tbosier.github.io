@@ -1,0 +1,17 @@
+{
+  "url": "https://cdn.rtd-denver.com/image/upload/v1697051366/LiVE_Program_Q_A_rb1wgc.pdf",
+  "final_url": "https://cdn.rtd-denver.com/image/upload/v1697051366/LiVE_Program_Q_A_rb1wgc.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:53:30+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "bb1f3567b3e3adf8a0a7d06f2d3d755722c8cf830e0d1adb475fbde00e50ff93",
+  "bytes": 228051,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "RTD LiVE program Q&A"
+}

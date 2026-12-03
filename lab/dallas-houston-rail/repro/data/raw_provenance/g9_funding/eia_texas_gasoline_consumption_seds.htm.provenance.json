@@ -1,0 +1,17 @@
+{
+  "url": "https://www.eia.gov/state/seds/data.php?incfile=/state/seds/sep_fuel/html/fuel_mg.html&sid=TX",
+  "final_url": "https://www.eia.gov/state/seds/data.php?incfile=/state/seds/sep_fuel/html/fuel_mg.html&sid=TX",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:47:01+00:00",
+  "http_status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "sha256": "8ad8505d25c7fcd83977d554aadbb614b8ecb2ce98179e28a614cad021f44b89",
+  "bytes": 100884,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "US government work, public domain",
+  "note": "G9"
+}

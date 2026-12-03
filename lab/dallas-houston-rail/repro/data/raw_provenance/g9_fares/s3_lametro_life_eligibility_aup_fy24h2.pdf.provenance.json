@@ -1,0 +1,17 @@
+{
+  "url": "https://libraryarchives.metro.net/DB_Attachments/FY24%20Consolidated%20Audit%20-%20Simpson/LIFE%20Eligibility%20Final%20AUP%20Report%20-%20FY24%20(Jan-Jun).pdf",
+  "final_url": "https://libraryarchives.metro.net/DB_Attachments/FY24%20Consolidated%20Audit%20-%20Simpson/LIFE%20Eligibility%20Final%20AUP%20Report%20-%20FY24%20(Jan-Jun).pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:51:52+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "f257006c50da8dfab726e25bd212abe092066e573639030c34a31a76da1d9741",
+  "bytes": 1272467,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "Simpson AUP LIFE eligibility FY24 Jan-Jun"
+}

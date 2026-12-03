@@ -1,0 +1,17 @@
+{
+  "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-7?part=272&section=272.1",
+  "final_url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-7?subtitle=B&chapter=II&subchapter=C&part=272&section=272.1",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:52:00+00:00",
+  "http_status": 200,
+  "content_type": "text/html; charset=utf-8",
+  "sha256": "f8ac46a08e3b6b68064a66b66448163e1556e9e5c9fa77d022d4eed044a212dd",
+  "bytes": 260550,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "US government work",
+  "note": "G9"
+}

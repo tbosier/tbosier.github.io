@@ -1,0 +1,17 @@
+{
+  "url": "https://www.sec.gov/Archives/edgar/data/6201/000000620126000014/aal-20251231.htm",
+  "final_url": "https://www.sec.gov/Archives/edgar/data/6201/000000620126000014/aal-20251231.htm",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:49:29+00:00",
+  "http_status": 200,
+  "content_type": "text/html",
+  "sha256": "a7145acac3f99bacb1db0bbf4b41278e839376fb4c70b59557e652e26ed217f8",
+  "bytes": 4938570,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "American Airlines Group Form 10-K FY2025 (SEC EDGAR)"
+}

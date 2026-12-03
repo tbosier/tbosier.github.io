@@ -1,0 +1,17 @@
+{
+  "url": "https://www.fueleconomy.gov/ws/rest/vehicle/menu/options?year=2024&make=Toyota&model=Camry",
+  "final_url": "https://www.fueleconomy.gov/ws/rest/vehicle/menu/options?year=2024&make=Toyota&model=Camry",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:44:31+00:00",
+  "http_status": 200,
+  "content_type": "application/xml",
+  "sha256": "41a898dc30d7c9418c30aa96f15c7ff0768b87f4c26f98d11881fe20bedc0998",
+  "bytes": 155,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "US government work, public domain",
+  "note": "G9 funding research"
+}

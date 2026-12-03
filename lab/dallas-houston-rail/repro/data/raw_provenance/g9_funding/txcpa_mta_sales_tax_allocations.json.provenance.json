@@ -1,0 +1,21 @@
+{
+  "url": "https://data.texas.gov/resource/qsh8-tby8.json",
+  "final_url": "https://data.texas.gov/resource/qsh8-tby8.json?%24where=type%3D%27MTA%27&%24limit=50000&%24order=name%2Creport_year%2Creport_month",
+  "method": "GET",
+  "query": {
+    "$where": "type='MTA'",
+    "$limit": "50000",
+    "$order": "name,report_year,report_month"
+  },
+  "post_data": {},
+  "query_string": "%24where=type%3D%27MTA%27&%24limit=50000&%24order=name%2Creport_year%2Creport_month",
+  "retrieved_utc": "2026-12-03T15:55:57+00:00",
+  "http_status": 200,
+  "content_type": "application/json;charset=utf-8",
+  "sha256": "d82473759059827410235d7e94799262ff303ee7378e70aa4cc33cde1dbea0ba",
+  "bytes": 595229,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Texas Comptroller data published on data.texas.gov (public)",
+  "note": "G9: transit authority local sales tax allocations"
+}

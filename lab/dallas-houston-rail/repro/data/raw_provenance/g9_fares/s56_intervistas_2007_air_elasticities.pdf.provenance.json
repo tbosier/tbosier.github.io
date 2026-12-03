@@ -1,0 +1,17 @@
+{
+  "url": "https://web.archive.org/web/20191018214358id_/https://www.iata.org/whatwedo/documents/economics/intervistas_elasticity_study_2007.pdf",
+  "final_url": "https://web.archive.org/web/20191018214358id_/https://www.iata.org/whatwedo/documents/economics/intervistas_elasticity_study_2007.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:50:02+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "6634ffc19224ec9c4901bf46f192dd50a9d846531da0954a6f0753a6cb02d5db",
+  "bytes": 655696,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "InterVISTAS 2007 Estimating Air Travel Demand Elasticities, for IATA (Wayback copy of iata.org PDF)"
+}

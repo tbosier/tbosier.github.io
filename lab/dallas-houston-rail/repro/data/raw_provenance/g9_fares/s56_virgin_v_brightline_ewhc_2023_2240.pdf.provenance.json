@@ -1,0 +1,17 @@
+{
+  "url": "https://www.judiciary.uk/wp-content/uploads/2023/10/Virgin-Enterprises-v-Brightline-Holdings-judgment-121023.pdf",
+  "final_url": "https://www.judiciary.uk/wp-content/uploads/2023/10/Virgin-Enterprises-v-Brightline-Holdings-judgment-121023.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:53:51+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "2ecebc63ae4b22db45e2f69f9e9e58e701bea6f54f4a9f351115295799bb534e",
+  "bytes": 1164454,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "Virgin Enterprises v Brightline Holdings [2023] EWHC 2240 (Comm) judgment"
+}

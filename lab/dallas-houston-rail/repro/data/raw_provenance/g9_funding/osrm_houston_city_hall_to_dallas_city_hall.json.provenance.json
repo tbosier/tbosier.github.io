@@ -1,0 +1,21 @@
+{
+  "url": "https://router.project-osrm.org/route/v1/driving/-95.3693747,29.7601790;-96.7969417,32.7762714",
+  "final_url": "https://router.project-osrm.org/route/v1/driving/-95.3693747,29.7601790;-96.7969417,32.7762714?overview=false&alternatives=true&steps=false",
+  "method": "GET",
+  "query": {
+    "overview": "false",
+    "alternatives": "true",
+    "steps": "false"
+  },
+  "post_data": {},
+  "query_string": "overview=false&alternatives=true&steps=false",
+  "retrieved_utc": "2026-12-03T15:50:54+00:00",
+  "http_status": 200,
+  "content_type": "application/json; charset=UTF-8",
+  "sha256": "b116a722d1506cfbe0362f092f0e5eb12a43c4dd7910fa74c6f925e3b59ef250",
+  "bytes": 602,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "OSRM demo server; routing on OpenStreetMap data (c) OpenStreetMap contributors, ODbL",
+  "note": "G9 road distance"
+}

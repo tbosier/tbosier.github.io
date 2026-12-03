@@ -1,0 +1,17 @@
+{
+  "url": "https://bidenwhitehouse.archives.gov/wp-content/uploads/2023/11/CircularA-94.pdf",
+  "final_url": "https://bidenwhitehouse.archives.gov/wp-content/uploads/2023/11/CircularA-94.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:57:30+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "7803dd4f01814ca212214539dcb81ce4a7be045f99bf6f4b0620dc29fdcabf46",
+  "bytes": 329428,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "US government work",
+  "note": "G9 MCPF guidance"
+}

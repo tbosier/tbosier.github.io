@@ -1,0 +1,17 @@
+{
+  "url": "https://www.pnnl.gov/sites/default/files/media/file/Appendix%20F%20-%20Transmission%20in%20ROW%20Case%20Studies.pdf",
+  "final_url": "https://www.pnnl.gov/sites/default/files/media/file/Appendix%20F%20-%20Transmission%20in%20ROW%20Case%20Studies.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:47:15+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "43566b409925cca79555d0703ea76880362c925c59b63b093999717f7812c698",
+  "bytes": 453304,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "PNNL Appendix F transmission in ROW case studies"
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://www.soundtransit.org/st_sharepoint/download/sites/PRDA/ActiveDocuments/Report%20-%202024%20Annual%20Fare%20Revenue%20Report%20-%2007-10-25.pdf",
+  "final_url": "https://www.soundtransit.org/st_sharepoint/download/sites/PRDA/FinalRecords/2025/Report%20-%202024%20Annual%20Fare%20Revenue%20Report%20-%2007-10-25.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:47:10+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "78e2ba71526203d00f2faa13eb3a56395e8c1a9166b10e82bf2ba21d1bcc6fac",
+  "bytes": 961046,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "Sound Transit 2024 Annual Fare Revenue Report"
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mbtarealty.com/wp-content/uploads/2026/04/Fiber-Optic-Rate-Card-MBTA-and-MassDOT-2026.pdf",
+  "final_url": "https://mbtarealty.com/wp-content/uploads/2026/04/Fiber-Optic-Rate-Card-MBTA-and-MassDOT-2026.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:57:54+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "3413fadab0572bf79d6d8f5541fc3d5b1f1a31237efca13a938d43aa5ac62b10",
+  "bytes": 450339,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "MBTA and MassDOT fiber optic rate card 2026 (rail and highway ROW)"
+}

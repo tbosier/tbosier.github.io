@@ -1,0 +1,5 @@
+key,value,unit,year,status,source_url,source_detail,accessed
+snap_benefits_tx_aug2025,619839422,USD per month,August 2025,OBSERVED,https://www.fns.usda.gov/sites/default/files/resource-files/snap-benefits-11.xlsx,"row Texas, column 'August 2025'",2026-12-03
+snap_benefits_tx_aug2026,492799169,USD per month,August 2026 Initial,OBSERVED,https://www.fns.usda.gov/sites/default/files/resource-files/snap-benefits-11.xlsx,"row Texas, column 'August 2026 Initial'",2026-12-03
+snap_benefits_tx_annualized_aug2025,7438073064,USD per year,August 2025,DERIVED,https://www.fns.usda.gov/sites/default/files/resource-files/snap-benefits-11.xlsx,12 x the monthly benefit,2026-12-03
+snap_benefits_tx_annualized_aug2026,5913590028,USD per year,August 2026 Initial,DERIVED,https://www.fns.usda.gov/sites/default/files/resource-files/snap-benefits-11.xlsx,12 x the monthly benefit,2026-12-03

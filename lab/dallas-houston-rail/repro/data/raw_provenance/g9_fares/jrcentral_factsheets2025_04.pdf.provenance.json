@@ -1,0 +1,17 @@
+{
+  "url": "https://company.jr-central.co.jp/ir/factsheets/_pdf/factsheets2025-04.pdf",
+  "final_url": "https://company.jr-central.co.jp/ir/factsheets/_pdf/factsheets2025-04.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:47:36+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "1d7c07ff293806cdc5931586e77f383dbd56e29c93e9411001d10376fc306565",
+  "bytes": 314397,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "JR Central Fact Sheets 2025 section 04"
+}

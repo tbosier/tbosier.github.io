@@ -1,0 +1,17 @@
+{
+  "url": "https://www.fhwa.dot.gov/ipd/fact_sheets/value_cap_naming_rights.aspx",
+  "final_url": "https://www.fhwa.dot.gov/ipd/fact_sheets/value_cap_naming_rights.aspx",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:54:18+00:00",
+  "http_status": 200,
+  "content_type": "text/html; charset=utf-8",
+  "sha256": "e8090fc4caf7a6df3de0fbea70a94d01c56e6d0de36b22588b2b9005fa3b9e68",
+  "bytes": 20760,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "FHWA Center for Innovative Finance Support value capture: naming rights fact sheet"
+}

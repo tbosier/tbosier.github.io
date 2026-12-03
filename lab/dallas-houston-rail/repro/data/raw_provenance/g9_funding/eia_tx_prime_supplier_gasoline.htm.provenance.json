@@ -1,0 +1,17 @@
+{
+  "url": "https://www.eia.gov/dnav/pet/pet_cons_prim_dcu_STX_a.htm",
+  "final_url": "https://www.eia.gov/dnav/pet/pet_cons_prim_dcu_STX_a.htm",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:44:31+00:00",
+  "http_status": 200,
+  "content_type": "text/html",
+  "sha256": "92366d406ac7c19d720eba959d74a8cdcfacd3774765a20d78f65a66d29f2aec",
+  "bytes": 36138,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "US government work, public domain",
+  "note": "G9 funding research"
+}

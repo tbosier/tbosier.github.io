@@ -1,0 +1,17 @@
+{
+  "url": "https://gasprices.aaa.com/?state=TX",
+  "final_url": "https://gasprices.aaa.com/?state=TX",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T16:01:16+00:00",
+  "http_status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "sha256": "1293f3bad23c005cbb49d817444988f15c64c9520ef9e09fa50e0645885e1d7b",
+  "bytes": 203959,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "AAA public page, quoted for research",
+  "note": "G9"
+}

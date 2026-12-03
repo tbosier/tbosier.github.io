@@ -1,0 +1,17 @@
+{
+  "url": "https://www.fns.usda.gov/sites/default/files/resource-files/snap-benefits-11.xlsx",
+  "final_url": "https://fna-bwbufwdzbabpezgc.z01.azurefd.us/sites/default/files/resource-files/snap-benefits-11.xlsx",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T16:53:34+00:00",
+  "http_status": 200,
+  "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  "sha256": "ecdaf8588a6c42fc88345244bc2f09edca282d529e20f4bb560753aea57d1d48",
+  "bytes": 16258,
+  "previous_sha256": "ecdaf8588a6c42fc88345244bc2f09edca282d529e20f4bb560753aea57d1d48",
+  "changed_since_previous": false,
+  "licence": "USDA FNS, public domain (U.S. government work)",
+  "note": "SNAP benefits by state"
+}

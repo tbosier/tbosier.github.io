@@ -1,0 +1,17 @@
+{
+  "url": "https://www.metro.net/riding/life/",
+  "final_url": "https://www.metro.net/fares/life-program/life-benefits-guide/",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:52:29+00:00",
+  "http_status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "sha256": "22914f546112fef74b5f45386839c86385ab8eabe132eec0b9a8385c7f0a5744",
+  "bytes": 192764,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "LA Metro LIFE program page (eligibility income limits)"
+}

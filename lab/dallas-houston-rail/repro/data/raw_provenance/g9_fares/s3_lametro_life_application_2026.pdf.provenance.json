@@ -1,0 +1,17 @@
+{
+  "url": "https://cdn.beta.metro.net/wp-content/uploads/2026/06/09094639/26-1389_LIFE_English_app_8.5x11_Final.pdf",
+  "final_url": "https://cdn.beta.metro.net/wp-content/uploads/2026/06/09094639/26-1389_LIFE_English_app_8.5x11_Final.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:52:43+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "0707e249706f404f10157d314647f05bec1b741f4965fc5b7992aad96f0cceec",
+  "bytes": 545502,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "LA Metro LIFE English application June 2026 (income limits)"
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://mtc.legistar.com/View.ashx?M=F&ID=13945479&GUID=875500A9-59DE-4984-BB78-3EE2B00395BA",
+  "final_url": "https://mtc.legistar.com/View.ashx?M=F&ID=13945479&GUID=875500A9-59DE-4984-BB78-3EE2B00395BA",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:50:17+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "32acddb4b35c36ec0ec9063c45459bc8e90d13850f68ddedce586da262d3e461",
+  "bytes": 164232,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "MTC RNM Customer Advisory Group 2025-03-25 item 4a 25-0357 Clipper START Pilot Update memo"
+}

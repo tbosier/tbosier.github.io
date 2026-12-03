@@ -1,0 +1,17 @@
+{
+  "url": "https://web.archive.org/web/20100127193105id_/http://www.fin.gc.ca:80/consultresp/Airtravel/airtravstdy_1-eng.asp",
+  "final_url": "https://web.archive.org/web/20100127193105id_/http://www.fin.gc.ca:80/consultresp/Airtravel/airtravstdy_1-eng.asp",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:50:33+00:00",
+  "http_status": 200,
+  "content_type": "text/html",
+  "sha256": "d649903637713d18309fcda1a716c60d99536ceb248b44942a11b33cb22a4e2e",
+  "bytes": 44771,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "Gillen Morrison Stewart, Air Travel Demand Elasticities, part 1 (summary, sections 1-3), Finance Canada via Wayback"
+}

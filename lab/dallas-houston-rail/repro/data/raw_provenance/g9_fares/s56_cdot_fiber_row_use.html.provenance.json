@@ -1,0 +1,17 @@
+{
+  "url": "https://www.codot.gov/programs/intelligent-transportation-systems/fiber-leases-right-of-way-use",
+  "final_url": "https://www.codot.gov/programs/intelligent-transportation-systems/fiber-leases-right-of-way-use",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:57:58+00:00",
+  "http_status": 200,
+  "content_type": "text/html;charset=utf-8",
+  "sha256": "236d9acb3c24bea8f36944f3129f277ca883a2a341b7fa6a7219efbcbcaf13aa",
+  "bytes": 64476,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "CDOT fiber leases and ROW use page"
+}

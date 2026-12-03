@@ -1,0 +1,17 @@
+{
+  "url": "https://www.irs.gov/tax-professionals/standard-mileage-rates",
+  "final_url": "https://www.irs.gov/tax-professionals/standard-mileage-rates",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:51:45+00:00",
+  "http_status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "sha256": "f74d07c92f8ff091f4aeee47cb8b40f4b81f665ad94293d10ad358e35d7e9175",
+  "bytes": 110814,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "US government work",
+  "note": "G9"
+}

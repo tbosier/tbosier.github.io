@@ -1,0 +1,11 @@
+{
+  "url": "https://data.bls.gov/cew/data/api/2024/a/area/48453.csv",
+  "final_url": "https://data.bls.gov/cew/data/api/2024/a/area/48453.csv",
+  "method": "GET",
+  "retrieved_utc": "2026-12-03T15:42:29+00:00",
+  "http_status": 200,
+  "sha256": "d1cb4da24362a3012f1996a3c5322203ca60a5ec34f1f08a839646af36fffc4c",
+  "bytes": 375334,
+  "licence": "US Government work, public domain",
+  "note": "BLS QCEW 2024 annual averages, area 48453"
+}

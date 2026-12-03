@@ -1,0 +1,17 @@
+{
+  "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=EMM_EPMR_PTE_STX_DPG&f=W",
+  "final_url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=EMM_EPMR_PTE_STX_DPG&f=W",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:47:45+00:00",
+  "http_status": 200,
+  "content_type": "text/html; charset=utf-8",
+  "sha256": "1ff7107acb9117b5991eea67400098c6724505dd9371d2ef19fd43bbcc387d7e",
+  "bytes": 146820,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "US government work, public domain",
+  "note": "G9"
+}

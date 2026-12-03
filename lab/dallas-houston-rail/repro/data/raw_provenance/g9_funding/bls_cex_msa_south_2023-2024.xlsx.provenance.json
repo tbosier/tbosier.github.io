@@ -1,0 +1,15 @@
+{
+  "url": "https://www.bls.gov/cex/tables/geographic/mean/cu-msa-south-2-year-average-2023-2024.xlsx",
+  "final_url": null,
+  "method": "GET via the WebFetch tool (direct requests download returned HTTP 403)",
+  "query": {},
+  "retrieved_utc": "2026-12-03T16:00:15+00:00",
+  "http_status": 200,
+  "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  "sha256": "2acc875e3964b604b3b749e6aa792bc1aee9b70769e82554beec397c40eb2803",
+  "bytes": 7714,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "US government work (BLS), public domain",
+  "note": "G9: BLS CE Table 3024, selected southern MSAs, 2023-2024. Saved by the WebFetch tool; sidecar written by hand because prov.fetch was blocked."
+}

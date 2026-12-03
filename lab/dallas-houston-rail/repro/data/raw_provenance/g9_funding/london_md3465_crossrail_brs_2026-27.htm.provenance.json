@@ -1,0 +1,17 @@
+{
+  "url": "https://www.london.gov.uk/md3465-crossrail-business-rates-supplement-approval-policies-2026-27",
+  "final_url": "https://www.london.gov.uk/md3465-crossrail-business-rates-supplement-approval-policies-2026-27",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:58:50+00:00",
+  "http_status": 200,
+  "content_type": "text/html; charset=utf-8",
+  "sha256": "1be6e9b937d766bcf6745aa2e533a43f054569584ccfd654bea4595e8133ca3a",
+  "bytes": 329989,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "GLA public decision",
+  "note": "G9"
+}

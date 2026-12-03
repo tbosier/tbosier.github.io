@@ -1,0 +1,17 @@
+{
+  "url": "https://mdot.maryland.gov/ResourceSharing/FiberResourceSharing-StandardPricingSchedule2023.pdf",
+  "final_url": "https://mdot.maryland.gov/ResourceSharing/FiberResourceSharing-StandardPricingSchedule2023.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:57:57+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "bf6322beedd981c02ef35bc2d07ce76f7ac793460abaa0f3440efd2f8db9dff4",
+  "bytes": 17544,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "Maryland DOT fiber resource sharing standard pricing schedule 2023"
+}

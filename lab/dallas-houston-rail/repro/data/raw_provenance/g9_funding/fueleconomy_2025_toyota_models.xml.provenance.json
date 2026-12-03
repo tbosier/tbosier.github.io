@@ -1,0 +1,17 @@
+{
+  "url": "https://www.fueleconomy.gov/ws/rest/vehicle/menu/model?year=2025&make=Toyota",
+  "final_url": "https://www.fueleconomy.gov/ws/rest/vehicle/menu/model?year=2025&make=Toyota",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:44:32+00:00",
+  "http_status": 200,
+  "content_type": "application/xml",
+  "sha256": "36087ce680f59e522c751943730fcc2ac99cefb9fb383dde3524eb5c8a660843",
+  "bytes": 5467,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "US government work, public domain",
+  "note": "G9 funding research"
+}

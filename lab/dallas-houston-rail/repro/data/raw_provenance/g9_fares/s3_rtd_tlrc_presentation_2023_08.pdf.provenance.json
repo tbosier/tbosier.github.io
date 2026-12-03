@@ -1,0 +1,17 @@
+{
+  "url": "https://leg.colorado.gov/sites/default/files/images/tlrc_rtd_presentation_-_8.21.23_-_final__0.pdf",
+  "final_url": "https://content.leg.colorado.gov/sites/default/files/images/tlrc_rtd_presentation_-_8.21.23_-_final__0.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:53:16+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "da266bb4bb733b5e6991527cc902a2dd71a5a11764df06372e285a531073fc7b",
+  "bytes": 1479938,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "RTD presentation to Colorado TLRC 2023-08-21 (LiVE changes)"
+}

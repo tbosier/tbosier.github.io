@@ -88,3 +88,88 @@ Not fixed: the heat map's readout is mouse-only, and the tornado chart has no
 readout at all; a table under every figure carries the same numbers. GitHub
 Pages may render the bundle's Markdown copies as pages without noindex; that is
 left for review before anything is published.
+
+The third round (December 3, 2026) reviewed the paper alone, at the author's
+request, with a different model (OpenAI gpt-6-astra at maximum reasoning; the
+requested gpt-6.2-astra is not available on this account). It found 13 issues,
+all labeled confirmed, and judged the work a screening analysis rather than a
+decision-grade one. Every number it reported was reproduced here before
+anything changed. What it found and what was done:
+
+- The reference fare sets the dollar value of user benefits. Moving it from
+  $75 to $175 leaves ridership unchanged and moves the median S1 ratio from
+  0.10 to 0.25. Reported in section 7 and the executive summary; not fixable
+  without a real mode-choice model.
+- Capital is all-in and mixed in scope. Already disclosed; the paper now
+  says so more plainly.
+- Combining no overrun with 75% of capital charged reverses the social
+  verdict at 3.1% (S2 passes in about 60% of draws). Added to section 7; the
+  executive summary no longer claims the verdict survives every choice.
+- The frontier scales the travel markets, so its ridership thresholds are not
+  targets. Winning the same riders from today's markets passes less often.
+  Added and quantified.
+- The operating test is a present value. Most S1 draws lose money in the first
+  year, and 25% or 50% higher operating costs cut P(V1) sharply. Added.
+- The reference-class ratio is a first-year measure applied forever. Added a
+  face-value run and a half-catch-up run.
+- The Texas Triangle screen cannot pick a first build. Wording changed.
+- Airlines' lost profit and congestion relief are omitted. An airline-margin
+  bound was added; the omissions are listed.
+- "No Texas evidence" was wrong: the sponsor ran a stated-preference survey
+  of 2,224 people. Corrected.
+- The Madrid-Seville and Paris-Lyon comparison used shares of rail riders
+  against the sponsor's share of riders, which are not comparable. Corrected.
+- The 85% figure in Flyvbjerg's Table 1 is the share outside plus or minus
+  20%, not the share short. Checked against the downloaded paper: 21 of 27
+  (78%) were more than 20% short, which matches the lognormal's 77%. Corrected;
+  the claim that the distribution is kind to forecasts was removed.
+- The appendix said the calibration fare was $125 in both structures. Fixed.
+- Generator revenue mixed wholesale and retail prices. Now wholesale only.
+
+Rejected: none. The reviewer also judged that the 7% social verdict is hard to
+rescue with the checks it ran; the added runs agree.
+
+The fourth round (December 3, 2026) reviewed the new sections 9 to 11 (taxes,
+fares, other revenue, the energy industry and the panel) with the same model
+at maximum reasoning. It found 18 issues; each was checked against the code,
+results and sources before anything changed. Fixed:
+
+- The cost of public funds mixed a financially discounted share with a
+  socially discounted ratio and capped away operating subsidies. It is now
+  the excess burden on all public money (construction plus any operating
+  shortfall, less what operations and value capture repay) at the social rate.
+- First-class capacity was counted twice: Texas Central's 376 seats already
+  include two premium cars. With a first-class fare, capacity is now counted
+  against an all-economy train of 424 seats. This raised the operating test
+  for the $40, $20 and $75 structure from about 10% to about 19% of S1 draws.
+- The grocery tax base included purchases made with SNAP, which federal law
+  keeps untaxed. USDA's Texas benefits (about $5.9 billion a year) are now
+  removed, and the incidence figure is labeled an upper bound.
+- "Would probably pay for the line" overstated a present-value match with an
+  assumed 1-2% real base growth and no debt schedule. The text now says so and
+  reports the no-growth case.
+- Station naming rights double-counted Brightline's sponsorship line, and a
+  transmission lease was sampled though the text called it likely zero. Both
+  are removed as separate streams. The card figure is labeled an upper range
+  (airline card income partly buys award seats).
+- The executive summary credited the income card with helping the operating
+  test (it hurts it) and called station sales "a card deal, naming rights and
+  leases". Both corrected.
+- An $87 administration cost was attributed to ORCA LIFT; it is King County's
+  subsidized pass. The 32.5 mpg figure depends on an assumption, now stated.
+- The paper attributed a "prove commitment by moving" view to ExxonMobil; the
+  source covers office attendance only. Removed. Job counts were written as
+  where workers live; corrected to where they work. "The hire a Houston firm
+  cannot make" softened to "may be".
+- One panel row mixed different questions; relabeled and explained.
+- "Texas has no payroll tax" was false (state unemployment tax). Corrected.
+- C9.1 was marked met without income incidence for the business taxes; now
+  recorded as partly met.
+- The explanation that per-rider non-fare revenue raises the section 9 ratios
+  was wrong (those receipts are outside the social test); corrected.
+- The first-class calibration uses Brightline's capacity-limited share; noted
+  as understating first-class demand.
+
+Rejected: none. Not fixed: no debt-service schedule or coverage test for
+tax-backed bonds, and no income incidence for the franchise and payroll
+options.

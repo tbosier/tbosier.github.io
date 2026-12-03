@@ -1,0 +1,17 @@
+{
+  "url": "https://legislature.vermont.gov/Documents/2026/Workgroups/House%20Transportation/Reports%20and%20Resources/W~Agency%20of%20Transportation~Act%2043%20Railroad%20ROW%20Report~12-16-2025.pdf",
+  "final_url": "https://legislature.vermont.gov/Documents/2026/Workgroups/House%20Transportation/Reports%20and%20Resources/W~Agency%20of%20Transportation~Act%2043%20Railroad%20ROW%20Report~12-16-2025.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:57:58+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "f861e670fa7aa02e81d8ba501f3833750834f6dab576e8bec9c7cce60ace2b51",
+  "bytes": 161225,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "VTrans Act 43 railroad ROW report Dec 2025"
+}

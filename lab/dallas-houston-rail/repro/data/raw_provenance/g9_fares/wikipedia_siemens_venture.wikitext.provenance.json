@@ -1,0 +1,17 @@
+{
+  "url": "https://en.wikipedia.org/w/index.php?title=Siemens_Venture&action=raw",
+  "final_url": "https://en.wikipedia.org/w/index.php?title=Siemens_Venture&action=raw",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:51:05+00:00",
+  "http_status": 200,
+  "content_type": "text/x-wiki; charset=UTF-8",
+  "sha256": "32d9d7e6a1f4c442c8f133f44b6ed732864aaea5c839082fc5625db5c164098b",
+  "bytes": 35334,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "Wikipedia raw wikitext, Siemens Venture (Brightline cars); secondary"
+}

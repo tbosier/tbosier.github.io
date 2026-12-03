@@ -203,8 +203,9 @@ PARAMS: list[P] = [
     P("grid_kg_co2_mwh", "observed", "fixed", (332.9,), "kg CO2 per MWh", "EPA eGRID 2023, ERCT subregion: 733.862 lb/MWh."),
     P("gasoline_kg_co2_gal", "observed", "fixed", (8.49,), "kg CO2 per gallon", "EIA: 18.73 lb CO2 per gallon of E10 retail gasoline."),
     P("jet_kg_co2_gal", "observed", "fixed", (9.75,), "kg CO2 per gallon", "EIA: 21.50 lb CO2 per gallon of jet fuel."),
-    P("power_price_mwh", "observed", "uniform", (34.0, 63.5), "$ per MWh",
-      "ERCOT all-in wholesale $34/MWh (2024, market monitor) to EIA Texas industrial 6.35 c/kWh (2025)."),
+    P("power_price_mwh", "observed", "fixed", (34.0,), "$ per MWh",
+      "ERCOT all-in wholesale price, 2024 (independent market monitor): what generators receive. The retail "
+      "industrial price (EIA Texas 6.35 c/kWh, 2025) also pays for wires and retail service, so it is not used."),
     P("car_mpg", "observed", "fixed", (23.4,), "mpg", "FHWA 2024 on-road light-duty fleet average."),
     P("gasoline_price", "observed", "fixed", (2.66,), "$ per gallon", "EIA Texas average 2025."),
     P("jet_gal_per_pax", "estimated", "fixed", (6.7,), "gallons per passenger, ~240 mi", "ICCT 2019: 36 passenger-miles per gallon under 500 mi."),

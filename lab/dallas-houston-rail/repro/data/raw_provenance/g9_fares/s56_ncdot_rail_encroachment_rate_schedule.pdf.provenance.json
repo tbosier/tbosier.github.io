@@ -1,0 +1,17 @@
+{
+  "url": "https://connect.ncdot.gov/resources/Rail-Division-Resources/Documents/08_Encroachment%20Rate%20Schedule.pdf",
+  "final_url": "https://connect.ncdot.gov/resources/Rail-Division-Resources/Documents/08_Encroachment%20Rate%20Schedule.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:57:55+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "fae614aba1260a5f92155b0d3a87335db4fd7f676118d4c4be87906d75452f01",
+  "bytes": 241317,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "NCDOT Rail Division encroachment rate schedule"
+}

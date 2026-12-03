@@ -1,0 +1,17 @@
+{
+  "url": "https://transitionca.org/wp-content/uploads/2023/06/Low_Income_Onesheet_20221115.pdf",
+  "final_url": "https://transitionca.org/wp-content/uploads/2023/06/Low_Income_Onesheet_20221115.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:54:08+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "26a16a75f7e7fd46e757b85c4609b8b33a2019fdb68b843422829882a4915c6a",
+  "bytes": 661340,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "Metrolink low-income fare discount one-sheet Nov 2022"
+}

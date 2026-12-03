@@ -1,0 +1,17 @@
+{
+  "url": "https://www.amtrak.com/content/dam/projects/dotcom/english/public/documents/corporate/financial/Amtrak-Management-Discussion-Analysis-Audited-Financial-Statements-FY2025.pdf",
+  "final_url": "https://www.amtrak.com/content/dam/projects/dotcom/english/public/documents/corporate/financial/Amtrak-Management-Discussion-Analysis-Audited-Financial-Statements-FY2025.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:46:05+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "be7044c4f49be3a8d273e7d9d148be17e61bf03968ddba5cc6db6b12c2081070",
+  "bytes": 1168639,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "Amtrak FY2025 MD&A with audited FS"
+}

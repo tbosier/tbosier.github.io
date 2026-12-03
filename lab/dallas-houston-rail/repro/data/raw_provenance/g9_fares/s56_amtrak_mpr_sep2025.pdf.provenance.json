@@ -1,0 +1,17 @@
+{
+  "url": "https://www.amtrak.com/content/dam/projects/dotcom/english/public/documents/corporate/monthlyperformancereports/2025/Amtrak-Monthly-Performance-Report-September-2025.pdf",
+  "final_url": "https://www.amtrak.com/content/dam/projects/dotcom/english/public/documents/corporate/monthlyperformancereports/2025/Amtrak-Monthly-Performance-Report-September-2025.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:46:05+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "d34e698eee8788319021b88740ae1569d4687d24c5557b7bdadff36bc4a8af37",
+  "bytes": 692820,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "Amtrak Monthly Performance Report Sept 2025 (FY2025 final)"
+}

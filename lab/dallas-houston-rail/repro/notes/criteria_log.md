@@ -21,3 +21,8 @@ was changed silently.
   coverage ratios or tax treatment. Found in the second review round.
 - 2026-12-02. C5.3 originally omitted the S2 reference-class ratio from the S2
   rank correlations. It is now included.
+
+- C9.1 (December 3, 2026): recorded as partly met. The criterion asked for who
+  pays by income for every tax; incidence by income was computed only for the
+  grocery and gasoline taxes (from the Comptroller's incidence study), not for
+  the franchise surcharge or the payroll levy. The criterion was not relaxed.

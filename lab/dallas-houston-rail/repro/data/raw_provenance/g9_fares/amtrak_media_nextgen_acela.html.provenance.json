@@ -1,0 +1,17 @@
+{
+  "url": "https://media.amtrak.com/nextgen-acela/",
+  "final_url": "https://media.amtrak.com/nextgen-acela/",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:47:16+00:00",
+  "http_status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "sha256": "f43e2754c7cb8ce6cc82f27588503fe30c151e7e470dc9e4e10009a1eb693c5e",
+  "bytes": 353686,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "Amtrak media page NextGen Acela"
+}

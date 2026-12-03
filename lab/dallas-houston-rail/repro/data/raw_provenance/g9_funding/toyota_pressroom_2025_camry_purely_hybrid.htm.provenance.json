@@ -1,0 +1,17 @@
+{
+  "url": "https://pressroom.toyota.com/toyota-unveils-the-powerful-and-purely-hybrid-next-generation-camry/",
+  "final_url": "https://pressroom.toyota.com/toyota-unveils-the-powerful-and-purely-hybrid-next-generation-camry/",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:58:49+00:00",
+  "http_status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "sha256": "c31b42e2c18160f8840001936e4f566fccfeda20cba56a479683fb16ce9cdc07",
+  "bytes": 184513,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Toyota press release, quoted for research",
+  "note": "G9"
+}

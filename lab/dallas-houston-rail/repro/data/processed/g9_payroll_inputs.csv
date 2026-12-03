@@ -1,0 +1,8 @@
+key,value,unit,year,status,source_url,source_detail,accessed
+qcew_2024_wages_all_owners_houston_msa,269835531123,USD,2024,OBSERVED,https://data.bls.gov/cew/data/api/2024/a/area/C2642.csv,"own_code 0, industry_code 10, total_annual_wages",2026-12-03
+qcew_2024_wages_private_houston_msa,237419625925,USD,2024,OBSERVED,https://data.bls.gov/cew/data/api/2024/a/area/C2642.csv,"own_code 5, industry_code 10, total_annual_wages",2026-12-03
+qcew_2024_wages_all_owners_dfw_msa,322749854209,USD,2024,OBSERVED,https://data.bls.gov/cew/data/api/2024/a/area/C1910.csv,"own_code 0, industry_code 10, total_annual_wages",2026-12-03
+qcew_2024_wages_private_dfw_msa,290048052141,USD,2024,OBSERVED,https://data.bls.gov/cew/data/api/2024/a/area/C1910.csv,"own_code 5, industry_code 10, total_annual_wages",2026-12-03
+qcew_2024_wages_all_owners_texas,1050719656261,USD,2024,OBSERVED,https://data.bls.gov/cew/data/api/2024/a/area/48000.csv,"own_code 0, industry_code 10, total_annual_wages",2026-12-03
+qcew_2024_wages_private_texas,913882361488,USD,2024,OBSERVED,https://data.bls.gov/cew/data/api/2024/a/area/48000.csv,"own_code 5, industry_code 10, total_annual_wages",2026-12-03
+qcew_2024_wages_private_two_metros,527467678066,USD,2024,DERIVED,,Houston MSA + DFW MSA private wages,2026-12-03

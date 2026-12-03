@@ -1,0 +1,17 @@
+{
+  "url": "https://tcss.legis.texas.gov/resources/TN/htm/TN.451.htm",
+  "final_url": "https://tcss.legis.texas.gov/resources/TN/htm/TN.451.htm",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:45:01+00:00",
+  "http_status": 200,
+  "content_type": "text/html",
+  "sha256": "222514659279733b7053da3ea382f5b62285bb54a83b6962cfaea4c49c8035c4",
+  "bytes": 312993,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Texas Legislature public statutes (tcss.legis.texas.gov backs statutes.capitol.texas.gov)",
+  "note": "G9 funding research"
+}

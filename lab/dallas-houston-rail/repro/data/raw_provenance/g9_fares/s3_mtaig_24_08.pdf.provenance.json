@@ -1,0 +1,17 @@
+{
+  "url": "https://mtaig.ny.gov/Dashboard/24-08%20.pdf",
+  "final_url": "https://mtaig.ny.gov/Dashboard/24-08%20.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:47:15+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "c44bb5cde845b689c2db088beef5fb84535ea9c13469644fdf1065135af4ec6e",
+  "bytes": 196438,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "MTA IG report 24-08"
+}

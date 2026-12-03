@@ -1,0 +1,21 @@
+{
+  "url": "https://nominatim.openstreetmap.org/search",
+  "final_url": "https://nominatim.openstreetmap.org/search?q=Dallas+City+Hall%2C+1500+Marilla+Street%2C+Dallas%2C+Texas&format=jsonv2&limit=1",
+  "method": "GET",
+  "query": {
+    "q": "Dallas City Hall, 1500 Marilla Street, Dallas, Texas",
+    "format": "jsonv2",
+    "limit": 1
+  },
+  "post_data": {},
+  "query_string": "q=Dallas+City+Hall%2C+1500+Marilla+Street%2C+Dallas%2C+Texas&format=jsonv2&limit=1",
+  "retrieved_utc": "2026-12-03T15:50:51+00:00",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "sha256": "cd8dcf7e9471166c627853482c82a64acb065f2103fe8635194e92b1058b309f",
+  "bytes": 510,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "OpenStreetMap data (c) OpenStreetMap contributors, ODbL",
+  "note": "G9 geocode for road distance"
+}

@@ -1,0 +1,11 @@
+{
+  "url": "https://www.irs.gov/pub/irs-soi/countyinflow2223.csv",
+  "final_url": "https://www.irs.gov/pub/irs-soi/countyinflow2223.csv",
+  "method": "GET",
+  "retrieved_utc": "2026-12-03T15:42:10+00:00",
+  "http_status": 200,
+  "sha256": "813ba2ef550c6a598a5121ccf98edcc79f61f1af69eb495bf44cd830b1586745",
+  "bytes": 4571970,
+  "licence": "US Government work, public domain",
+  "note": "IRS SOI county-to-county inflows 2022-2023"
+}

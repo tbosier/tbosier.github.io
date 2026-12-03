@@ -1,0 +1,17 @@
+{
+  "url": "https://tcss.legis.texas.gov/resources/TN/htm/TN.452.htm",
+  "final_url": "https://tcss.legis.texas.gov/resources/TN/htm/TN.452.htm",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:45:01+00:00",
+  "http_status": 200,
+  "content_type": "text/html",
+  "sha256": "2c467a5b7f8f88fbf2e1bb3dd719e49bda978b12839804be79649a9683bb5053",
+  "bytes": 244309,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Texas Legislature public statutes (tcss.legis.texas.gov backs statutes.capitol.texas.gov)",
+  "note": "G9 funding research"
+}

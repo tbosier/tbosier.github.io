@@ -1,0 +1,17 @@
+{
+  "url": "https://www.fueleconomy.gov/feg/driveHabits.jsp",
+  "final_url": "https://www.fueleconomy.gov/feg/driveHabits.jsp",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:52:44+00:00",
+  "http_status": 200,
+  "content_type": "text/html;charset=UTF-8",
+  "sha256": "0b2f200cd384c293534c09f5928e8dc23225645752c7630ab4f10a3526a084e9",
+  "bytes": 87433,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "US government work",
+  "note": "G9 speed guidance"
+}

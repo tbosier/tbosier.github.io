@@ -1,0 +1,17 @@
+{
+  "url": "https://mtc.ca.gov/news/clipperr-start-pilot-extended-through-june-30-2025",
+  "final_url": "https://mtc.ca.gov/news/clipperr-start-pilot-extended-through-june-30-2025",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:50:34+00:00",
+  "http_status": 200,
+  "content_type": "text/html; charset=utf-8",
+  "sha256": "a15f582ba01a6a5eeef896a1dd18d40e6bd45dad5d60254e3f80fd835ac85890",
+  "bytes": 94488,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "MTC news: Clipper START pilot extended through June 30 2025 (June 2023)"
+}

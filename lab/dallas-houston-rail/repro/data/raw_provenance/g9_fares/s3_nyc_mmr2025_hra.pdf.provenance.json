@@ -1,0 +1,17 @@
+{
+  "url": "https://www.nyc.gov/assets/operations/downloads/pdf/mmr2025/hra.pdf",
+  "final_url": "https://www.nyc.gov/assets/operations/downloads/pdf/mmr2025/hra.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:51:21+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "8c1b0c547c75a5527c48364d12b8eb0537b4f1e376db34c305b833d4c2ff9326",
+  "bytes": 293833,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "NYC Mayor's Management Report FY2025 HRA chapter"
+}

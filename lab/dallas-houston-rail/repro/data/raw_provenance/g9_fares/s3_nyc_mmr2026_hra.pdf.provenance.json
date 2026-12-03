@@ -1,0 +1,17 @@
+{
+  "url": "https://www.nyc.gov/assets/operations/downloads/pdf/mmr2026/hra.pdf",
+  "final_url": "https://www.nyc.gov/assets/operations/downloads/pdf/mmr2026/hra.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:51:21+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "c21853b46465ede85e8d9c71028aa4ba4aa21410cd58d212a20842d294eef818",
+  "bytes": 295757,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "NYC Mayor's Management Report FY2026 HRA chapter"
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://www.fueleconomy.gov/ws/rest/vehicle/menu/options?year=2024&make=Toyota&model=Camry LE/SE",
+  "final_url": "https://www.fueleconomy.gov/ws/rest/vehicle/menu/options?year=2024&make=Toyota&model=Camry%20LE/SE",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:45:02+00:00",
+  "http_status": 200,
+  "content_type": "application/xml",
+  "sha256": "b8eea0c961ad48deeb5070d88049a3fcd5cc60abe75da8fa063b04b0fa23e033",
+  "bytes": 155,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "US government work, public domain",
+  "note": ""
+}

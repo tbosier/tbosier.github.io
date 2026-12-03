@@ -1,0 +1,17 @@
+{
+  "url": "https://www.rtd-denver.com/community/news/live-program-growth-expands-affordable-transit-access",
+  "final_url": "https://www.rtd-denver.com/community/news/2025/live-program-growth-expands-affordable-transit-access",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:53:01+00:00",
+  "http_status": 200,
+  "content_type": "text/html; charset=utf-8",
+  "sha256": "9c3c5f65ea12c89cfba7c5bedb4d3c24ec9d2057d0736751f2e8528e2d4be194",
+  "bytes": 136143,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "RTD news Oct 2025 LiVE program growth"
+}

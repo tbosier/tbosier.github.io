@@ -1,0 +1,17 @@
+{
+  "url": "https://s2.q4cdn.com/181345880/files/doc_financials/2025/q4/DAL-12-31-2025-10K-2-10-26-Filed.pdf",
+  "final_url": "https://s2.q4cdn.com/181345880/files/doc_financials/2025/q4/DAL-12-31-2025-10K-2-10-26-Filed.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:43:23+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "eb7e9ac28316159150b5ac29c97b51a4480b15aaa7c4464d29e1bcf37844a1d9",
+  "bytes": 887678,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "Delta Air Lines Form 10-K FY2025"
+}

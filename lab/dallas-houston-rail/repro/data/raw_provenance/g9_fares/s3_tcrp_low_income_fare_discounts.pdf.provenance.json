@@ -1,0 +1,17 @@
+{
+  "url": "https://nap.nationalacademies.org/resource/29210/9780309994958_508.pdf",
+  "final_url": "https://nap.nationalacademies.org/resource/29210/9780309994958_508.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:54:14+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "3d97df7dc4e3626769e87853654499724dc302f4a6c037b4009cdf2a212d9226",
+  "bytes": 6019347,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "TCRP synthesis: Providing Low-Income Fare Discounts at Public Transit Agencies (NASEM 29210)"
+}

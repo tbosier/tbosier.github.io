@@ -20,7 +20,8 @@ from __future__ import annotations
 import numpy as np
 
 from . import air_curve
-from .params import DAYS, draw as draw_params
+from . import tiers as tiers_mod
+from .params import AIR_FARE, DAYS, draw as draw_params
 
 HORIZON = 80  # calendar years simulated (2026..2105); covers 6+10+50 ops years
 RAMP = np.array([0.50, 0.75, 0.90])  # years 1-3 of operation, then 1.0
@@ -64,8 +65,25 @@ def _softplus(x):
 def simulate(n=20000, seed=20261202, structure="S1", fare=None, overrides=None,
              overrun=True, social_rate=None, capex_b=None, demand_mult=1.0,
              ops_years_soc=None, air_post=None, ref_ratio=None, ref_class=FLYV_FULL,
-             lek_fare_scale=1.0, social_capex_share=1.0):
-    """Run the model. Returns a dict of per-draw arrays (length n)."""
+             lek_fare_scale=1.0, social_capex_share=1.0, tiers=None, tier_overrides=None,
+             extras=None, om_mult=1.0, ref_catchup=0.0, capture_mult=1.0, airline_margin=0.0):
+    """Run the model. Returns a dict of per-draw arrays (length n).
+
+    tiers: None for one fare (the base model), or a dict with F_std, F_low and
+    F_first (see tiers.py); `fare` is then ignored. extras: None, or a dict of
+    other annual revenue, {"per_rider": (n,) $ per rider, "fixed_m": (n,) $M a
+    year}, counted from opening in both tests.
+
+    Robustness levers (all off by default):
+      om_mult         scales every recurring operating cost.
+      ref_catchup     S2 only: share of the forecast shortfall (1 - q) that closes,
+                      linearly, by the tenth year of operation.
+      capture_mult    scales the rail shares at the reference fare (riders won from
+                      today's markets) instead of the size of the markets.
+      airline_margin  share of the airline revenue lost to the train that was
+                      surplus to airlines (fare minus avoidable cost); subtracted
+                      from social benefits. 1.0 is the zero-avoidable-cost bound.
+    """
     d = draw_params(n, seed, overrides)
     rng = d["_rng"]
     if air_post is None:
@@ -103,8 +121,10 @@ def simulate(n=20000, seed=20261202, structure="S1", fare=None, overrides=None,
         q = _lognormal_mean_sd(rng, ref_class[0], ref_class[1], n)[:, None]
         if ref_ratio is not None:  # e.g. 1.0 = take the sponsor forecast at face value
             q = np.full((n, 1), float(ref_ratio))
+        if ref_catchup:
+            q = q + (1 - q) * ref_catchup * np.clip(k / 10.0, 0.0, 1.0)
         R = lek_path(years, growth_after=g) * 1e6 * q * demand_mult
-        d["_ref_ratio"] = q[:, 0]
+        d["_ref_ratio"] = q[:, 0] if q.shape[1] == 1 else q[np.arange(n), np.clip(to[:, 0] + 9, 0, HORIZON - 1)]
         # L.E.K. 2029 sources: 73% auto, 14% air, 13% induced or growth (App J Table 10)
         # The 2025 air market is smaller than L.E.K. assumed (1,800/day vs 2,445 in
         # 2019), so 14% of their riders can exceed every air traveler. Cap air
@@ -116,6 +136,13 @@ def simulate(n=20000, seed=20261202, structure="S1", fare=None, overrides=None,
     else:
         raise ValueError(structure)
 
+    if capture_mult != 1.0:
+        # Win more (or fewer) of today's travelers at F0. Air first, capped at 97%;
+        # the rest of the scaled total comes from car.
+        tot = capture_mult * (N_air * s_air0 + N_car * s_car0)
+        s_air0 = np.minimum(0.97, capture_mult * s_air0) * np.ones_like(N_air)
+        s_car0 = np.clip((tot - N_air * s_air0) / N_car, 1e-4, 0.97)
+
     # ---- one cost coefficient; aggregate elasticity at F0 = sampled elasticity
     R_air0, R_car0 = N_air * s_air0, N_car * s_car0
     w = (R_air0 * (1 - s_air0) + R_car0 * (1 - s_car0)) / (R_air0 + R_car0)
@@ -123,15 +150,25 @@ def simulate(n=20000, seed=20261202, structure="S1", fare=None, overrides=None,
     a_air = air_curve.logit(s_air0) + lam * F0
     a_car = air_curve.logit(s_car0) + lam * F0
 
-    s_air = air_curve.expit(a_air - lam * F)
-    s_car = air_curve.expit(a_car - lam * F)
-    R_air, R_car = N_air * s_air, N_car * s_car
+    seg = None
+    if tiers is None:
+        s_air = air_curve.expit(a_air - lam * F)
+        s_car = air_curve.expit(a_car - lam * F)
+        R_air, R_car = N_air * s_air, N_car * s_car
+        CS_div = (N_air * _softplus(a_air - lam * F) + N_car * _softplus(a_car - lam * F)) / lam
+    else:
+        tp = tiers_mod.draw(n, seed, tier_overrides)
+        seg = tiers_mod.demand({"air": N_air, "car": N_car},
+                               {"air": s_air0 * np.ones_like(N_air), "car": s_car0 * np.ones_like(N_car)},
+                               F0, lam, tp, tiers)
+        R_air, R_car = seg["R_air"], seg["R_car"]
+        s_air, s_car = R_air / N_air, R_car / N_car
+        CS_div = seg["CS"]
+        F = np.broadcast_to(np.asarray(tiers["F_std"], dtype=float), (n,))[:, None]
     R_div = R_air + R_car
     R_ind = R_div * rho / (1 - rho)
     R_mature = R_div + R_ind
     R = R_mature * ramp
-
-    CS_div = (N_air * _softplus(a_air - lam * F) + N_car * _softplus(a_car - lam * F)) / lam
     # Induced riders are a fixed multiple of diverted riders at every fare, so the
     # surplus consistent with that demand curve scales by the same multiple
     # (dCS/dF = -R holds for total riders).
@@ -140,14 +177,24 @@ def simulate(n=20000, seed=20261202, structure="S1", fare=None, overrides=None,
     # ------------------------------------------------------------- service
     L = d["route_miles"][:, None]
     seats = d["seats_per_train"][:, None]
-    trains = np.maximum(d["min_trains_day_dir"][:, None], R / DAYS / 2 / (seats * d["max_load_factor"][:, None]))
+    # Tier quantities scale like riders: the induced multiple, then the ramp.
+    lift = ramp / (1 - rho)
+    R_first = seg["R_first"] * lift if seg is not None else np.zeros_like(R)
+    R_low = seg["R_low"] * lift if seg is not None else np.zeros_like(R)
+    seat_eq = R + (R_first * (tp["first_space"][:, None] - 1) if seg is not None else 0.0)
+    cap = seats
+    if seg is not None and tiers.get("F_first") is not None:
+        cap = seats * tiers_mod.ALL_ECONOMY_SEATS / 376.0
+    trains = np.maximum(d["min_trains_day_dir"][:, None], seat_eq / DAYS / 2 / (cap * d["max_load_factor"][:, None]))
     trains = np.where(k >= 1, trains, 0.0)
     train_miles = 2 * trains * DAYS * L
-    om = np.where(
+    om = om_mult * np.where(
         k >= 1,
         d["om_infra_per_mile_m"][:, None] * 1e6 * L
         + d["om_train_mile"][:, None] * train_miles
-        + d["om_per_pax"][:, None] * R,
+        + d["om_per_pax"][:, None] * R
+        + ((tp["first_extra_cost"][:, None] * R_first + tp["admin_per_trip"][:, None] * R_low)
+           if seg is not None else 0.0),
         0.0,
     )
     # Rolling stock as purchases, when they happen. The first 15 trainsets are in
@@ -161,8 +208,17 @@ def simulate(n=20000, seed=20261202, structure="S1", fare=None, overrides=None,
     replace = np.zeros_like(bought)
     replace[:, life:] = bought[:, :-life] + np.where(k[:, :-life] == 1, 15.0, 0.0)
     rs_capex = (bought + replace) * d["trainset_cost_m"][:, None] * 1e6
-    fare_rev = R * F
+    if seg is None:
+        fare_rev = R * F                       # what riders pay
+        fare_gross = fare_rev                  # the same, before any discount leakage
+    else:
+        fare_rev = seg["rev_net"] * lift
+        fare_gross = seg["rev"] * lift
     revenue = fare_rev * (1 + d["ancillary_share"][:, None])
+    extra_rev = np.zeros_like(R)
+    if extras is not None:
+        extra_rev = np.where(k >= 1, extras["per_rider"][:, None] * R + extras["fixed_m"][:, None] * 1e6, 0.0)
+        revenue = revenue + extra_rev
 
     # --------------------------------------------------------------- capital
     K = (d["capex_estimate_b"] * 1e9) if capex_b is None else np.full(n, capex_b * 1e9)
@@ -190,7 +246,11 @@ def simulate(n=20000, seed=20261202, structure="S1", fare=None, overrides=None,
     crash = veh_miles_avoided * d["crash_cost_per_vmt"][:, None]
     wider = CS * d["wider_benefit_share"][:, None]
     pv_cs = (CS * dsoc * soc_window).sum(1)
-    pv_fare = (fare_rev * dsoc * soc_window).sum(1)
+    # Leakage is a transfer from the operator to the rider who games the discount,
+    # so the social test counts the gross fare. Ancillary and other revenue (card
+    # deals, naming rights, leases) stay out of the social test, as in the base
+    # model: they are mostly payments that would be made somewhere else anyway.
+    pv_fare = (fare_gross * dsoc * soc_window).sum(1)
     pv_crash = (crash * dsoc * soc_window).sum(1)
     pv_wider = (wider * dsoc * soc_window).sum(1)
     pv_om_soc = ((om + rs_capex) * dsoc * soc_window).sum(1)
@@ -203,7 +263,11 @@ def simulate(n=20000, seed=20261202, structure="S1", fare=None, overrides=None,
     resid_frac = np.clip(1 - H[:, 0] / d["civil_life"], 0, 1)
     t_end = (to[:, 0] + H[:, 0]).astype(float)
     pv_resid = civil * resid_frac * (1 + r[:, 0]) ** (-t_end)
-    benefits = pv_cs + pv_fare + pv_crash + pv_wider + pv_resid
+    # Airlines lose the fares of diverted flyers; the part that was surplus to them
+    # (not avoidable cost) is a social loss the base case leaves out.
+    airline_loss = airline_margin * R_air * ramp * AIR_FARE
+    pv_airline = (airline_loss * dsoc * soc_window).sum(1)
+    benefits = pv_cs + pv_fare + pv_crash + pv_wider + pv_resid - pv_airline
     costs = pv_capex_soc + pv_om_soc
     # USDOT convention (Dec 2025 guidance): operating and maintenance costs are
     # netted from benefits in the numerator; capital is the denominator.
@@ -215,6 +279,14 @@ def simulate(n=20000, seed=20261202, structure="S1", fare=None, overrides=None,
     row = np.arange(n)
     snap = lambda a: a[row, idx]  # noqa: E731
 
+    # ------------------------------------------------------ operating cash, undiscounted
+    cash = np.where(k >= 1, revenue - om - rs_capex, 0.0)
+    cash_y1 = cash[row, np.clip(to[:, 0], 0, HORIZON - 1)]
+    cash_y5 = cash[row, np.clip(to[:, 0] + 4, 0, HORIZON - 1)]
+    cum = np.cumsum(cash, axis=1)
+    worst_cum = np.minimum(cum.min(1), 0.0)          # working capital the operator must fund
+    years_neg_first10 = ((cash < 0) & (k >= 1) & (k <= 10)).sum(1)
+
     # ----------------------------------------------------------------- energy
     seat_km = train_miles * 1.609344 * seats
     gwh = seat_km * d["kwh_per_seat_km"][:, None] / 1e6
@@ -224,6 +296,11 @@ def simulate(n=20000, seed=20261202, structure="S1", fare=None, overrides=None,
 
     return dict(
         riders_y10=snap(R) / 1e6,
+        riders_first_y10=snap(R_first) / 1e6,
+        riders_low_y10=snap(R_low) / 1e6,
+        fare_rev_y10_b=snap(fare_rev) / 1e9,
+        extra_rev_y10_m=snap(extra_rev) / 1e6,
+        avg_fare_y10=snap(fare_rev) / snap(R),
         fare_ref=F0[:, 0].copy(),
         cs_y10=snap(CS),
         fare_rev_y10=snap(fare_rev),
@@ -250,7 +327,11 @@ def simulate(n=20000, seed=20261202, structure="S1", fare=None, overrides=None,
         pv_cs_b=pv_cs / 1e9, pv_fare_b=pv_fare / 1e9, pv_crash_b=pv_crash / 1e9,
         pv_wider_b=pv_wider / 1e9, pv_resid_b=pv_resid / 1e9,
         pv_om_soc_b=pv_om_soc / 1e9, pv_capex_soc_b=pv_capex_soc / 1e9,
-        bcr=bcr, npv_soc_b=npv_soc / 1e9,
+        bcr=bcr, npv_soc_b=npv_soc / 1e9, pv_airline_b=pv_airline / 1e9,
+        pv_netcash_soc_b=((revenue - om - rs_capex) * dsoc * soc_window).sum(1) / 1e9,
+        pv_vc_soc_b=d["value_capture_pv_b"] * (1 + r[:, 0]) ** (-to[:, 0].astype(float)),
+        cash_y1_m=cash_y1 / 1e6, cash_y5_m=cash_y5 / 1e6, worst_cum_cash_b=worst_cum / 1e9,
+        years_neg_first10=years_neg_first10,
         v1=pv_nocf > 0, v2=npv_fin > 0, v3=bcr > 1,
         gwh_y10=snap(gwh), gen_rev_y10_m=snap(gen_rev) / 1e6,
         gasoline_mgal_y10=snap(gasoline_gal) / 1e6, jet_mgal_y10=snap(jet_gal) / 1e6,

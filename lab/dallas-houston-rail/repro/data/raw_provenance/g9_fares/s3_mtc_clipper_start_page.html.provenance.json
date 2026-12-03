@@ -1,0 +1,17 @@
+{
+  "url": "https://mtc.ca.gov/planning/transportation/access-equity-mobility/clipperr-startsm",
+  "final_url": "https://mtc.ca.gov/planning/transportation/access-equity-mobility/clipperr-startsm",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:49:29+00:00",
+  "http_status": 200,
+  "content_type": "text/html; charset=utf-8",
+  "sha256": "0da38efa5713801385bdf1815da6d8d887b50184a930aaad2efb6fa4c2a13230",
+  "bytes": 128129,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "MTC Clipper START program page"
+}

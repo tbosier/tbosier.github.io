@@ -1,0 +1,17 @@
+{
+  "url": "https://data.bls.gov/cew/data/api/2024/a/area/C1910.csv",
+  "final_url": "https://data.bls.gov/cew/data/api/2024/a/area/C1910.csv",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T16:10:16+00:00",
+  "http_status": 200,
+  "content_type": "text/csv",
+  "sha256": "92da9d18e3a8cb6b1c0051ae1d4c216f16faf8ea8df96a93ba7af4aa7162a57d",
+  "bytes": 251798,
+  "previous_sha256": "92da9d18e3a8cb6b1c0051ae1d4c216f16faf8ea8df96a93ba7af4aa7162a57d",
+  "changed_since_previous": false,
+  "licence": "BLS QCEW, public domain (U.S. government work)",
+  "note": "QCEW 2024 annual averages"
+}

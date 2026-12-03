@@ -1,0 +1,17 @@
+{
+  "url": "https://datamade-metro-pdf-merger.s3.amazonaws.com/2024-0285.pdf",
+  "final_url": "https://datamade-metro-pdf-merger.s3.amazonaws.com/2024-0285.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:51:49+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "8435004f20d8f8586fd5c8be6963ca5c358d41216ee4dec4030870650b3714b9",
+  "bytes": 2463473,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "LA Metro board report 2024-0285 (LIFE cost)"
+}

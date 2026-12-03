@@ -1,0 +1,17 @@
+{
+  "url": "https://www.eia.gov/dnav/pet/pet_pri_gnd_dcus_stx_a.htm",
+  "final_url": "https://www.eia.gov/dnav/pet/pet_pri_gnd_dcus_stx_a.htm",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:47:01+00:00",
+  "http_status": 200,
+  "content_type": "text/html",
+  "sha256": "e67f72639efb6d732f3fb63bd82bb26d64b15a186adadeb12bf8832c46bedbb8",
+  "bytes": 20406,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "US government work, public domain",
+  "note": "G9"
+}

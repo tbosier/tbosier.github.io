@@ -1,0 +1,17 @@
+{
+  "url": "https://apps.bea.gov/regional/zip/SAPCE.zip",
+  "final_url": "https://apps.bea.gov/regional/zip/SAPCE.zip",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:51:03+00:00",
+  "http_status": 200,
+  "content_type": "application/x-zip-compressed",
+  "sha256": "e4f132908f1d067aa8694063c851c8b4173d25bb9612875105d791892d0361bf",
+  "bytes": 4076426,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "US government work (BEA), public domain",
+  "note": "G9: PCE by state, food off-premises"
+}

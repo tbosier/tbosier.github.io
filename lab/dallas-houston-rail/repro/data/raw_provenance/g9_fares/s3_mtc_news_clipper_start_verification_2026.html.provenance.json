@@ -1,0 +1,17 @@
+{
+  "url": "https://mtc.ca.gov/news/new-clipperr-start-partnership-automates-simplifies-verification-process",
+  "final_url": "https://mtc.ca.gov/news/new-clipperr-start-partnership-automates-simplifies-verification-process",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:50:03+00:00",
+  "http_status": 200,
+  "content_type": "text/html; charset=utf-8",
+  "sha256": "f0de72fe3069339db4adecba408d675d966b7de1cb05eebf34363d2e58df2ff9",
+  "bytes": 88579,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "MTC news: New Clipper START partnership automates verification"
+}

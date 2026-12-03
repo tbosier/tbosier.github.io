@@ -1,0 +1,17 @@
+{
+  "url": "https://en.wikipedia.org/w/index.php?title=Avelia_Liberty&action=raw",
+  "final_url": "https://en.wikipedia.org/w/index.php?title=Avelia_Liberty&action=raw",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:51:05+00:00",
+  "http_status": 200,
+  "content_type": "text/x-wiki; charset=UTF-8",
+  "sha256": "883b9ae0bbf06ea48af6fd3ae89a0a2d452e07bccaa219a329e894d01af2d05f",
+  "bytes": 27662,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "Wikipedia raw wikitext, Avelia Liberty (NextGen Acela); secondary"
+}

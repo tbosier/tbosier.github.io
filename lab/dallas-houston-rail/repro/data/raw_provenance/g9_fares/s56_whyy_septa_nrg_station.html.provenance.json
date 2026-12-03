@@ -1,0 +1,17 @@
+{
+  "url": "https://whyy.org/articles/septa-drops-at-t-renames-ex-pattison-station-for-nrg-energy",
+  "final_url": "https://whyy.org/articles/septa-drops-at-t-renames-ex-pattison-station-for-nrg-energy/",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:54:19+00:00",
+  "http_status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "sha256": "48d5f07b2cb949ecc05a29db6841e214faef5b4e6bcafed0a761518b35190a0a",
+  "bytes": 87510,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "WHYY news: SEPTA renames AT&T station for NRG (secondary)"
+}

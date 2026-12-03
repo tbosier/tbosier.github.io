@@ -1,0 +1,11 @@
+{
+  "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
+  "final_url": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
+  "method": "POST",
+  "retrieved_utc": "2026-12-03T15:43:04+00:00",
+  "http_status": 200,
+  "sha256": "2066db9a395bcd0691962acca25eb783999ed55f49d3a2156f84dcc31bc8e479",
+  "bytes": 4072,
+  "licence": "US Government work, public domain",
+  "note": "POST seriesid OEUM00{2642,1910,1242}0000000{151252,152051,150000}{01,04}, startyear 2024, endyear 2025; only May 2025 returned"
+}

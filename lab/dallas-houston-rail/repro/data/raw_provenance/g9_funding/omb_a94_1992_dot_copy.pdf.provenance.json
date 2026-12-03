@@ -1,0 +1,17 @@
+{
+  "url": "https://www.transportation.gov/sites/dot.gov/files/docs/OMB%20Circular%20A-94.pdf",
+  "final_url": "https://www.transportation.gov/sites/dot.gov/files/docs/OMB%20Circular%20A-94.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:57:30+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "8e27601aa30753e8852bff9df06008cfb0c42a141eb79edf2999afa81b50cecc",
+  "bytes": 288285,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "US government work",
+  "note": "G9 MCPF guidance"
+}

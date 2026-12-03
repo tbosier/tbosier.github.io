@@ -1,0 +1,17 @@
+{
+  "url": "https://www.amtrak.com/content/dam/projects/dotcom/english/public/documents/corporate/financial/Amtrak-Audited-Consolidated-Financial-Statements-FY2024.pdf",
+  "final_url": "https://www.amtrak.com/content/dam/projects/dotcom/english/public/documents/corporate/financial/Amtrak-Audited-Consolidated-Financial-Statements-FY2024.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:46:04+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "c9b89e4666222be7ad79e46dd5217e0897b6063cfd0879a3a118b93f004a3208",
+  "bytes": 1151029,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "Amtrak FY2024 audited consolidated financial statements"
+}

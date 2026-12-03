@@ -1,0 +1,17 @@
+{
+  "url": "https://eprints.whiterose.ac.uk/2059/1/ITS34_WP573_uploadable.pdf",
+  "final_url": "https://eprints.whiterose.ac.uk/id/eprint/2059/1/ITS34_WP573_uploadable.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:52:13+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "bd4b45aa9429e0b842aa21bb6ec8fbe3431b1a99879bd61f3bad6d71c95bdd84",
+  "bytes": 6728053,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "Wardman & Shires 2003 Review of fares elasticities in Great Britain, ITS Leeds WP573"
+}

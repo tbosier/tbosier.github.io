@@ -1,0 +1,21 @@
+{
+  "url": "https://nominatim.openstreetmap.org/search",
+  "final_url": "https://nominatim.openstreetmap.org/search?q=Houston+City+Hall%2C+901+Bagby+Street%2C+Houston%2C+Texas&format=jsonv2&limit=1",
+  "method": "GET",
+  "query": {
+    "q": "Houston City Hall, 901 Bagby Street, Houston, Texas",
+    "format": "jsonv2",
+    "limit": 1
+  },
+  "post_data": {},
+  "query_string": "q=Houston+City+Hall%2C+901+Bagby+Street%2C+Houston%2C+Texas&format=jsonv2&limit=1",
+  "retrieved_utc": "2026-12-03T15:50:49+00:00",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "sha256": "023093bccec2de57277eaed7688691e9053ec2ab23249766654f99c6baa6b8d9",
+  "bytes": 506,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "OpenStreetMap data (c) OpenStreetMap contributors, ODbL",
+  "note": "G9 geocode for road distance"
+}

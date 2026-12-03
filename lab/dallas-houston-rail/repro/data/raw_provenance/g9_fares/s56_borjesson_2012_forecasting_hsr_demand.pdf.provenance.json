@@ -1,0 +1,17 @@
+{
+  "url": "https://www.transportportal.se/SWoPEc/CTS2012-12.pdf",
+  "final_url": "https://www.transportportal.se/SWoPEc/CTS2012-12.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:53:03+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "0145322e542a8072f7b2893e7f08127c6190596833b67c37d516185be293cdd1",
+  "bytes": 496053,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "Borjesson 2012 Forecasting demand for high speed rail, CTS working paper 2012:12"
+}

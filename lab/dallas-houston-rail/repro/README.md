@@ -12,7 +12,7 @@ Python 3.11 or newer.
 ```sh
 uv venv && uv pip install numpy scipy pandas requests pyarrow pytest markdown
 .venv/bin/python -m pytest              # all tests
-.venv/bin/python -I scripts/run_all.py  # results/results.json, about a minute
+.venv/bin/python -I scripts/run_all.py  # results/results.json, about five minutes
 .venv/bin/python -I scripts/build_site.py <site>/lab   # paper and web page
 ```
 
@@ -31,14 +31,19 @@ src/hsr/finance.py      discounting and debt
 src/hsr/air_curve.py    Bayesian air-rail share curve (conjugate, exact)
 src/hsr/params.py       every input: class, distribution, source
 src/hsr/model.py        the Monte Carlo model (demand, cost, three tests)
-src/hsr/analysis.py     baselines, validation, sensitivity, interventions
+src/hsr/analysis.py     baselines, validation, sensitivity, interventions, robustness
+src/hsr/tiers.py        tiered fares: business, leisure, income-qualified, first class
+src/hsr/g9.py           driving cost, fare structures, other revenue, funding taxes
 scripts/                acquisition, run_all, render, build_site
-notes/                  literature, data, cost and parameter notes, with quotes
+scripts/g9_builders/    how the G9 input tables were compiled (not rerun by run_all)
+notes/                  literature, data, cost and parameter notes, with quotes;
+                        g9_*.md for funding, fares, energy and the role-played panel
 paper/                  paper template, rendered paper, appendix
 site/                   web page template
 results/results.json    every number in the paper and on the page
 ```
 
 Every model result in the paper and on the page is a token filled from
-`results.json` by `scripts/render.py`, so the prose cannot drift from the
-model.
+`results.json` by `scripts/render.py`. Data quoted from sources (job counts,
+tax law, the panel's scores) is typed into the templates and does not change
+when the model is rerun.

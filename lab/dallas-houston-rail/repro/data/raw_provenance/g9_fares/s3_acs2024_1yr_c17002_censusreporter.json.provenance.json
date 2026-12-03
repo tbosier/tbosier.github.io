@@ -1,0 +1,17 @@
+{
+  "url": "https://api.censusreporter.org/1.0/data/show/acs2024_1yr?table_ids=C17002&geo_ids=04000US48,31000US19100,31000US26420",
+  "final_url": "https://api.censusreporter.org/1.0/data/show/acs2024_1yr?table_ids=C17002&geo_ids=04000US48,31000US19100,31000US26420",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:46:12+00:00",
+  "http_status": 200,
+  "content_type": "application/json",
+  "sha256": "2c4dc7ca2bf08d288f1ac6e84efd217c5ad9f796f4296fef312db92a6e5030e7",
+  "bytes": 1973,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "ACS 2024 1-yr C17002 via Census Reporter mirror (api.census.gov requires key: redirected to missing_key.html)"
+}

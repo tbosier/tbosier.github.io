@@ -1,0 +1,17 @@
+{
+  "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b11001.dat",
+  "final_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b11001.dat",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:50:12+00:00",
+  "http_status": 200,
+  "content_type": null,
+  "sha256": "77200c3d9c0d99773bc7f78208bc96f25170e5d4d175a5de320620b478ceaff5",
+  "bytes": 45827971,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "US Census Bureau, public domain",
+  "note": "G9: households (ACS 2020-2024 5-year, table B11001) and state population"
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://www.nber.org/papers/w1043",
+  "final_url": "https://www.nber.org/papers/w1043",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:58:52+00:00",
+  "http_status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "sha256": "5e736400faa5c727d928086bda9b65fc016a620684710ff06e3b07e409dcd906",
+  "bytes": 89381,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "NBER abstract page",
+  "note": "G9"
+}

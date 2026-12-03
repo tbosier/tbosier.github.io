@@ -1,0 +1,17 @@
+{
+  "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/610059/phase2-rail-demand-forecasting-estimation-study.pdf",
+  "final_url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/610059/phase2-rail-demand-forecasting-estimation-study.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:51:35+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "c2cfd272f5d3036a996f8585522a7bae00382187663cd8e98daf4f09d0daf815",
+  "bytes": 5558920,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "DfT Rail Demand Forecasting Estimation Phase 2 final report (Leeds/SYSTRA), quotes PDFH elasticities"
+}

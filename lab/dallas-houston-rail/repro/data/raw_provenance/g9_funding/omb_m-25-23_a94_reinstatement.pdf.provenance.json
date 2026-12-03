@@ -1,0 +1,17 @@
+{
+  "url": "https://www.whitehouse.gov/wp-content/uploads/2025/02/M-25-23-Rescission-and-Reinstatement-of-Circular-No.-A-94.pdf",
+  "final_url": "https://www.whitehouse.gov/wp-content/uploads/2025/02/M-25-23-Rescission-and-Reinstatement-of-Circular-No.-A-94.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:58:27+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "43868c8c8016a62631456c9520600970bca5247a4ee35d43539022b57cd347aa",
+  "bytes": 62003,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "US government work",
+  "note": "G9 MCPF guidance"
+}

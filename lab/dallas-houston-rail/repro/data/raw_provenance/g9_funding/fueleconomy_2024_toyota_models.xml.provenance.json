@@ -1,0 +1,17 @@
+{
+  "url": "https://www.fueleconomy.gov/ws/rest/vehicle/menu/model?year=2024&make=Toyota",
+  "final_url": "https://www.fueleconomy.gov/ws/rest/vehicle/menu/model?year=2024&make=Toyota",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:45:01+00:00",
+  "http_status": 200,
+  "content_type": "application/xml",
+  "sha256": "74efeb3d48fe070a199c0e65fc4ad36b7a7cb5d3e53f67baea2d36bb21df36c8",
+  "bytes": 5867,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "US government work, public domain",
+  "note": ""
+}

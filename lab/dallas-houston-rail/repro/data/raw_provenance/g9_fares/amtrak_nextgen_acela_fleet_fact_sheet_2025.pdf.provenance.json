@@ -1,0 +1,17 @@
+{
+  "url": "https://media.amtrak.com/wp-content/uploads/2025/08/Amtrak-NextGen-Acela-Fleet-Fact-Sheet.pdf",
+  "final_url": "https://media.amtrak.com/wp-content/uploads/2025/08/Amtrak-NextGen-Acela-Fleet-Fact-Sheet.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:46:43+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "e2fee2e1ce9afb474f7fb5ae1e6299a18dd6cbea28dd0cd3ff96b9bb019abd5f",
+  "bytes": 259618,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "Amtrak NextGen Acela fleet fact sheet Aug 2025"
+}

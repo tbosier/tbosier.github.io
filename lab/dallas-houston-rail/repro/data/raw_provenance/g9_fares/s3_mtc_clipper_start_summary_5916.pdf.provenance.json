@@ -1,0 +1,17 @@
+{
+  "url": "https://mtc.ca.gov/sites/default/files/meetings/attachments/5916/5a_Clipper_START_Summary_Sheet.pdf",
+  "final_url": "https://mtc.ca.gov/sites/default/files/meetings/attachments/5916/5a_Clipper_START_Summary_Sheet_5.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:47:12+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "1963a586b8c785d50c2cb13af6b013fefa8ce2621b120e1c407fb52b2724a942",
+  "bytes": 158876,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "MTC Clipper START summary sheet meeting 5916"
+}

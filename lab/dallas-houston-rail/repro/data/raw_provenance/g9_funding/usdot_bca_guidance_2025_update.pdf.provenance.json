@@ -1,0 +1,17 @@
+{
+  "url": "https://www.transportation.gov/sites/dot.gov/files/2024-11/Benefit%20Cost%20Analysis%20Guidance%202025%20Update%20%28Final%29.pdf",
+  "final_url": "https://www.transportation.gov/sites/dot.gov/files/2024-11/Benefit%20Cost%20Analysis%20Guidance%202025%20Update%20%28Final%29.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:58:26+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "28e762d1939a8c071749f624290742ac34b6c0a54eaef2936f7c5879d27c13a2",
+  "bytes": 1221624,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "US government work",
+  "note": "G9 MCPF guidance"
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://comptroller.texas.gov/taxes/sales/",
+  "final_url": "https://comptroller.texas.gov/taxes/sales/",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:58:49+00:00",
+  "http_status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "sha256": "be9a3d5b09909e89707a1effedee7debf9cc07c7bdd19fffba0ea5ebff2fedde",
+  "bytes": 88577,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Texas Comptroller public page",
+  "note": "G9"
+}

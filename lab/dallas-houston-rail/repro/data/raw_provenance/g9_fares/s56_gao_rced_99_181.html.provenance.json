@@ -1,0 +1,17 @@
+{
+  "url": "https://www.govinfo.gov/content/pkg/GAOREPORTS-RCED-99-181/html/GAOREPORTS-RCED-99-181.htm",
+  "final_url": "https://www.govinfo.gov/content/pkg/GAOREPORTS-RCED-99-181/html/GAOREPORTS-RCED-99-181.htm",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:55:07+00:00",
+  "http_status": 200,
+  "content_type": "text/html",
+  "sha256": "b6ec3f2d9328b300caaef72b705c8c0cf7ef72de7c1ccbdeffbd117f81df1a0e",
+  "bytes": 66607,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "GAO/RCED-99-181 Amtrak progress improving financial health"
+}

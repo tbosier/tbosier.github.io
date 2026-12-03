@@ -1,0 +1,17 @@
+{
+  "url": "https://tcss.legis.texas.gov/resources/CN/htm/CN.8.htm",
+  "final_url": "https://tcss.legis.texas.gov/resources/CN/htm/CN.8.htm",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:45:00+00:00",
+  "http_status": 200,
+  "content_type": "text/html",
+  "sha256": "97a72612a5f813691ddcb94af20e50da7770ab03f092838dfac5624f0581c3a5",
+  "bytes": 119844,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Texas Legislature public statutes (tcss.legis.texas.gov backs statutes.capitol.texas.gov)",
+  "note": "G9 funding research"
+}

@@ -46,12 +46,20 @@ def main():
     res["G5_brightline"] = A.brightline_check()
     res["G5_tornado_bcr"] = A.tornado("bcr")
     res["G5_tornado_pv_nocf"] = A.tornado("pv_nocf_b")
+    res["G7_robustness"] = A.robustness()
     res["G6_frontier"] = {S: A.frontier(S) for S in ("S1", "S2")}
     res["G6_fares"] = {S: A.fares(S) for S in ("S1", "S2")}
     res["G6_financing"] = {S: A.financing(S) for S in ("S1", "S2")}
     res["G6_elevated"] = A.elevated()
     res["G6_energy"] = A.energy()
     res["G6_triangle"] = A.triangle()
+    from hsr import g9
+    from hsr.tiers import TIER_PARAMS
+    res["G9_fares"] = {S: g9.fare_structures(S) for S in ("S1", "S2")}
+    res["G9_funding"] = g9.funding()
+    res["G9_driving"] = g9.driving()
+    res["G9_parameters"] = [dict(name=p.name, cls=p.cls, distribution=p.summary(), unit=p.unit, source=p.source,
+                                 note=p.note) for p in TIER_PARAMS + g9.EXTRA_PARAMS]
     import subprocess
     col = subprocess.run([sys.executable, "-m", "pytest", "--collect-only", "-q", str(ROOT / "tests")],
                          capture_output=True, text=True, cwd=ROOT)

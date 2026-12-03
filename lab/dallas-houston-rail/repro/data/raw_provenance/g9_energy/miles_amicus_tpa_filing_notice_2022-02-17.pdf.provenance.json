@@ -1,0 +1,11 @@
+{
+  "url": "https://search.txcourts.gov/SearchMedia.aspx?MediaVersionID=e023669d-951a-4e08-b08c-31774f164b1b&coa=cossup&DT=AMICUS%20CURIAE%20LETTER&MediaID=beda4f4b-41fd-4413-add3-bf96bd3a6e63",
+  "final_url": "https://search.txcourts.gov/SearchMedia.aspx?MediaVersionID=e023669d-951a-4e08-b08c-31774f164b1b&coa=cossup&DT=AMICUS%20CURIAE%20LETTER&MediaID=beda4f4b-41fd-4413-add3-bf96bd3a6e63",
+  "method": "GET",
+  "retrieved_utc": "2026-12-03T15:51:25+00:00",
+  "http_status": 200,
+  "sha256": "16eb3185ecc5ea5b17730f5f4821c28dceb65e9dca5283f6e92078f1ab76551a",
+  "bytes": 148730,
+  "licence": "Public court record",
+  "note": "Clerk's filing notice for the TPA letter (not the letter itself)"
+}

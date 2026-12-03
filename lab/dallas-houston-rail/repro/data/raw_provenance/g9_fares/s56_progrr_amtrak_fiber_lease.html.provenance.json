@@ -1,0 +1,17 @@
+{
+  "url": "https://www.progressiverailroading.com/passenger_rail/news.aspx?id=10990",
+  "final_url": "https://www.progressiverailroading.com/passenger_rail/news.aspx?id=10990",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:48:41+00:00",
+  "http_status": 200,
+  "content_type": "text/html; charset=utf-8",
+  "sha256": "8af3be4f03afd89f9238c0eb5ac8903883de6df8de720ec726c4a99c9e2f10cc",
+  "bytes": 103813,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "Progressive Railroading: Amtrak lands fiber-optic lease agreement (secondary)"
+}

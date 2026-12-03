@@ -1,0 +1,17 @@
+{
+  "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/523/2026/01/FC523610843_20260119.pdf",
+  "final_url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/523/2026/01/FC523610843_20260119.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:54:42+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "1d26356810ef45e13e756ecda9469129b70ed9ba8b8019cb627b9be215a6a333",
+  "bytes": 606189,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "French public financial disclosure (DILA open data)",
+  "note": "G9"
+}

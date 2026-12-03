@@ -1,0 +1,17 @@
+{
+  "url": "https://www.ttnews.com/articles/natural-order-amtrak",
+  "final_url": "https://www.ttnews.com/articles/natural-order-amtrak",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:55:07+00:00",
+  "http_status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "sha256": "3a7d60d662fee17412f51334822dbd5bd2277fc54096e0e66d657387817baeba",
+  "bytes": 157377,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "Transport Topics op-ed by Amtrak Mail & Express VP, FY1998 M&E revenue (secondary, self-reported)"
+}

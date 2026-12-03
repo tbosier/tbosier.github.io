@@ -1,0 +1,17 @@
+{
+  "url": "https://assets.publishing.service.gov.uk/media/5a79ba5de5274a684690badb/findings.pdf",
+  "final_url": "https://assets.publishing.service.gov.uk/media/5a79ba5de5274a684690badb/findings.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:56:57+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "198c45dca873b9cae997670aa1a0507f2b4624480d35f4f404d637858043c2e6",
+  "bytes": 487047,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "DfT-published Oxera findings comparing PDFH v5 fare elasticities"
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://seattle.gov/documents/departments/transitadvisoryboard/presentations/orca-lift-update.pdf",
+  "final_url": "https://seattle.gov/documents/departments/transitadvisoryboard/presentations/orca-lift-update.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:48:45+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "0dd93e5ffc2e8ebbad5ae1b478f7ae9f64044be4172d5033fb6944d3ef6961ec",
+  "bytes": 98907,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "Seattle Transit Advisory Board ORCA LIFT update presentation"
+}

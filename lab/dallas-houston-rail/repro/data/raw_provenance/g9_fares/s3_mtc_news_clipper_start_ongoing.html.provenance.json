@@ -1,0 +1,17 @@
+{
+  "url": "https://mtc.ca.gov/news/mtc-votes-make-clipperr-start-pilot-ongoing-fare-product",
+  "final_url": "https://mtc.ca.gov/news/mtc-votes-make-clipperr-start-pilot-ongoing-fare-product",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:49:28+00:00",
+  "http_status": 200,
+  "content_type": "text/html; charset=utf-8",
+  "sha256": "370274e36e46b54a2a299ebac6d2fdbceb4733562f29b0c81138e27c9eb9b031",
+  "bytes": 96823,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "MTC news: votes to make Clipper START ongoing fare product (May 2025)"
+}

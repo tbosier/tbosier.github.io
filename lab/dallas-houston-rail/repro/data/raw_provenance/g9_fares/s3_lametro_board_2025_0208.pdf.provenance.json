@@ -1,0 +1,17 @@
+{
+  "url": "https://datamade-metro-pdf-merger.s3.amazonaws.com/2025-0208.pdf",
+  "final_url": "https://datamade-metro-pdf-merger.s3.amazonaws.com/2025-0208.pdf",
+  "method": "GET",
+  "query": {},
+  "post_data": {},
+  "query_string": "",
+  "retrieved_utc": "2026-12-03T15:51:50+00:00",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "sha256": "4d95a3e20342b65e5393fcd873969f9d280c0e1929468c38149d5393fec1a1c8",
+  "bytes": 3660839,
+  "previous_sha256": null,
+  "changed_since_previous": false,
+  "licence": "Public document; fetched for research citation, not redistributed beyond fair use",
+  "note": "LA Metro board report 2025-0208 (Motion 48 LIFE effectiveness)"
+}

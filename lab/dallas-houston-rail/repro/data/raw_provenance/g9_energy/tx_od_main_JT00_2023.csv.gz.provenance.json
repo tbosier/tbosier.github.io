@@ -1,0 +1,11 @@
+{
+  "url": "https://lehd.ces.census.gov/data/lodes/LODES8/tx/od/tx_od_main_JT00_2023.csv.gz",
+  "final_url": "https://lehd.ces.census.gov/data/lodes/LODES8/tx/od/tx_od_main_JT00_2023.csv.gz",
+  "method": "GET",
+  "retrieved_utc": "2026-12-03T15:46:51+00:00",
+  "http_status": 200,
+  "sha256": "39b5ece057e75d4862ce6beca76535152a897a1faf18fc88b483ea1fdac6d452",
+  "bytes": 72940795,
+  "licence": "US Government work, public domain",
+  "note": "LEHD LODES8 Texas OD main, all jobs, 2023"
+}
