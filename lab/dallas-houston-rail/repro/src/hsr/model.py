@@ -39,6 +39,12 @@ def _lognormal_mean_sd(rng, mean, sd, n):
     return np.exp(rng.normal(np.log(mean) - s2 / 2, np.sqrt(s2), n))
 
 
+def _lognormal_mean_sd_z(mean, sd, z):
+    """The same lognormal at given standard-normal variates z (parity tests)."""
+    s2 = np.log(1 + (sd / mean) ** 2)
+    return np.exp(np.log(mean) - s2 / 2 + np.sqrt(s2) * np.asarray(z, dtype=float))
+
+
 def lek_path(years, growth_after=None):
     """The sponsor's path: 6.5M in 2029 to 13.6M in 2050, geometric between. The
     forecast stops in 2050; after that the path grows at `growth_after` (the
@@ -66,8 +72,15 @@ def simulate(n=20000, seed=20261202, structure="S1", fare=None, overrides=None,
              overrun=True, social_rate=None, capex_b=None, demand_mult=1.0,
              ops_years_soc=None, air_post=None, ref_ratio=None, ref_class=FLYV_FULL,
              lek_fare_scale=1.0, social_capex_share=1.0, tiers=None, tier_overrides=None,
-             extras=None, om_mult=1.0, ref_catchup=0.0, capture_mult=1.0, airline_margin=0.0):
+             extras=None, om_mult=1.0, ref_catchup=0.0, capture_mult=1.0, airline_margin=0.0,
+             draws=None):
     """Run the model. Returns a dict of per-draw arrays (length n).
+
+    draws: None (the default) samples every internal random quantity. For the
+    browser-engine parity tests it can be a dict injecting some of them, each a
+    length-n array: "air_t" the Student-t variate of the S1 air-share predictive,
+    "lek_u" the uniform(0, 1) variate behind the S2 sponsor fare, "q_z" the
+    standard-normal variate behind the S2 reference-class ratio.
 
     tiers: None for one fare (the base model), or a dict with F_std, F_low and
     F_first (see tiers.py); `fare` is then ignored. extras: None, or a dict of
@@ -86,6 +99,7 @@ def simulate(n=20000, seed=20261202, structure="S1", fare=None, overrides=None,
     """
     d = draw_params(n, seed, overrides)
     rng = d["_rng"]
+    inj = draws or {}
     if air_post is None:
         air_post = air_curve.fit(*_air_data())
 
@@ -109,16 +123,27 @@ def simulate(n=20000, seed=20261202, structure="S1", fare=None, overrides=None,
     F0 = d["ref_fare"][:, None]
     if structure == "S2":
         # The forecast was made at the sponsor's fare, so S2 is calibrated there.
-        F0 = rng.uniform(*LEK_FARE, n)[:, None] * lek_fare_scale
+        if "lek_u" in inj:
+            F0 = (LEK_FARE[0] + (LEK_FARE[1] - LEK_FARE[0]) * np.asarray(inj["lek_u"], dtype=float))[:, None] * lek_fare_scale
+        else:
+            F0 = rng.uniform(*LEK_FARE, n)[:, None] * lek_fare_scale
     F = F0 if fare is None else np.broadcast_to(np.asarray(fare, dtype=float), (n,))[:, None]
     rho = d["induced_share"][:, None]
 
     if structure == "S1":
         T_eff = d["rail_time_h"] + d["access_penalty_h"]
-        s_air0 = air_post.sample_share(T_eff, rng)[:, None] * np.ones_like(N_air)
+        if "air_t" in inj:
+            _, loc_t, sc_t = air_post.predictive(T_eff)
+            share0 = air_curve.expit(loc_t + sc_t * np.asarray(inj["air_t"], dtype=float))
+        else:
+            share0 = air_post.sample_share(T_eff, rng)
+        s_air0 = share0[:, None] * np.ones_like(N_air)
         s_car0 = d["car_div_share"][:, None] * np.ones_like(N_car)
     elif structure == "S2":
-        q = _lognormal_mean_sd(rng, ref_class[0], ref_class[1], n)[:, None]
+        if "q_z" in inj:
+            q = _lognormal_mean_sd_z(ref_class[0], ref_class[1], inj["q_z"])[:, None]
+        else:
+            q = _lognormal_mean_sd(rng, ref_class[0], ref_class[1], n)[:, None]
         if ref_ratio is not None:  # e.g. 1.0 = take the sponsor forecast at face value
             q = np.full((n, 1), float(ref_ratio))
         if ref_catchup:
@@ -340,6 +365,16 @@ def simulate(n=20000, seed=20261202, structure="S1", fare=None, overrides=None,
         co2_kt_y10_net=(snap(gasoline_gal) * d["gasoline_kg_co2_gal"] + snap(jet_gal) * d["jet_kg_co2_gal"]
                         - snap(gwh) * 1e3 * d["grid_kg_co2_mwh"]) / 1e6,
         co2_kt_y10_rail=snap(gwh) * 1e3 * d["grid_kg_co2_mwh"] / 1e6,
+        # Present-value-weighted totals at the social rate over the social window
+        # (the same weights as the benefit terms), for the energy-industry ledger.
+        pv_riders_soc_m=(R * dsoc * soc_window).sum(1) / 1e6,
+        pv_riders_air_soc_m=((R_air * ramp) * dsoc * soc_window).sum(1) / 1e6,
+        pv_riders_car_soc_m=((R_car * ramp) * dsoc * soc_window).sum(1) / 1e6,
+        pv_riders_ind_soc_m=((R_ind * ramp) * dsoc * soc_window).sum(1) / 1e6,
+        pv_vmt_avoided_soc_m=(veh_miles_avoided * dsoc * soc_window).sum(1) / 1e6,
+        pv_gasoline_mgal_soc=(gasoline_gal * dsoc * soc_window).sum(1) / 1e6,
+        pv_jet_mgal_soc=(jet_gal * dsoc * soc_window).sum(1) / 1e6,
+        pv_gwh_soc=(gwh * dsoc * soc_window).sum(1),
         _params=d,
     )
 

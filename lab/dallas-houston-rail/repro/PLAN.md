@@ -118,3 +118,49 @@ a panel of five stakeholder judges. Criteria written before the numbers.
   evidence or the views of real people. No real names.
 - C9.7 An independent hostile review of the G9 material, findings verified
   and fixed or rejected with a reason.
+
+## G10 Energy-industry ledger, funding by mechanism, the sponsor's studies, and a model readers can change (added 2026-12-03, before any G10 result)
+
+Requested by the author after G9. Criteria written before the numbers.
+
+- C10.1 Energy-industry ledger. Each gain and each loss to oil and gas
+  companies that follows from building the line gets one row: the mechanism,
+  the formula, sourced inputs, and the mean, median and 95% highest density
+  interval (the shortest interval holding 95% of draws) in year-10 dollars
+  and in present value, computed from the same draws as the main model.
+  Losses include lost gasoline and jet fuel sales (revenue and margin
+  reported separately) and the industry's share of any business tax used to
+  pay for the line. A row with no public source for its size is listed as
+  unsized, not given a number. A total is reported only over rows that can be
+  added without double counting, and the overlap is stated.
+- C10.2 Consumers and fuel. What travelers who switch from driving save in
+  fuel and in full vehicle cost against the fares they pay, and the fuel-tax
+  revenue the state and federal governments lose.
+- C10.3 Funding by mechanism. One section per mechanism: fares and other
+  revenue; federal grants and loans; private capital; value capture around
+  stations; statewide sales taxes; corridor sales taxes; business taxes. Each
+  reports a size with an interval, the share of the capital gap it covers,
+  the legal path, who pays and a precedent, or says that no number exists.
+- C10.4 Stations and the sponsor's studies. The sponsor's station sites as
+  approved in the federal environmental review, with their distance to the
+  job centers they would serve. A table of what the sponsor's public studies
+  (ridership, environmental review, economic impact) contain and omit, each
+  entry tied to a citation, and what this study adds. A document that is not
+  public (for example the full ridership report) is said to be unavailable,
+  not guessed at.
+- C10.5 A model readers can change. A browser version in which the reader
+  sets each input's distribution and parameters, picks how the line is paid
+  for, and reruns. Acceptance: with every input fixed at a point value the
+  browser engine matches the Python model's headline outputs to a relative
+  1e-6 (a test run under node); with the default distributions its P(V1),
+  P(V2), P(V3) and median benefit-cost ratio fall within Monte Carlo error of
+  results.json.
+- C10.6 Reporting standards. A numbered reference list holding every source
+  the paper cites (publisher, date, URL, access date); statements on AI use,
+  funding and conflicts of interest, and data and code availability; a
+  license and a CITATION.cff.
+- C10.7 Site. The writing section is restored with its two essays and a
+  separate Laboratory section holds the studies. Nothing is pushed or
+  deployed without the author's review.
+- C10.8 An independent hostile review of the G10 material, findings verified
+  and fixed or rejected with a reason.

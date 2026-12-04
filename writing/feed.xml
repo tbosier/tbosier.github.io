@@ -1,20 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <!-- The writing section became the lab. This copy keeps old subscriptions
-         working; keep it in step with lab/feed.xml. -->
-    <title>Taylor Bosier, the lab</title>
-    <link>https://tbosier.github.io/lab/</link>
+    <title>Taylor Bosier, writing</title>
+    <link>https://tbosier.github.io/writing/</link>
     <atom:link href="https://tbosier.github.io/writing/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>Questions worked through with public data.</description>
+    <description>Essays on models, data and the software around them.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 02 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 17:53:50 +0000</lastBuildDate>
     <item>
-      <title>Would high-speed rail between Dallas and Houston pay off?</title>
-      <link>https://tbosier.github.io/lab/dallas-houston-rail/</link>
-      <guid isPermaLink="true">https://tbosier.github.io/lab/dallas-houston-rail/</guid>
-      <pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Draft, not yet reviewed. Running it would probably pay; building it would not. A probabilistic model of who would ride, what it would cost and who would pay, with the code and data.</description>
+      <title>Vibe coding is a skill issue</title>
+      <link>https://tbosier.github.io/writing/vibe-coding-is-a-skill-issue/</link>
+      <guid isPermaLink="true">https://tbosier.github.io/writing/vibe-coding-is-a-skill-issue/</guid>
+      <pubDate>Tue, 27 Oct 2026 12:00:00 +0000</pubDate>
+      <description>Using AI to build software is a skill, and so is the taste to check what it hands you. Notes from interviewing engineers who could use any AI tool they wanted.</description>
+    </item>
+    <item>
+      <title>Dashboards are better with JavaScript animation</title>
+      <link>https://tbosier.github.io/writing/dashboards-are-better-with-animation/</link>
+      <guid isPermaLink="true">https://tbosier.github.io/writing/dashboards-are-better-with-animation/</guid>
+      <pubDate>Mon, 21 Sep 2026 12:00:00 +0000</pubDate>
+      <description>A dashboard should be able to explain any number it shows, and an explanation is a sequence. An essay with a live exhibit: click any bar and watch it get built.</description>
     </item>
   </channel>
 </rss>

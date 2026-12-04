@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this model or its results, please cite it as below."
+title: "Would high-speed rail between Dallas and Houston pay off? An independent probabilistic model"
+type: software
+authors:
+  - family-names: Bosier
+    given-names: Taylor
+version: "0.4.0-draft"
+date-released: "2026-12-03"
+url: "https://tbosier.github.io/lab/dallas-houston-rail/"
+license: MIT
+abstract: >-
+  A Monte Carlo model of demand, cost, financing and social benefits for a
+  Dallas-Houston high-speed railway, built from public data, with tiered
+  fares, funding mechanisms, an energy-industry ledger and a browser version
+  in which readers can change every input distribution. Draft, not peer
+  reviewed.
+keywords:
+  - high-speed rail
+  - benefit-cost analysis
+  - Monte Carlo
+  - reference class forecasting
+  - Texas

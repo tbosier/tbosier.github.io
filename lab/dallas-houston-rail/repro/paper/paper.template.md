@@ -7,8 +7,8 @@ Taylor Bosier. Draft of December 2, 2026. Not peer reviewed.
 ## Executive summary
 
 Texas Central's Dallas-Houston high-speed line is about 240 miles, 55% on
-viaduct, with an 84-minute timetable. Its federal planning grant was canceled
-in April 2025 with a cost estimate of "over $40 billion". This study asks
+viaduct, with an 84-minute timetable [@fra_feis_2020_vol1]. Its federal planning grant was canceled
+in April 2025 with a cost estimate of "over $40 billion" [@fra_2025_grant_termination]. This study asks
 whether the line is viable, and under what conditions it would become viable,
 using only public data.
 
@@ -30,30 +30,30 @@ conditional on the model's assumptions.
   median {{G6_financing.S1.market_wacc.share_of_capex_fares_can_fund.1|pc0}} to
   {{G6_financing.S2.market_wacc.share_of_capex_fares_can_fund.1|pc0}} of construction.
 - **Society.** Do benefits to travelers and the public exceed all costs?
-  Unlikely. At the 7% real discount rate USDOT's guidance has required since May 2025:
+  Unlikely. At the 7% real discount rate USDOT's guidance has required since May 2025 [@usdot_bca_2025_05; @usdot_bca_2025_12]:
   {{main.S1_rate_7.P_V3_social|pct}} and {{main.S2_rate_7.P_V3_social|pct}}, with median
-  benefit-cost ratios (USDOT convention: benefits net of operating costs over capital)
+  benefit-cost ratios (USDOT convention: benefits net of operating costs over capital [@usdot_bca_2025_12])
   of {{main.S1_rate_7.bcr.1|f2}} and {{main.S2_rate_7.bcr.1|f2}}. At the
-  3.1% rate of the 2023-24 guidance: {{main.S1_rate_3_1.P_V3_social|pct}} and
+  3.1% rate of the 2023-24 guidance [@usdot_bca_2023_12; @usdot_bca_2024_11]: {{main.S1_rate_3_1.P_V3_social|pct}} and
   {{main.S2_rate_3_1.P_V3_social|pct}}.
 
 Five findings matter more than the headline:
 
 1. The corridor is a driving market. About {{inputs.air_per_day_2025|f0}} people a day
    flew between the two metro areas in 2025, 0.66 million one-way trips a year
-   and 26% fewer than in 2019. Car trips are 9 to 16.5 million a year. Whether
+   and 26% fewer than in 2019 [@dot_airfare_t6]. Car trips are 9 to 16.5 million a year [@nhts_od; @fra_feis_2020_appj]. Whether
    drivers switch decides almost everything. The only Texas evidence is the
-   sponsor's own stated-preference survey (2,224 respondents), whose microdata
+   sponsor's own stated-preference survey (2,224 respondents) [@fra_feis_2020_appj], whose microdata
    are not public, so this study uses a prior instead.
 2. The case for the line rests on the sponsor's forecast. Taken at face value,
-   with its assumed $130-180 fares, a $30 billion line and no overrun, it gives a
+   with its assumed $130-180 fares [@fra_feis_2020_appj], a $30 billion line and no overrun [@fr_2020_tcrr_rule], it gives a
    benefit-cost ratio of {{G2_baselines.sponsor_face_value_30b.bcr.1|f2}} at 7%, passing in
    {{G2_baselines.sponsor_face_value_30b.P_V3_social|pct}} of draws, or
    {{G2_baselines.sponsor_face_value_30b_fare_2017_dollars.bcr.1|f2}} and
    {{G2_baselines.sponsor_face_value_30b_fare_2017_dollars.P_V3_social|pct}} if those fares are 2017
    dollars. The forecast also assigns more riders to diversion from air than the
-   2025 air market contains, and rail forecasts have historically come in about
-   40% short.
+   2025 air market contains [@fra_feis_2020_appj; @dot_airfare_t6], and rail forecasts have historically come in about
+   40% short [@flyvbjerg_2005].
 3. An even chance of passing the social test at 7% needs a travel market where
    median ridership is about {{G6_frontier.S1.thresholds.P_V3_7pct.6.riders_y10_median|f1}} million a year and an as-built cost of
    {{G6_frontier.S1.thresholds.P_V3_7pct.6.max_capex_b_for_half|b1}} or less (diversion model), or about {{G6_frontier.S2.thresholds.P_V3_7pct.6.riders_y10_median|f1}} million at
@@ -65,7 +65,7 @@ Five findings matter more than the headline:
 4. Putting the whole line on viaduct adds a median
    {{G6_elevated.premium_share_of_capex.1|pc0}} to capital cost. Traction power
    would earn generators about {{G6_energy.generator_revenue_y10_musd.1|m0}} a year at the 2024
-   wholesale price.
+   wholesale price [@potomac_2024_som].
 5. The dollar value of what riders gain is set by an assumption. The
    logit is calibrated so that an assumed share of travelers switches at an
    assumed reference fare, and that fare sets the dollar value of their
@@ -86,27 +86,27 @@ cannot settle either. This is a screening study, not a decision-grade appraisal.
 
 **Paying for it (sections 9 to 11).** Enough tax money exists; the case does
 not change. A statewide 2% tax on groceries (less SNAP purchases, which federal
-law keeps untaxed) and gasoline would raise about
+law keeps untaxed [@ecfr_7cfr272_1]) and gasoline would raise about
 {{G9_funding.yields_b.both_2pct_state|b1}} a year, and 30 years of it would match the
 construction gap in present value in
 {{G9_funding.S1_reference_fare_tax_backed_3_2.P_covers_both_2pct_state|pct}} (S1) of draws if the base grows 1-2% a
 year in real terms ({{G9_funding.S1_reference_fare_tax_backed_3_2.P_covers_both_2pct_state_no_growth|pct}} if it does not grow).
-But the constitution sends gasoline taxes to roads and schools, and a grocery
+But the constitution sends gasoline taxes to roads and schools [@tx_const_art8], and a grocery
 tax costs the poorest households many times what it costs the richest as a
-share of income. A payroll levy of about
+share of income [@txcpa_incidence_2025]. A payroll levy of about
 {{G9_funding.S1_reference_fare_tax_backed_3_2.payroll_rate_needed_pct.1|f2}}% in the Houston and DFW metros would close
-the median gap, on the precedent of Paris and Portland. A tax decides who pays; it
-does not raise benefits, and raising public money costs something, so the
+the median gap, on the precedent of Paris and Portland [@idfm_bp_2026; @trimet_taxinfo]. A tax decides who pays; it
+does not raise benefits, and raising public money costs something [@omb_a94_1992], so the
 ratio falls (S1 median {{G9_funding.S1_reference_fare_tax_backed_3_2.bcr.1|f2}} to
 {{G9_funding.S1_reference_fare_tax_backed_3_2.bcr_mcpf_1_25.1|f2}}). A $40 fare roughly doubles riders but means
 the public pays to run the trains too. First class helps the operating test;
 the income-qualified card costs it a little; neither touches the construction
-gap. Driving the round trip in a non-hybrid Camry costs about
-{{G9_driving.fuel.central|d0}} in gasoline, so the train cannot win families on price at any fare
+gap. Driving the round trip in a non-hybrid Camry [@fueleconomy_47090; @toyota_camry_2025] costs about
+{{G9_driving.fuel.central|d0}} in gasoline [@eia_weekly_tx], so the train cannot win families on price at any fare
 studied. Station sales, a co-brand card and fiber leases add about
 {{G9_fares.S1.extras_y10_m.total.1|m0}} a year, {{G9_fares.S1.extras_y10_m.card_and_fiber.1|m0}} of it from the card and the leases. Houston's energy companies have one strong
 structural reason to want the link (the energy jobs are in Houston and the
-software and data workers are in Dallas) and several weak ones, and
+software and data workers are in Dallas [@bls_qcew_2024_county; @bls_oews_2025]) and several weak ones, and
 no public commitment of money from any of them was found.
 
 ## 1. Question and tests
@@ -122,7 +122,7 @@ conditions it would become so. Three tests are defined before any results:
 - V2, financial: V1's net operating cash flow, plus station-area value capture,
   minus the present value of construction, is positive at the same rate.
 - V3, social: the benefit-cost ratio over 30 years of operation plus residual
-  value, at the USDOT real discount rate, exceeds 1.
+  value, at the USDOT real discount rate [@usdot_bca_2025_12], exceeds 1.
 
 The gates, acceptance criteria and their outcomes are in section 12. Two
 criteria (C4.2 and C6.4) were not met as written and are recorded there with
@@ -131,56 +131,56 @@ the reasons.
 ## 2. What is already known
 
 The project is documented in the FRA Final Environmental Impact Statement and
-Record of Decision (2020): about 240 miles; 129 miles of viaduct, 79 of
+Record of Decision (2020) [@fra_feis_2020_vol1; @fr_2020_tcrr_rule]: about 240 miles; 129 miles of viaduct, 79 of
 embankment and 27 of cut; no grade crossings; stations at Dallas (by I-30, south
 of downtown), Brazos Valley (Roans Prairie) and Houston (Northwest Mall, at US
-290 and I-610); an 80-minute simulated run time, 84 with schedule margin;
-N700-series Shinkansen technology. The Texas Supreme Court upheld the company's
-eminent-domain authority in *Miles v. Texas Central* (2022). About 500 of about
-2,000 parcels had been acquired by 2025. USDOT terminated the $63.9 million
+290 and I-610); an 80-minute simulated run time, 84 with schedule margin [@fra_feis_2020_vol1];
+N700-series Shinkansen technology [@fra_project_page; @fr_2020_tcrr_rule]. The Texas Supreme Court upheld the company's
+eminent-domain authority in *Miles v. Texas Central* (2022) [@miles_2022]. About 500 of about
+2,000 parcels had been acquired by 2025 [@kbtx_2025_08; @texastribune_2025_04_14]. USDOT terminated the $63.9 million
 Corridor ID grant to Amtrak on April 14, 2025, saying the capital cost "is now
-believed to be over $40 billion". In January 2025 the Japanese investors were
-bought out and the company renamed. As of September 2026 there is no financing,
-no track and no timeline.
+believed to be over $40 billion" [@fra_2025_grant_termination]. In January 2025 the Japanese investors were
+bought out and the company renamed [@texastribune_2025_04_14; @kprc_2026_09_19]. As of September 2026 there is no financing,
+no track and no timeline [@kprc_2026_09_19].
 
-Published cost estimates rose from $10 billion (early), $12 billion (2017),
-$16-19 billion in 2019 dollars for construction (FEIS), $30 billion all-in
-(2020), $33.4 billion (ENR, 2024), to over $40 billion (USDOT, 2025).
+Published cost estimates rose from $10 billion (early) [@reason_2025_04_17; @masstransit_2015_tc], $12 billion (2017) [@texastribune_2017_02_23],
+$16-19 billion in 2019 dollars for construction (FEIS) [@fra_feis_2020_vol2], $30 billion all-in
+(2020) [@fr_2020_tcrr_rule], $33.4 billion (ENR, 2024) [@enr_2024_texas], to over $40 billion (USDOT, 2025) [@fra_2025_grant_termination].
 
 The sponsor's ridership forecast (L.E.K. Consulting, paid by Texas Central;
 AECOM reviewed the method only) is 6.5 million riders in 2029 and 13.6 million
 in 2050, with 73% of 2029 riders drawn from cars, 14% from air and the rest
-induced or from growth. Its own sensitivity runs span only ±18%.
+induced or from growth [@fra_feis_2020_appj]. Its own sensitivity runs span only ±18% [@fra_feis_2020_appj].
 
 The international evidence on air-rail competition is that rail journey time
-dominates: rail takes 80-91% of the air-plus-rail market at 2 to 2.25 hours
-and about 60% at 3 to 3.5 hours. Evidence on diversion from cars is much
+dominates [@clewlow_2013]: rail takes 80-91% of the air-plus-rail market at 2 to 2.25 hours
+and about 60% at 3 to 3.5 hours [@borjesson_2012; @txdot_hsr_france]. Evidence on diversion from cars is much
 thinner. On Madrid-Seville about 25% of AVE riders came from cars, on
-Paris-Lyon about 15%. The sponsor's 73% of riders from cars is not comparable
+Paris-Lyon about 15% [@worldbank_2010]. The sponsor's 73% of riders from cars is not comparable
 to those: those corridors had large rail and air markets to draw from, and
-Dallas-Houston has no rail and a small air market. As a share of the car
-market, the sponsor's diversion is about 22%, near Madrid-Seville's roughly 20%.
+Dallas-Houston has no rail and a small air market [@fra_feis_2020_appj]. As a share of the car
+market, the sponsor's diversion is about 22%, near Madrid-Seville's roughly 20% [@fra_feis_2020_appj; @worldbank_2010].
 
 De Rus and Nash put the first-year demand that makes a 500 km line socially
 viable at 6 million or more passengers in the best cases and 9 million with high
-costs, at construction costs of €12-40 million per km and 3-5% discount rates.
+costs, at construction costs of €12-40 million per km and 3-5% discount rates [@derus_nash_2007].
 Texas sits at about $44 million per km on the FEIS figure and about $104 million
-per km on USDOT's.
+per km on USDOT's [@fra_feis_2020_vol2; @fra_2025_grant_termination].
 
 Flyvbjerg, Holm and Buhl report rail cost overruns averaging 44.7% (SD 38.4,
-n = 58). For ridership (2005) they report actual traffic 39.5% below forecast on
+n = 58) [@flyvbjerg_2002]. For ridership (2005) they report actual traffic 39.5% below forecast on
 average across all 27 rail projects (SD 52.4), or 51.4% below (SD 28.1) for the
-25 left after excluding two German outliers. Of those 25, 84% were more than
-20% short; of all 27, 21 (78%) were. Brightline Florida, the only modern private intercity line in
-the US, carried 2.05, 2.76 and 3.12 million riders in 2023-2025, about 40-60%
-of its forecasts. Its parent companies filed for Chapter 11 on September 24,
-2026.
+25 left after excluding two German outliers [@flyvbjerg_2005]. Of those 25, 84% were more than
+20% short; of all 27, 21 (78%) were [@flyvbjerg_2005]. Brightline Florida, the only modern private intercity line in
+the US, carried 2.05, 2.76 and 3.12 million riders in 2023-2025 [@brightline_2024_12; @brightline_2025_12], about 40-60%
+of its forecasts [@louis_berger_2018]. Its parent companies filed for Chapter 11 on September 24,
+2026 [@masstransit_2026_09_29].
 
 **Research gap.** No independent, probabilistic and reproducible model of the
 corridor exists. The only full published benefit-cost analysis is a student
-practicum (ratio 0.70). The sponsor's $36 billion economic-impact claim was
-never released. None of the published work separates operating, financial and
-social viability, applies USDOT's 2025 guidance (7%, no carbon value), or says
+practicum (ratio 0.70) [@ut_austin_2024]. The sponsor's $36 billion economic-impact claim was
+never released [@insight_research_2015; @houston_press_insight]. None of the published work separates operating, financial and
+social viability, applies USDOT's 2025 guidance (7%, no carbon value [@usdot_bca_2025_05; @usdot_bca_2025_12]), or says
 what ridership and cost combinations would be needed.
 
 ## 3. Data
@@ -190,15 +190,15 @@ SHA-256, size, terms) and can be re-fetched by script.
 
 | Dataset | Use | Notes |
 |---|---|---|
-| DOT Consumer Airfare Report, Tables 1, 1a, 6 (1996 Q1-2026 Q1) | Air O&D passengers and fares | Both directions summed; Table 1 and 6 agree on all 574 rows; sample moved from 10% to 40% in 2025 Q3 |
-| BTS T-100 domestic segment (2010-2026) | Flights, seats, connecting share | Local O&D is 28-31% of on-board passengers |
-| TxDOT AADT annuals (2006-2025), 891 stations | Plausibility bound on car trips | Not redistributed under TxDOT terms |
-| Census PEP Vintage 2025 | MSA populations | |
-| FHWA NextGen NHTS OD (2020-2022) | Car person trips by MSA pair | Air counts unreliable (3.2 times DOT) and not used |
-| FRA FEIS and ROD, L.E.K. App. J | Project design, sponsor forecast | |
-| 14 published air-rail share observations, 9 pairs | Air diversion curve | |
+| DOT Consumer Airfare Report, Tables 1, 1a, 6 (1996 Q1-2026 Q1) [@dot_airfare_t1; @dot_airfare_t1a; @dot_airfare_t6] | Air O&D passengers and fares | Both directions summed; Table 1 and 6 agree on all 574 rows; sample moved from 10% to 40% in 2025 Q3 [@bts_od40; @dot_airfare_report_2026q1] |
+| BTS T-100 domestic segment (2010-2026) [@bts_t100] | Flights, seats, connecting share | Local O&D is 28-31% of on-board passengers |
+| TxDOT AADT annuals (2006-2025), 891 stations [@txdot_aadt] | Plausibility bound on car trips | Not redistributed under TxDOT terms |
+| Census PEP Vintage 2025 [@census_pep_cbsa_2025] | MSA populations | |
+| FHWA NextGen NHTS OD (2020-2022) [@nhts_od] | Car person trips by MSA pair | Air counts unreliable (3.2 times DOT) and not used |
+| FRA FEIS and ROD, L.E.K. App. J [@fra_feis_2020_vol1; @fra_feis_2020_vol2; @fr_2020_tcrr_rule; @fra_feis_2020_appj] | Project design, sponsor forecast | |
+| 14 published air-rail share observations, 9 pairs [@eca_2018; @alg_2024; @borjesson_2012; @txdot_hsr_france; @jrcentral_ir_2025; @jrcentral_about; @txdot_hsr_japan] | Air diversion curve | |
 | Cost benchmarks, 164 rows | Capital, O&M, rolling stock, energy, finance | Each with quote and price year |
-| USDOT BCA guidance Dec 2025, FHWA, TxDOT, AAA, EIA, eGRID, FRED | Unit values | |
+| USDOT BCA guidance Dec 2025, FHWA, TxDOT, AAA, EIA, eGRID, FRED [@usdot_bca_2025_12; @fhwa_fi20_2024; @fhwa_vm2_2024; @txdot_crash_rates_2024; @aaa_ydc_2026_brochure; @eia_co2_coeff; @epa_egrid2023; @fred_dfii30] | Unit values | |
 
 ## 4. Baselines
 
@@ -213,7 +213,7 @@ Air diversion only. If the train took every air traveler it could and no
 drivers, ridership in year ten is a median {{G2_baselines.air_diversion_only.riders_y10.1|f2}}
 million and the benefit-cost ratio {{G2_baselines.air_diversion_only.bcr.1|f2}}.
 
-Sponsor forecast at face value, $30 billion, no overrun. Ridership in year ten
+Sponsor forecast at face value, $30 billion [@fr_2020_tcrr_rule], no overrun. Ridership in year ten
 is {{G2_baselines.sponsor_face_value_30b.riders_y10.1|f1}} million, the operating ratio
 {{G2_baselines.sponsor_face_value_30b.op_ratio_y10.1|f2}}, the financial NPV
 {{G2_baselines.sponsor_face_value_30b.npv_fin_b.1|b1}} and the benefit-cost ratio
@@ -222,9 +222,9 @@ is {{G2_baselines.sponsor_face_value_30b.riders_y10.1|f1}} million, the operatin
 passing the social test at 7% in {{G2_baselines.sponsor_face_value_30b.P_V3_social|pct}} of draws
 and the financial test in {{G2_baselines.sponsor_face_value_30b.P_V2_financial|pct}}. The fare is the
 sponsor's assumed $130-180 (FEIS App. J: "with the average fare for
-Dallas-Houston being $130 to $180. These fares were assumed by L.E.K."). Its
+Dallas-Houston being $130 to $180. These fares were assumed by L.E.K.") [@fra_feis_2020_appj]. Its
 price year is not stated; read as 2017 dollars (times 1.28 to 2024 dollars on
-the CPI-U) the ratio is {{G2_baselines.sponsor_face_value_30b_fare_2017_dollars.bcr.1|f2}}, passing in
+the CPI-U [@bls_cpi_u]) the ratio is {{G2_baselines.sponsor_face_value_30b_fare_2017_dollars.bcr.1|f2}}, passing in
 {{G2_baselines.sponsor_face_value_30b_fare_2017_dollars.P_V3_social|pct}} of draws and the financial
 test in {{G2_baselines.sponsor_face_value_30b_fare_2017_dollars.P_V2_financial|pct}}. The sponsor's own
 case is therefore close to the social break-even; it is the ridership and cost
@@ -237,44 +237,44 @@ The full equations are in the mathematical appendix. In outline:
 **Timeline.** Construction begins 3-6 years after 2025 and lasts 6-10 years,
 so the first year of service falls between {{main.S1_rate_7.opening_year.0|int}} and
 {{main.S1_rate_7.opening_year.2|int}} (90% interval). Ridership ramps up over the
-first three years (50, 75, 90%).
+first three years (50, 75, 90%) [@fra_feis_2020_appj].
 
-**Markets.** Air O&D is observed (2025, read from the processed DOT data). Car
+**Markets.** Air O&D is observed (2025, read from the processed DOT data [@dot_airfare_t6]). Car
 person trips are estimated, lognormal with 90% of mass between 9.0 and 16.5
-million a year, anchored on the two independent estimates. Both grow at a real
-1.5% a year (SD 0.5 points), below the sponsor's 2.2-2.5%.
+million a year, anchored on the two independent estimates [@nhts_od; @fra_feis_2020_appj]. Both grow at a real
+1.5% a year (SD 0.5 points), below the sponsor's 2.2-2.5% [@fra_feis_2020_appj].
 
 **Demand structure S1, diversion.** The air share is a draw from the posterior
 predictive of a conjugate Bayesian regression of logit rail share on rail
 journey time, at 1.4 hours plus up to 45 minutes for the Houston station's
-location. The observed shares are rail's share of the air-plus-rail market
+location [@fra_feis_2020_vol1]. The observed shares are rail's share of the air-plus-rail market
 after the line opened, which includes riders who never flew; using them as the
 fraction of air travelers who switch is an assumption that favors the railway.
 The car share is a Beta(3, 17) prior, mean 0.15, 90% interval about 0.05-0.29;
-it does not depend on rail travel time. Induced trips are 8-30% of riders.
+it does not depend on rail travel time. Induced trips are 8-30% of riders [@txdot_hsr_taiwan; @worldbank_2010; @borjesson_2012; @fra_feis_2020_appj].
 
 **Demand structure S2, reference class.** The sponsor's forecast path times a
 ratio of actual to forecast ridership drawn from a lognormal with the
 full-sample moments of Flyvbjerg, Holm and Buhl (mean 0.605, SD 0.524, 27
-projects). The 25-project version (mean 0.486, SD 0.281) is run as a
+projects) [@flyvbjerg_2005]. The 25-project version (mean 0.486, SD 0.281) is run as a
 sensitivity. The lognormal matches the mean and SD and puts 77% of mass below
-0.8; in the record, 21 of 27 projects (78%) were more than 20% short, so the
-two agree. The study measured traffic in the first year of operation; applying
+0.8; in the record, 21 of 27 projects (78%) were more than 20% short [@flyvbjerg_2005], so the
+two agree. The study measured traffic in the first year of operation [@flyvbjerg_2005]; applying
 one ratio to the whole forecast path assumes the shortfall never closes.
 Section 8 reports the forecast at face value and a case where half the
 shortfall closes by year ten. The
 path follows the forecast to 2050 and grows with the travel market after. The
-sponsor's 2029 source split (73% car, 14% air, 13% induced or growth) is held
+sponsor's 2029 source split (73% car, 14% air, 13% induced or growth) [@fra_feis_2020_appj] is held
 for all years, with air capped at 97% of the air market and the excess moved
 to car; car diversion is capped at 97% too, which binds in about 5% of draws
 by year ten and loses that excess demand. S2 is calibrated at the sponsor's
-assumed fare, $130-180, which is also the fare charged.
+assumed fare, $130-180 [@fra_feis_2020_appj], which is also the fare charged.
 
 **Fares.** Each origin segment is a binary logit between the train and its old
 mode, with one cost coefficient across segments, calibrated so that the
 aggregate own-fare elasticity at the reference fare ($125 in S1, the sponsor's
 fare in S2) equals a draw from
-Normal(-0.9, 0.42) truncated to [-2, -0.2]. Consumer surplus is the logit
+Normal(-0.9, 0.42) truncated to [-2, -0.2] [@wardman_shires_2003]. Consumer surplus is the logit
 log-sum. Induced trips are a fixed multiple of diverted trips at every fare,
 so total surplus scales by the same multiple and the derivative of surplus
 with respect to fare equals minus total ridership (tested). Because the
@@ -284,38 +284,38 @@ not raise benefits proportionally. This restriction matters most in the
 frontier grid.
 
 **Costs.** Capital is a uniform draw between $28 and $42 billion, times one
-plus an overrun drawn from Normal(0.447, 0.384) truncated to [-0.2, 2.5] (mean
+plus an overrun drawn from Normal(0.447, 0.384) [@flyvbjerg_2002] truncated to [-0.2, 2.5] (mean
 about 0.486 after truncation). The anchors have different scopes: the $30
 billion record-of-decision figure includes financing, contingency and
-escalation; USDOT stated no basis; the FEIS construction estimate is $28.3
-billion in 2024 dollars on the FHWA highway construction cost index. The range
+escalation [@fr_2020_tcrr_rule]; USDOT stated no basis [@fra_2025_grant_termination]; the FEIS construction estimate is $28.3
+billion in 2024 dollars on the FHWA highway construction cost index [@fra_feis_2020_vol2; @fhwa_nhcci]. The range
 is a judgment, and the overrun may partly repeat contingency inside it, so a
 no-overrun run is reported. Operating cost has three parts: infrastructure
 maintenance per route-mile ($0.15-0.5 million), train cost per train-mile
 ($25-65) and cost per passenger. The year-ten total is a median
 {{main.S1_rate_7.om_per_route_mile_y10_m.1|f2}} million per route-mile, between California's
-projection for a lighter service and Brightline's reported spending, up to
-about twice that. The first 15 trainsets are in the capital cost; more are
+projection for a lighter service and Brightline's reported spending [@chsra_2026_draft_bp; @wusf_2026_01_27], up to
+about twice that. The first 15 trainsets are in the capital cost [@fra_feis_2020_vol1]; more are
 bought when service needs them and each is replaced after 30 years. Service is
-at least 24-36 trains a day each way, more if the load factor would pass 70%.
+at least 24-36 trains a day each way [@fra_feis_2020_vol1], more if the load factor would pass 70%.
 
 **Finance.** Real cost of capital 4-8%. The floor is the 30-year TIPS yield
-(3.18% on November 30, 2026); the ceiling reflects Brightline's distressed
-borrowing. Value capture is $0-2 billion in present value at opening.
+(3.18% on November 30, 2026 [@fred_dfii30]); the ceiling reflects Brightline's distressed
+borrowing [@brightline_os_2024; @bondbuyer_2024; @trains_2025]. Value capture is $0-2 billion in present value at opening.
 
 **Social benefit-cost.** Benefits are consumer surplus, fares, avoided car
 crashes (about $0.18 per vehicle-mile from Texas rural Interstate rates and
-USDOT crash values; drivers may already weigh part of their own risk, so this
+USDOT crash values [@fhwa_fi20_2024; @fhwa_vm2_2024; @txdot_crash_rates_2024; @txdot_crash_severity_2024; @usdot_bca_2025_12]; drivers may already weigh part of their own risk, so this
 may overlap the surplus), residual value of civil works (75-year life, on the
-civil share of the construction share of capital) and, in a sensitivity, a 20%
+civil share of the construction share of capital [@fra_feis_2020_vol2]) and, in a sensitivity, a 20%
 wider-economic-benefit uplift. Costs are construction, operation and rolling
 stock. The ratio follows USDOT's December 2025 convention: operating and
 rolling-stock costs are netted from benefits in the numerator and capital is
-the denominator; the pass/fail test (net present value above zero) is the same
+the denominator [@usdot_bca_2025_12]; the pass/fail test (net present value above zero) is the same
 under either convention. The capital charged is the all-in figure, which may
 include financing and property taxes that are not resource costs; a run that
 charges only 75% of it is reported. Carbon is reported in tonnes but not
-monetized, following the December 2025 guidance.
+monetized, following the December 2025 guidance [@usdot_bca_2025_12].
 
 **Which way the judgment calls lean.** Toward the railway: the logit
 valuation of user benefits (larger than a USDOT value-of-time calculation at
@@ -323,7 +323,7 @@ the median, see section 6), treating air-plus-rail share as air diversion, resid
 value, value capture, and no cost for the station access penalty beyond travel
 time. The full-sample reference class cuts both ways: it raises ridership on
 average but widens the spread. Against it: market growth below the sponsor's,
-a car-diversion prior centered at 15%, below the roughly 20-22% anchors, and a
+a car-diversion prior centered at 15%, below the roughly 20-22% anchors [@worldbank_2010; @fra_feis_2020_appj], and a
 forecast shortfall that never closes. Left out entirely, in both directions:
 airlines' lost profit (against the railway), road congestion relief for the
 drivers who remain (for it) and changes in fuel-tax receipts. Inputs are sampled independently; no correlation between, say,
@@ -344,7 +344,7 @@ predictive interval covered every observation of
 pairs) is met. The test is weak: a curve that ignores travel time also covers
 {{G5_air_curve.loo_flat_pairs_all_covered|pc0}} of pairs. Repeated observations of one
 pair are treated as independent in the fit. Dallas-Houston at 1.4 hours is
-outside the observed range (1.9-3.5 hours). Because the whole air market is
+outside the observed range (1.9-3.5 hours) [@txdot_hsr_france]. Because the whole air market is
 small, these weaknesses barely move the results.
 
 **Brightline Florida.** {{G5_brightline.summary|raw}}
@@ -353,7 +353,7 @@ small, these weaknesses barely move the results.
 {{G5_vtts_check.logit_cs_per_rider.1|d0}} per rider. A rough calculation with USDOT's
 average values of time ($28.20 an hour for long-distance personal travel;
 $53.50 and $86.00 for personal and business travel on rail competitive with
-air), AAA's 2026 operating cost of 29.04 cents a mile and the rule of a half
+air [@usdot_bca_2025_12]), AAA's 2026 operating cost of 29.04 cents a mile [@aaa_ydc_2026_brochure] and the rule of a half
 gives {{G5_vtts_check.gc_rule_of_half_per_rider.1|d0}}. The two do not value the same
 people: the logit includes the unobserved preferences that make some drivers
 switch, while the calculation applies average values to average trips and
@@ -429,7 +429,7 @@ cost with at least an even chance:
 Cells near 50% are subject to simulation noise of about one point.
 
 **All-viaduct (C6.2).** With viaduct at 1.4-3.0 times embankment cost per mile
-(World Bank 2014, China) and the line itself 45-65% of capital (assumed), moving
+(World Bank 2014, China [@worldbank_2014]) and the line itself 45-65% of capital (assumed), moving
 from 55% to 100% viaduct adds {{G6_elevated.premium_share_of_capex.1|pc0}}
 ({{G6_elevated.premium_share_of_capex.0|pc0}}-{{G6_elevated.premium_share_of_capex.2|pc0}}) to
 capital cost, about {{G6_elevated.premium_b_at_40b.1|b1}} on a $40 billion line. Land,
@@ -470,7 +470,7 @@ position, which someone must finance, reaches
 operating costs 25% higher, P(V1) falls from
 {{G7_robustness.S1_operating.P_V1_base|pc0}} to {{G7_robustness.S1_operating.P_V1_om_x1_25|pc0}} (S1); with
 50% higher, to {{G7_robustness.S1_operating.P_V1_om_x1_50|pc0}}. The operating cost ranges were
-set to bracket California's and Brightline's figures, so this is the most
+set to bracket California's and Brightline's figures [@chsra_2026_draft_bp; @wusf_2026_01_27], so this is the most
 fragile of the three tests.
 
 **Fares (C6.3).** The single fare that maximizes the share of draws passing V1
@@ -488,7 +488,7 @@ loans against private activity bonds, and value capture. What was done is
 narrower: three costs of capital applied to the same cash flows, plus value
 capture, giving the share of construction the line's own cash can carry. No
 debt schedule, coverage ratio or tax treatment was modeled. At the real
-Treasury rate of 3.2% (a RRIF-style loan), P(V2) is
+Treasury rate of 3.2% (a RRIF-style loan) [@fred_dfii30; @fr_2024_rrif], P(V2) is
 {{G6_financing.S1.treasury_real_3_2pct.P_V2|pct}} (S1) and
 {{G6_financing.S2.treasury_real_3_2pct.P_V2|pct}} (S2). With capital at no cost at all, it
 is {{G6_financing.S1.zero_cost_capital.P_V2|pct}} and {{G6_financing.S2.zero_cost_capital.P_V2|pct}}.
@@ -499,20 +499,20 @@ the loss.
 
 **Energy (C6.5).** Traction electricity is a median {{G6_energy.gwh_y10.1|f0}}
 GWh a year, worth {{G6_energy.generator_revenue_y10_musd.1|m0}} at the 2024 ERCOT wholesale price
-of $34 per MWh (the retail industrial price also pays for wires and is not
+of $34 per MWh [@potomac_2024_som] (the retail industrial price also pays for wires and is not
 what generators receive). Net
 CO2 avoided is a median {{G6_energy.co2_kt_y10_net_avoided_upper_bound.1|f0}} thousand
 tonnes a year on the generous assumption that every diverted air passenger
 removes a seat (90% interval {{G6_energy.co2_kt_y10_net_avoided_upper_bound.0|f0}} to
 {{G6_energy.co2_kt_y10_net_avoided_upper_bound.2|f0}}), after {{G6_energy.co2_kt_y10_rail_electricity.1|f0}} thousand tonnes for the
-train's electricity at the ERCOT average emission rate. Construction emissions
+train's electricity at the ERCOT average emission rate [@epa_egrid2023]. Construction emissions
 are not counted. Generators have little
 to gain from electricity sales; any interest would be in construction or
 station development, which this study does not value.
 
 **Texas Triangle screen (C6.6).** Each pair as a stand-alone line, with
 highway-distance route lengths, the same cost per mile and fare per mile, NHTS
-2022 car trips over 50 miles and 2025 air O&D. Median benefit-cost ratios at
+2022 car trips over 50 miles and 2025 air O&D [@nhts_od; @dot_airfare_t6]. Median benefit-cost ratios at
 7%: Dallas-Houston {{G6_triangle.Dallas-Houston.bcr.1|f2}}, Dallas-Austin
 {{G6_triangle.Dallas-Austin.bcr.1|f2}}, Dallas-San Antonio
 {{G6_triangle.Dallas-San Antonio.bcr.1|f2}}, Houston-Austin
@@ -834,12 +834,12 @@ Limitations:
 - Airlines' lost profit, congestion relief for remaining drivers and
   government tax receipts are not in the social test.
 - Capital cost is anchored on top-down totals with different scopes, not a
-  line-item estimate. The civil works share is from the 2019 FEIS.
-- Operating cost is built from foreign and Californian benchmarks. It decides
+  line-item estimate. The civil works share is from the 2019 FEIS [@fra_feis_2020_vol2].
+- Operating cost is built from foreign and Californian benchmarks [@worldbank_2019; @campos_2007_review; @campos_2007_cost; @chsra_2026_draft_bp]. It decides
   the operating test.
 - The logit valuation of user benefits and a USDOT value-of-time diagnostic
   disagree about sixfold at the median.
-- The sponsor's fares are taken from its consultant without a price year, and
+- The sponsor's fares are taken from its consultant without a price year [@fra_feis_2020_appj], and
   the social verdict on the sponsor's own case turns on it.
 - Capital is charged all-in; financing and transfers inside it are not removed.
 - Brightline's frequency and capacity are not modeled in the Florida check, so
@@ -850,15 +850,15 @@ Limitations:
   growth) are not modeled.
 - Wider economic benefits are a fixed-share sensitivity, not a model.
 - Section 9's fare tiers rest on transferred evidence: business shares from
-  the sponsor's survey, elasticity ratios from UK rail and air, first-class
-  take-up from Brightline, and an assumed nesting of the two cabins. Ridership
+  the sponsor's survey [@fra_feis_2020_appj], elasticity ratios from UK rail and air [@wardman_shires_2003; @trl593; @gillen_finance_canada], first-class
+  take-up from Brightline [@brightline_2025_04; @brightline_2025_05; @brightline_2025_06; @brightline_2025_07; @brightline_2025_08; @brightline_2025_09; @brightline_2025_10; @brightline_2025_11; @brightline_2025_12], and an assumed nesting of the two cabins. Ridership
   is by city pair, not by station, and the Dallas station's last mile is not
   priced.
 - Tax yields are static (no change in what people buy) and use statewide
   bases scaled by population for the corridor counties. The legal readings
-  are the Comptroller's and the constitution's text, not counsel's.
+  are the Comptroller's and the constitution's text [@txcpa_incidence_2025; @tx_const_art8], not counsel's.
 - Section 11's panel is role-play by a language model from one fact sheet.
-- The 2025 air figure straddles a change in the DOT sample from 10% to 40%.
+- The 2025 air figure straddles a change in the DOT sample from 10% to 40% [@bts_od40].
 
 Reproducibility: `scripts/run_all.py` regenerates `results/results.json` from
 the processed data in about five minutes; `scripts/render.py` fills the numbers in
@@ -878,8 +878,8 @@ BLS wage table is rebuilt by `scripts/fetch_g9_qcew.py`. Python 3.11+, numpy, sc
 
 {{@param_table}}
 
-### Sources
+### References
 
-The full source list, with verbatim quotes, is in `notes/g0_literature.md`,
-`notes/g1_costs.md`, `notes/g1_data.md`, `notes/g3_params.md` and
-`notes/g5_brightline.md`.
+{{@references}}
+
+Verbatim quotes for each source are in the notes/ folder of the reproduction package.

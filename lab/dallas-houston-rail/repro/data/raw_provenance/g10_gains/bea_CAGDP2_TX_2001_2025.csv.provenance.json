@@ -1,0 +1,7 @@
+{
+  "url": "https://apps.bea.gov/regional/zip/CAGDP2.zip",
+  "retrieved_utc": "2026-12-03T20:38:04+00:00",
+  "sha256": "f10a42aa8eec18b7b30f285d776a170240c58c00a4ea5cfe177baea0b08bb2a4",
+  "bytes": 2139112,
+  "note": "BEA CAGDP2 county GDP by industry, Texas file extracted from zip"
+}

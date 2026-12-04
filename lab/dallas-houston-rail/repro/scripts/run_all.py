@@ -60,7 +60,27 @@ def main():
     res["G9_driving"] = g9.driving()
     res["G9_parameters"] = [dict(name=p.name, cls=p.cls, distribution=p.summary(), unit=p.unit, source=p.source,
                                  note=p.note) for p in TIER_PARAMS + g9.EXTRA_PARAMS]
+    from hsr import g10
+    res["G10_funding"] = g10.funding_by_mechanism()
+    if hasattr(g10, "ledger"):          # the energy ledger is still being built
+        res["G10_ledger"] = g10.ledger()
     import subprocess
+    import shutil
+    import tempfile
+    # C10.5: the browser engine against this model (fixed-input parity only; the
+    # Monte Carlo comparison needs the results.json being written now and is in
+    # tests/test_parity.py).
+    if shutil.which("node"):
+        with tempfile.TemporaryDirectory() as td:
+            ref, summ = Path(td) / "ref.json", Path(td) / "sum.json"
+            subprocess.run([sys.executable, "-I", str(ROOT / "scripts" / "export_model_spec.py")], check=True, cwd=ROOT)
+            subprocess.run([sys.executable, "-I", str(ROOT / "scripts" / "parity_ref.py"), str(ref)], check=True, cwd=ROOT,
+                           capture_output=True)
+            p = subprocess.run(["node", str(ROOT / "scripts" / "parity.mjs"), str(ref), "--no-mc", f"--summary={summ}"],
+                               cwd=ROOT, capture_output=True, text=True)
+            res["G10_parity"] = json.loads(summ.read_text())
+            if p.returncode != 0:
+                raise SystemExit("browser engine parity failed:\n" + p.stdout[-2000:])
     col = subprocess.run([sys.executable, "-m", "pytest", "--collect-only", "-q", str(ROOT / "tests")],
                          capture_output=True, text=True, cwd=ROOT)
     res["meta"]["n_tests"] = sum(1 for line in col.stdout.splitlines() if "::" in line)

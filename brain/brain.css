@@ -84,7 +84,7 @@ html[data-room="photographs"] { --ground: #070707; }
 html[data-room="machines"]    { --ground: #14161b; }
 html[data-room="familiars"]   { --ground: #eeede9; }
 html[data-room="obsession"]   { --ground: #e7e5e0; }
-html[data-room="lab"]         { --ground: #eeede9; }
+html[data-room="opinions"]    { --ground: #eeede9; }
 html[data-room="nowhere"]     { --ground: #000000; }
 
 body { background: var(--ground, #eeede9); }
@@ -1073,7 +1073,7 @@ html.fig-named .fig__key, html.fig-grown .fig__key { opacity: 1; }
 .zine__log span { font-weight: 500; }
 .zine__log em { opacity: 0.6; }
 
-/* 11. The lab (was Opinions; the class names kept the old prefix) ====== */
+/* 11. Opinions =========================================================== */
 
 .op {
   max-width: 68rem;
@@ -1198,7 +1198,7 @@ html.fig-named .fig__key, html.fig-grown .fig__key { opacity: 1; }
 
 /* The index and the pieces ---------------------------------------------- */
 
-/* The lab room is an index only; each study is its own page under /lab/. */
+/* #/opinions shows the index; #/opinions/<no> shows one piece. */
 .op__index[hidden], .op__piece[hidden] { display: none; }
 
 .op__list { list-style: none; margin: 0; padding: 0; max-width: 44rem; }
@@ -1242,6 +1242,320 @@ html.fig-named .fig__key, html.fig-grown .fig__key { opacity: 1; }
 .op__back:hover, .op__back:focus-visible { opacity: 1; }
 .op__back--foot { margin: clamp(2.4rem, 6vw, 3.6rem) 0 0; }
 .op__perma { margin-left: 1.4rem; }
+
+/* The exhibit ------------------------------------------------------------ */
+
+.exh {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  padding-top: 1.6rem;
+  border-top: 3px double rgba(20, 20, 20, 0.4);
+}
+
+.exh__bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.4rem;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 1.4rem;
+}
+
+.exh__q {
+  margin: 0;
+  font-family: var(--f-ui);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.exh__filters { display: flex; gap: 0.4rem; }
+
+.exh__f {
+  appearance: none;
+  background: none;
+  border: 1px solid rgba(20, 20, 20, 0.28);
+  padding: 0.34rem 0.7rem;
+  font-family: var(--f-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.01em;
+  color: inherit;
+  cursor: pointer;
+  transition: background 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+.exh__f.is-on {
+  background: #141414;
+  border-color: #141414;
+  color: #eeede9;
+}
+
+.exh__pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: clamp(1.2rem, 3vw, 2.4rem);
+}
+
+.exh__one { margin: 0; }
+
+.exh__one figcaption {
+  margin-bottom: 0.7rem;
+  font-family: var(--f-ui);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  opacity: 0.7;
+}
+
+.exh__tag {
+  display: inline-block;
+  margin-right: 0.45rem;
+  padding: 0.16rem 0.44rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+.exh__tag--bad  { background: rgba(20, 20, 20, 0.12); }
+.exh__tag--good { background: var(--plot); color: #ffffff; }
+
+.exh__plot { position: relative; }
+.exh__plot svg { display: block; width: 100%; height: auto; }
+
+.bar {
+  fill: var(--plot);
+  opacity: 0.82;
+  transition: opacity 0.18s linear;
+}
+.bar.is-hot { opacity: 1; }
+
+.plot__axis   { stroke: rgba(20, 20, 20, 0.35); stroke-width: 1; }
+.plot__grid   { stroke: rgba(20, 20, 20, 0.11); stroke-width: 1; }
+.plot__tick   { fill: rgba(20, 20, 20, 0.6); font-family: var(--f-mono); font-size: 9px; }
+.plot__vlabel { fill: #141414; font-family: var(--f-mono); font-size: 9.5px; font-weight: 500; }
+.plot__hit    { fill: transparent; }
+
+.tip {
+  position: absolute;
+  z-index: 5;
+  transform: translate(-50%, -115%);
+  padding: 0.35rem 0.55rem;
+  background: #141414;
+  color: #eeede9;
+  font-family: var(--f-mono);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.14s linear;
+}
+.tip.is-on { opacity: 1; }
+.tip b { display: block; font-weight: 500; opacity: 0.6; }
+
+/* Act headings, so the concession and the claim are visibly separate. */
+.exh__act {
+  margin: 0 0 1rem;
+  font-family: var(--f-ui);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  opacity: 0.8;
+}
+.exh__act--two {
+  margin-top: clamp(2.2rem, 5vw, 3.4rem);
+  padding-top: 1.2rem;
+  border-top: 1px solid rgba(20, 20, 20, 0.22);
+  opacity: 0.9;
+}
+
+.exh__ask {
+  margin: -0.5rem 0 1.2rem;
+  font-family: var(--f-display);
+  font-size: 1.05rem;
+  font-style: italic;
+}
+
+/* The bar currently being taken apart. */
+.bar.is-picked { opacity: 1; stroke: #141414; stroke-width: 1.5px; }
+
+.plot__hit { cursor: pointer; }
+
+/* ---- the derivation ---------------------------------------------------- */
+
+.deriv[hidden] { display: none; }
+.deriv {
+  margin-top: 1.2rem;
+  padding: clamp(1rem, 3vw, 1.6rem);
+  border: 1px solid rgba(20, 20, 20, 0.28);
+  background: rgba(246, 245, 242, 0.5);
+}
+
+.deriv__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.2rem;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.deriv__eyebrow {
+  margin: 0 0 0.2rem;
+  font-family: var(--f-ui);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  opacity: 0.82;
+}
+
+.deriv__title {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 300;
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  line-height: 1.1;
+}
+
+.deriv__ctl { display: flex; gap: 0.5rem; }
+.deriv__ctl button {
+  appearance: none;
+  background: none;
+  border: 1px solid rgba(20, 20, 20, 0.28);
+  padding: 0.3rem 0.66rem;
+  font-family: var(--f-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.01em;
+  color: inherit;
+  cursor: pointer;
+  transition: background 0.3s var(--ease), color 0.3s var(--ease);
+}
+.deriv__ctl button:hover,
+.deriv__ctl button:focus-visible { background: #141414; color: #eeede9; }
+
+.deriv__plot svg { display: block; width: 100%; height: auto; }
+
+.wf {
+  fill: var(--plot);
+  opacity: 0.85;
+  transition: opacity 0.2s linear;
+}
+.wf--down  { fill: #141414; opacity: 0.45; }
+.wf--total { fill: var(--plot); opacity: 1; }
+
+.wf__val {
+  fill: #141414;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  font-weight: 500;
+  transition: opacity 0.25s var(--ease);
+}
+.wf__val--total { font-size: 12px; }
+
+.wf__name {
+  fill: rgba(20, 20, 20, 0.72);
+  font-family: var(--f-ui);
+  font-size: 8.5px;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  transition: opacity 0.25s var(--ease);
+}
+
+.wf__link {
+  stroke: rgba(20, 20, 20, 0.38);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+  transition: opacity 0.25s var(--ease);
+}
+
+/* The arithmetic in writing, which is what survives reduced motion, a
+   screen reader, and a printout. */
+.deriv__steps {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.12rem 1.1rem;
+  margin: 1.3rem 0 0;
+  font-size: 0.82rem;
+}
+.deriv__steps dt {
+  font-family: var(--f-ui);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  opacity: 0.6;
+  padding-top: 0.2rem;
+}
+.deriv__steps dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.9rem;
+  align-items: baseline;
+  margin: 0 0 0.3rem;
+}
+.deriv__steps dt.is-total,
+.deriv__steps dd.is-total {
+  margin-top: 0.4rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(20, 20, 20, 0.22);
+  opacity: 1;
+}
+.deriv__v {
+  font-family: var(--f-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  min-width: 4.5rem;
+}
+.deriv__run {
+  font-family: var(--f-mono);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.6;
+  min-width: 7rem;
+}
+.deriv__why { font-style: italic; opacity: 0.72; }
+
+.deriv__note {
+  margin: 1.2rem 0 0;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(20, 20, 20, 0.18);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  opacity: 0.78;
+}
+
+.exh__table {
+  margin-top: 1.6rem;
+  font-size: 0.8rem;
+}
+.exh__table summary {
+  cursor: pointer;
+  font-family: var(--f-ui);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  opacity: 0.7;
+}
+.exh__table table {
+  margin-top: 0.9rem;
+  border-collapse: collapse;
+  font-family: var(--f-mono);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+.exh__table th, .exh__table td {
+  padding: 0.24rem 0.9rem 0.24rem 0;
+  text-align: left;
+  border-bottom: 1px solid rgba(20, 20, 20, 0.14);
+}
+.exh__table th { font-weight: 500; opacity: 0.6; }
+
+.exh__stamp {
+  margin: 1.4rem 0 0;
+  font-family: var(--f-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  opacity: 0.72;
+}
 
 /* 12. Nowhere ============================================================ */
 
@@ -1522,6 +1836,9 @@ html.fig-named .fig__key, html.fig-grown .fig__key { opacity: 1; }
   .op__cols { grid-template-columns: minmax(0, 1fr); }
   .op__margin { border-left: 0; padding-left: 0; border-top: 1px solid rgba(20, 20, 20,0.22); padding-top: 1.2rem; }
   .zine { transform: none; }
+  .deriv__steps { grid-template-columns: minmax(0, 1fr); gap: 0 0; }
+  .deriv__steps dt { padding-top: 0.6rem; }
+  .deriv__run { min-width: 0; }
 }
 
 @media (max-width: 640px) {
@@ -1560,12 +1877,13 @@ html.fig-named .fig__key, html.fig-grown .fig__key { opacity: 1; }
   .fig__limb, .fig__node, .fig__label,
   .scrap, .atrium__hint, .unc__instr,
   .frame img, .plinth__frame img,
-  .loupe,
+  .loupe, .tip, .bar, .exh__f,
   .escape, .mapkey, .shellkey, .tinydoor,
   .schem__box, .schem__lbl, .plinth__btn {
     transition-duration: 0.01ms !important;
   }
   .sheet, .lb, .shell__win { animation-duration: 0.01ms !important; }
+  .wf, .wf__val, .wf__name, .wf__link { transition-duration: 0.01ms !important; }
   .room:not(.is-open)[data-enter] { transform: none; }
   .room:not(.is-open)[data-enter="iris"] { clip-path: none; }
   /* Nothing waits on the growth animation that never runs. */

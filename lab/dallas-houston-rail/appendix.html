@@ -58,16 +58,16 @@ a time.</p>
 <p>m is the demand multiplier (1 except in the frontier grid). Construction starts
 in year t_s = round(U(3, 6)) and lasts D = round(U(6, 10)) years. It opens after
 year t_o = t_s + D. The operating year is k = t - t_o, and the ramp-up factor is
-rho_k = 0.50, 0.75 and 0.90 for k = 1, 2, 3, then 1.</p>
+rho_k = 0.50, 0.75 and 0.90 for k = 1, 2, 3, then 1 [<a href="#ref-1">1</a>].</p>
 <h2>A4. Diversion shares at the reference fare</h2>
 <p>S1 (diversion):</p>
 <pre><code>s_air,0 = draw from the A2 predictive at T_new = 1.40 + U(0, 0.75)
 s_car,0 ~ Beta(3, 17)
 </code></pre>
 <p>S2 (reference class): with L(t) the sponsor's path (6.5M in 2029 growing
-geometrically to 13.6M in 2050) and q lognormal with mean 0.605 and SD 0.524
+geometrically to 13.6M in 2050 [<a href="#ref-1">1</a>]) and q lognormal with mean 0.605 and SD 0.524
 (all 27 projects in Flyvbjerg, Holm and Buhl 2005; the 25-project sensitivity
-uses mean 0.486, SD 0.281),</p>
+uses mean 0.486, SD 0.281 [<a href="#ref-2">2</a>]),</p>
 <pre><code>R_ref(t) = L(t) q m
 R_a(t)   = min(0.14 R_ref(t), 0.97 N_air(t))
 s_air,0  = R_a / N_air
@@ -80,9 +80,9 @@ binary logit. The two segments share one cost coefficient lambda &gt; 0:</p>
 <pre><code>s_m(F) = 1 / (1 + exp(-(alpha_m - lambda F)))
 </code></pre>
 <p>Calibration at the reference fare F0 (S1: $125, an analyst choice; S2: the
-sponsor's assumed fare, a draw from U(130, 180) per draw, times 1.28 in the
+sponsor's assumed fare, a draw from U(130, 180) per draw [<a href="#ref-1">1</a>], times 1.28 in the
 2017-dollar sensitivity), given an elasticity draw epsilon ~ N(-0.9, 0.42)
-truncated to [-2, -0.2]:</p>
+truncated to [-2, -0.2] [<a href="#ref-3">3</a>]:</p>
 <pre><code>w        = sum_m R_m,0 (1 - s_m,0) / sum_m R_m,0,     R_m,0 = N_m s_m,0
 lambda   = -epsilon / (F0 w)
 alpha_m  = logit(s_m,0) + lambda F0
@@ -108,13 +108,13 @@ CS     = rho_k CS_div / (1 - phi)
 <code>test_consumer_surplus_derivative_is_minus_ridership</code> checks this in both
 structures with induced trips included.</p>
 <h2>A6. Service and operating cost</h2>
-<p>Trains per day each direction, with seats S = 376 and maximum load factor 0.70:</p>
+<p>Trains per day each direction, with seats S = 376 [<a href="#ref-1">1</a>] and maximum load factor 0.70:</p>
 <pre><code>n(t) = max(n_min, R(t) / (365 * 2 * S * 0.70))
 TM(t) = 2 n(t) 365 L                      (train-miles)
 OM(t) = c_inf L + c_tm TM + c_pax R
 </code></pre>
 <p>Rolling stock is bought, not accrued. With fleet(t) = 15 max(1, n(t)/36) and
-M(t) its running maximum, purchases are M(t) - M(t-1) (the opening 15 are in K),
+M(t) its running maximum, purchases are M(t) - M(t-1) (the opening 15 are in K) [<a href="#ref-4">4</a>],
 and every purchase is repeated 30 years later as a replacement:</p>
 <pre><code>RS(t) = P_set [ (M(t) - M(t-1)) + (M(t-30) - M(t-31)) ]
 </code></pre>
@@ -132,7 +132,7 @@ applied.</p>
 <pre><code>V1:  PV_w(Rev - OM - RS) &gt; 0
 V2:  PV_w(Rev - OM - RS) + VC (1 + w)^(-t_o) - PV_w(capex) &gt; 0
 </code></pre>
-<p>At the social rate r (0.07, or 0.031 in sensitivity) over H_s = 30 years:</p>
+<p>At the social rate r (0.07, or 0.031 in sensitivity) over H_s = 30 years [<a href="#ref-5">5</a>, <a href="#ref-6">6</a>]:</p>
 <pre><code>crash(t) = R_car(t) rho_k (240 / occupancy) c_crash
 resid    = 0.85 c K max(0, 1 - H_s / 75) (1 + r)^(-(t_o + H_s)),   c ~ U(0.6, 0.9)
 B        = PV_r(CS) + PV_r(R F) + PV_r(crash) + PV_r(u CS) + resid
@@ -140,7 +140,7 @@ C        = PV_r(capex) + PV_r(OM + RS)
 V3:  B / C &gt; 1
 </code></pre>
 <p>c is the share of all-in capital that is construction; 0.85 is the civil share
-of construction in the FEIS. u is the wider-benefit uplift (0 in the base case, 0.2 in sensitivity). Fare
+of construction in the FEIS [<a href="#ref-7">7</a>]. u is the wider-benefit uplift (0 in the base case, 0.2 in sensitivity). Fare
 revenue appears in B because CS is measured net of the fare. The sum
 CS + R F is what riders would be willing to pay.</p>
 <h2>A9. Energy and emissions</h2>
@@ -150,10 +150,10 @@ sales   = GWh 10^3 p,                      p ~ U(34, 63.5) $/MWh
 CO2 net = (VMT_avoided / 23.4) 8.49 + R_air 6.7 * 9.75 - GWh 10^3 * 332.9    (kg)
 </code></pre>
 <p>The air term assumes every diverted air passenger removes 6.7 gallons of jet
-fuel, so it is an upper bound.</p>
+fuel [<a href="#ref-8">8</a>], so it is an upper bound.</p>
 <h2>A10. All-viaduct premium (<code>analysis.elevated</code>)</h2>
-<p>The reference viaduct share is f = 129/235. Let r be the viaduct-to-embankment
-cost ratio per mile and g the share of capital that is the line itself:</p>
+<p>The reference viaduct share is f = 129/235 [<a href="#ref-4">4</a>]. Let r be the viaduct-to-embankment
+cost ratio per mile [<a href="#ref-9">9</a>] and g the share of capital that is the line itself:</p>
 <pre><code>premium = g (r / (f r + (1 - f)) - 1),     r ~ U(1.4, 3.0),  g ~ U(0.45, 0.65)
 </code></pre>
 <p>This is the share of total capital that savings on land, crossings and drainage
@@ -163,8 +163,8 @@ would have to recover.</p>
 <pre><code>G_air = v_hsr (T_air - T_rail) + (F_air + x - F)
 G_car = v_car (T_car - T_rail) + 240 c_op / occupancy - F - z
 </code></pre>
-<p>where v_hsr = 86.00 b + 53.50 (1 - b) with b ~ U(0.3, 0.5), v_car = 28.20, and
-c_op = $0.2904 a mile. Door-to-door times are drawn from the ranges in
+<p>where v_hsr = 86.00 b + 53.50 (1 - b) with b ~ U(0.3, 0.5), v_car = 28.20 [<a href="#ref-5">5</a>], and
+c_op = $0.2904 a mile [<a href="#ref-10">10</a>]. Door-to-door times are drawn from the ranges in
 <code>notes/g3_params.md</code>. The rule-of-a-half benefit per switcher is (1/2) max(G, 0).</p>
 <h2>A12. Robustness levers (<code>model.simulate</code>, <code>analysis.robustness</code>)</h2>
 <pre><code>OM'(t)   = m_om OM(t)                                   operating cost scale
@@ -195,10 +195,10 @@ P(first | rail) = 1 / (1 + exp(-((beta - l F_1) + l F) / mu))
 </code></pre>
 <p>beta is solved per draw by bisection so that the rider-weighted first-class
 share at F = F0, F_1 = F0 + D equals the sourced share, with D Brightline's
-dollar premium. Consumer surplus is sum over m, tau of N_m pi_m,tau ln(1 +
+dollar premium [<a href="#ref-11">11</a>, <a href="#ref-12">12</a>, <a href="#ref-13">13</a>, <a href="#ref-14">14</a>, <a href="#ref-15">15</a>, <a href="#ref-16">16</a>, <a href="#ref-17">17</a>, <a href="#ref-18">18</a>, <a href="#ref-19">19</a>]. Consumer surplus is sum over m, tau of N_m pi_m,tau ln(1 +
 exp(V)) / l, so dCS/dF = -(standard riders) and dCS/dF_1 = -(first-class
 riders) (tested). Train count uses seat equivalents R + R_first (a - 1), with
-a = 53/30 standard seats per first-class seat. Operating cost adds a per-trip
+a = 53/30 standard seats per first-class seat [<a href="#ref-1">1</a>]. Operating cost adds a per-trip
 first-class service cost and an administration cost per discounted trip.
 Revenue to the operator subtracts leakage, a share of standard tickets sold at
 F_low; the social test counts the gross fare, since leakage is a transfer.
@@ -208,7 +208,7 @@ social test.</p>
 <h2>A14. Funding (<code>g9.funding</code>)</h2>
 <p>For a tax with annual yield Y (static, 2025), real base growth g ~ U(0.01,
 0.02), collected for 30 years from t = 2 and discounted at rate r (the draw's
-cost of capital, or 3.2% real for tax-backed bonds):</p>
+cost of capital, or 3.2% real for tax-backed bonds [<a href="#ref-20">20</a>]):</p>
 <pre><code>PV_tax = Y sum_{t=2}^{31} (1 + g)^(t-2) (1 + r)^(-t)
 gap    = max(0, -NPV_fin)            at the same r
 covers = PV_tax &gt;= gap
@@ -218,6 +218,30 @@ rate needed on a base X = 100 gap / (X sum_{t=2}^{31} (1 + g)^(t-2) (1 + r)^(-t)
 gap / PV_capex):</p>
 <pre><code>BCR_M = BCR / (1 + (M - 1) s)
 </code></pre>
+<h2>References for this appendix</h2>
+<p>Numbered separately from the paper's list.</p>
+<ol>
+<li><span id="ref-1"></span>AECOM (memo to FRA) (2019-11-07). Ridership Demand Forecasting Methodology Assessment (Dallas to Houston HSR Final EIS, Appendix J). FRA. <a href="https://railroads.dot.gov/sites/fra.dot.gov/files/2020-05/J1%20DHHSR%20FEIS_Appendix%20J%20Ridership%20Demand%20Forecasting%20Methodology%20Assessment.pdf">https://railroads.dot.gov/sites/fra.dot.gov/files/2020-05/J1%20DHHSR%20FEIS_Appendix%20J%20Ridership%20Demand%20Forecasting%20Methodology%20Assessment.pdf</a> Accessed 2026-12-03.</li>
+<li><span id="ref-2"></span>Bent Flyvbjerg, Mette K. Skamris Holm and Søren L. Buhl (2005). How (In)accurate Are Demand Forecasts in Public Works Projects? The Case of Transportation. Journal of the American Planning Association 71(2). <a href="https://arxiv.org/pdf/1303.6654">https://arxiv.org/pdf/1303.6654</a> Accessed 2026-12-03.</li>
+<li><span id="ref-3"></span>Wardman and Shires (2003). Review of Fares Elasticities in Great Britain. ITS Leeds Working Paper 573. <a href="https://eprints.whiterose.ac.uk/2059/1/ITS34_WP573_uploadable.pdf">https://eprints.whiterose.ac.uk/2059/1/ITS34_WP573_uploadable.pdf</a> Accessed 2026-12-03.</li>
+<li><span id="ref-4"></span>Federal Railroad Administration (2020-05). Dallas to Houston High-Speed Rail Final Environmental Impact Statement, Main Text I (Executive Summary and Chapters 1-2). FRA. <a href="https://railroads.dot.gov/sites/fra.dot.gov/files/2020-05/01%20DHHSR%20FEIS%20Main%20Text_Set%201%20of%202.pdf">https://railroads.dot.gov/sites/fra.dot.gov/files/2020-05/01%20DHHSR%20FEIS%20Main%20Text_Set%201%20of%202.pdf</a></li>
+<li><span id="ref-5"></span>U.S. Department of Transportation (2025-12). Benefit-Cost Analysis Guidance for Discretionary Grant Programs, 2026 Update. USDOT. <a href="https://www.transportation.gov/sites/dot.gov/files/2025-12/Benefit%20Cost%20Analysis%20Guidance%202026%20Update%20%28Final%29.pdf">https://www.transportation.gov/sites/dot.gov/files/2025-12/Benefit%20Cost%20Analysis%20Guidance%202026%20Update%20%28Final%29.pdf</a> Accessed 2026-12-03.</li>
+<li><span id="ref-6"></span>U.S. Department of Transportation (2024-11). Benefit-Cost Analysis Guidance for Discretionary Grant Programs, 2025 Update. USDOT. <a href="https://www.transportation.gov/sites/dot.gov/files/2024-11/Benefit%20Cost%20Analysis%20Guidance%202025%20Update%20%28Final%29.pdf">https://www.transportation.gov/sites/dot.gov/files/2024-11/Benefit%20Cost%20Analysis%20Guidance%202025%20Update%20%28Final%29.pdf</a> Accessed 2026-12-03.</li>
+<li><span id="ref-7"></span>Federal Railroad Administration (2020-05). Dallas to Houston High-Speed Rail Final Environmental Impact Statement, Main Text II. FRA. <a href="https://railroads.dot.gov/sites/fra.dot.gov/files/2020-05/02%20DHHSR%20FEIS%20Main%20Text_Set%202%20of%202_.pdf">https://railroads.dot.gov/sites/fra.dot.gov/files/2020-05/02%20DHHSR%20FEIS%20Main%20Text_Set%202%20of%202_.pdf</a></li>
+<li><span id="ref-8"></span>Graver and Rutherford (2021-03). Low-cost carriers and U.S. aviation emissions growth, 2005 to 2019. ICCT white paper. <a href="https://theicct.org/sites/default/files/publications/LCC-emissions_growth-mar2021.pdf">https://theicct.org/sites/default/files/publications/LCC-emissions_growth-mar2021.pdf</a></li>
+<li><span id="ref-9"></span>Ollivier, Sondhi and Zhou (2014-07). High-Speed Railways in China: A Look at Construction Costs (China Transport Topics No. 9). World Bank. <a href="https://openknowledge.worldbank.org/bitstreams/4b99b44f-766b-50c2-8ae3-c9742cdb7c60/download">https://openknowledge.worldbank.org/bitstreams/4b99b44f-766b-50c2-8ae3-c9742cdb7c60/download</a></li>
+<li><span id="ref-10"></span>AAA (2026-09). Your Driving Costs 2026 (brochure). AAA. <a href="https://newsroom.aaa.com/wp-content/uploads/2026/09/8-YDC-Brochure_2026-1.pdf">https://newsroom.aaa.com/wp-content/uploads/2026/09/8-YDC-Brochure_2026-1.pdf</a> Accessed 2026-12-02.</li>
+<li><span id="ref-11"></span>Brightline Florida (2025-05-20). Monthly Revenue and Ridership Report, April 2025. Brightline (investor relations). <a href="https://www.gobrightline.com/content/dam/brightline/pdfs/investor-relations/2025/brightline-florida-april-2025-revenue-ridership-report.pdf">https://www.gobrightline.com/content/dam/brightline/pdfs/investor-relations/2025/brightline-florida-april-2025-revenue-ridership-report.pdf</a> Accessed 2026-12-02.</li>
+<li><span id="ref-12"></span>Brightline Florida (2025-06-20). Monthly Revenue and Ridership Report, May 2025. Brightline (investor relations). <a href="https://www.gobrightline.com/content/dam/brightline/pdfs/investor-relations/2025/brightline-florida-may-2025-revenue-and-ridership-report.pdf">https://www.gobrightline.com/content/dam/brightline/pdfs/investor-relations/2025/brightline-florida-may-2025-revenue-and-ridership-report.pdf</a> Accessed 2026-12-02.</li>
+<li><span id="ref-13"></span>Brightline Florida (2025-07-14). Monthly Revenue and Ridership Report, June 2025. Brightline (investor relations). <a href="https://www.gobrightline.com/content/dam/brightline/pdfs/investor-relations/2025/brightline-florida-june-2025-revenue-and-ridership-report.pdf">https://www.gobrightline.com/content/dam/brightline/pdfs/investor-relations/2025/brightline-florida-june-2025-revenue-and-ridership-report.pdf</a> Accessed 2026-12-02.</li>
+<li><span id="ref-14"></span>Brightline Florida (2025-08-20). Monthly Revenue and Ridership Report, July 2025. Brightline (investor relations). <a href="https://www.gobrightline.com/content/dam/brightline/pdfs/investor-relations/2025/brightline-florida-july-2025-revenue-and-ridership-report.pdf">https://www.gobrightline.com/content/dam/brightline/pdfs/investor-relations/2025/brightline-florida-july-2025-revenue-and-ridership-report.pdf</a> Accessed 2026-12-02.</li>
+<li><span id="ref-15"></span>Brightline Florida (2025-09-19). Monthly Revenue and Ridership Report, August 2025. Brightline (investor relations). <a href="https://www.gobrightline.com/content/dam/brightline/pdfs/investor-relations/2025/brightline-florida-august-2025-revenue-ridership-report.pdf">https://www.gobrightline.com/content/dam/brightline/pdfs/investor-relations/2025/brightline-florida-august-2025-revenue-ridership-report.pdf</a> Accessed 2026-12-02.</li>
+<li><span id="ref-16"></span>Brightline Florida (2025-10-20). Monthly Revenue and Ridership Report, September 2025. Brightline (investor relations). <a href="https://www.gobrightline.com/content/dam/brightline/pdfs/investor-relations/2025/brightline-florida-september-2025-revenue-and-ridership-report.pdf">https://www.gobrightline.com/content/dam/brightline/pdfs/investor-relations/2025/brightline-florida-september-2025-revenue-and-ridership-report.pdf</a> Accessed 2026-12-02.</li>
+<li><span id="ref-17"></span>Brightline Florida (2025-11-20). Monthly Revenue and Ridership Report, October 2025. Brightline (investor relations). <a href="https://www.gobrightline.com/content/dam/brightline/pdfs/investor-relations/2025/brightline-florida-october-2025-revenue-and-ridership-report.pdf">https://www.gobrightline.com/content/dam/brightline/pdfs/investor-relations/2025/brightline-florida-october-2025-revenue-and-ridership-report.pdf</a> Accessed 2026-12-02.</li>
+<li><span id="ref-18"></span>Brightline Florida (2025-12-16). Monthly Revenue and Ridership Report, November 2025. Brightline (investor relations). <a href="https://www.gobrightline.com/content/dam/brightline/pdfs/investor-relations/2025/brightline-florida-november-2025-revenue-and-ridership-report.pdf">https://www.gobrightline.com/content/dam/brightline/pdfs/investor-relations/2025/brightline-florida-november-2025-revenue-and-ridership-report.pdf</a> Accessed 2026-12-02.</li>
+<li><span id="ref-19"></span>Brightline Florida (2026-01-16). Monthly Revenue and Ridership Report, December 2025. Brightline (investor relations). <a href="https://www.gobrightline.com/content/dam/brightline/pdfs/investor-relations/2025/brightline-florida-december-2025-revenue-and-ridership-report.pdf">https://www.gobrightline.com/content/dam/brightline/pdfs/investor-relations/2025/brightline-florida-december-2025-revenue-and-ridership-report.pdf</a> Accessed 2026-12-02.</li>
+<li><span id="ref-20"></span>Federal Reserve Bank of St. Louis (Board of Governors H.15 data) (2026-11-30). FRED series DFII30: 30-Year Treasury Inflation-Indexed Security, Constant Maturity. FRED. <a href="https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFII30">https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFII30</a> Accessed 2026-12-02.</li>
+</ol>
 </article>
 </main>
 </body>

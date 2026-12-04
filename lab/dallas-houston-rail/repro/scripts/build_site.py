@@ -82,7 +82,9 @@ def main(lab_dir):
     assert "{{" not in paper
     (ROOT / "paper" / "paper.md").write_text(paper)
     (out / "paper.html").write_text(md_page(paper, "Paper"))
-    (out / "appendix.html").write_text(md_page((ROOT / "paper" / "appendix.md").read_text(), "Mathematical appendix"))
+    appendix = render.render((ROOT / "paper" / "appendix.md").read_text())
+    assert "{{" not in appendix and "[@" not in appendix
+    (out / "appendix.html").write_text(md_page(appendix, "Mathematical appendix"))
     shutil.copy(ROOT / "results" / "results.json", out / "results.json")
     repro = out / "repro"
     if repro.exists():
@@ -100,7 +102,7 @@ def main(lab_dir):
         dst = prov / f.relative_to(ROOT / "data" / "raw")
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(f, dst)
-    for f in ("PLAN.md", "pyproject.toml", "README.md"):
+    for f in ("PLAN.md", "pyproject.toml", "README.md", "LICENSE", "CITATION.cff"):
         if (ROOT / f).exists():
             shutil.copy(ROOT / f, repro / f)
     write_repro_index(repro)

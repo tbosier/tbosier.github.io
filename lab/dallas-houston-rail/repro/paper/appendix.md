@@ -57,7 +57,7 @@ N_air(t) = A_2025 (1 + g)^t m,      N_car(t) = C_2025 (1 + g)^t m
 m is the demand multiplier (1 except in the frontier grid). Construction starts
 in year t_s = round(U(3, 6)) and lasts D = round(U(6, 10)) years. It opens after
 year t_o = t_s + D. The operating year is k = t - t_o, and the ramp-up factor is
-rho_k = 0.50, 0.75 and 0.90 for k = 1, 2, 3, then 1.
+rho_k = 0.50, 0.75 and 0.90 for k = 1, 2, 3, then 1 [@fra_feis_2020_appj].
 
 ## A4. Diversion shares at the reference fare
 
@@ -69,9 +69,9 @@ s_car,0 ~ Beta(3, 17)
 ```
 
 S2 (reference class): with L(t) the sponsor's path (6.5M in 2029 growing
-geometrically to 13.6M in 2050) and q lognormal with mean 0.605 and SD 0.524
+geometrically to 13.6M in 2050 [@fra_feis_2020_appj]) and q lognormal with mean 0.605 and SD 0.524
 (all 27 projects in Flyvbjerg, Holm and Buhl 2005; the 25-project sensitivity
-uses mean 0.486, SD 0.281),
+uses mean 0.486, SD 0.281 [@flyvbjerg_2005]),
 
 ```
 R_ref(t) = L(t) q m
@@ -91,9 +91,9 @@ s_m(F) = 1 / (1 + exp(-(alpha_m - lambda F)))
 ```
 
 Calibration at the reference fare F0 (S1: $125, an analyst choice; S2: the
-sponsor's assumed fare, a draw from U(130, 180) per draw, times 1.28 in the
+sponsor's assumed fare, a draw from U(130, 180) per draw [@fra_feis_2020_appj], times 1.28 in the
 2017-dollar sensitivity), given an elasticity draw epsilon ~ N(-0.9, 0.42)
-truncated to [-2, -0.2]:
+truncated to [-2, -0.2] [@wardman_shires_2003]:
 
 ```
 w        = sum_m R_m,0 (1 - s_m,0) / sum_m R_m,0,     R_m,0 = N_m s_m,0
@@ -131,7 +131,7 @@ structures with induced trips included.
 
 ## A6. Service and operating cost
 
-Trains per day each direction, with seats S = 376 and maximum load factor 0.70:
+Trains per day each direction, with seats S = 376 [@fra_feis_2020_appj] and maximum load factor 0.70:
 
 ```
 n(t) = max(n_min, R(t) / (365 * 2 * S * 0.70))
@@ -140,7 +140,7 @@ OM(t) = c_inf L + c_tm TM + c_pax R
 ```
 
 Rolling stock is bought, not accrued. With fleet(t) = 15 max(1, n(t)/36) and
-M(t) its running maximum, purchases are M(t) - M(t-1) (the opening 15 are in K),
+M(t) its running maximum, purchases are M(t) - M(t-1) (the opening 15 are in K) [@fra_feis_2020_vol1],
 and every purchase is repeated 30 years later as a replacement:
 
 ```
@@ -170,7 +170,7 @@ V1:  PV_w(Rev - OM - RS) > 0
 V2:  PV_w(Rev - OM - RS) + VC (1 + w)^(-t_o) - PV_w(capex) > 0
 ```
 
-At the social rate r (0.07, or 0.031 in sensitivity) over H_s = 30 years:
+At the social rate r (0.07, or 0.031 in sensitivity) over H_s = 30 years [@usdot_bca_2025_12; @usdot_bca_2024_11]:
 
 ```
 crash(t) = R_car(t) rho_k (240 / occupancy) c_crash
@@ -181,7 +181,7 @@ V3:  B / C > 1
 ```
 
 c is the share of all-in capital that is construction; 0.85 is the civil share
-of construction in the FEIS. u is the wider-benefit uplift (0 in the base case, 0.2 in sensitivity). Fare
+of construction in the FEIS [@fra_feis_2020_vol2]. u is the wider-benefit uplift (0 in the base case, 0.2 in sensitivity). Fare
 revenue appears in B because CS is measured net of the fare. The sum
 CS + R F is what riders would be willing to pay.
 
@@ -195,12 +195,12 @@ CO2 net = (VMT_avoided / 23.4) 8.49 + R_air 6.7 * 9.75 - GWh 10^3 * 332.9    (kg
 ```
 
 The air term assumes every diverted air passenger removes 6.7 gallons of jet
-fuel, so it is an upper bound.
+fuel [@icct_2021], so it is an upper bound.
 
 ## A10. All-viaduct premium (`analysis.elevated`)
 
-The reference viaduct share is f = 129/235. Let r be the viaduct-to-embankment
-cost ratio per mile and g the share of capital that is the line itself:
+The reference viaduct share is f = 129/235 [@fra_feis_2020_vol1]. Let r be the viaduct-to-embankment
+cost ratio per mile [@worldbank_2014] and g the share of capital that is the line itself:
 
 ```
 premium = g (r / (f r + (1 - f)) - 1),     r ~ U(1.4, 3.0),  g ~ U(0.45, 0.65)
@@ -218,8 +218,8 @@ G_air = v_hsr (T_air - T_rail) + (F_air + x - F)
 G_car = v_car (T_car - T_rail) + 240 c_op / occupancy - F - z
 ```
 
-where v_hsr = 86.00 b + 53.50 (1 - b) with b ~ U(0.3, 0.5), v_car = 28.20, and
-c_op = $0.2904 a mile. Door-to-door times are drawn from the ranges in
+where v_hsr = 86.00 b + 53.50 (1 - b) with b ~ U(0.3, 0.5), v_car = 28.20 [@usdot_bca_2025_12], and
+c_op = $0.2904 a mile [@aaa_ydc_2026_brochure]. Door-to-door times are drawn from the ranges in
 `notes/g3_params.md`. The rule-of-a-half benefit per switcher is (1/2) max(G, 0).
 
 ## A12. Robustness levers (`model.simulate`, `analysis.robustness`)
@@ -262,10 +262,10 @@ P(first | rail) = 1 / (1 + exp(-((beta - l F_1) + l F) / mu))
 
 beta is solved per draw by bisection so that the rider-weighted first-class
 share at F = F0, F_1 = F0 + D equals the sourced share, with D Brightline's
-dollar premium. Consumer surplus is sum over m, tau of N_m pi_m,tau ln(1 +
+dollar premium [@brightline_2025_04; @brightline_2025_05; @brightline_2025_06; @brightline_2025_07; @brightline_2025_08; @brightline_2025_09; @brightline_2025_10; @brightline_2025_11; @brightline_2025_12]. Consumer surplus is sum over m, tau of N_m pi_m,tau ln(1 +
 exp(V)) / l, so dCS/dF = -(standard riders) and dCS/dF_1 = -(first-class
 riders) (tested). Train count uses seat equivalents R + R_first (a - 1), with
-a = 53/30 standard seats per first-class seat. Operating cost adds a per-trip
+a = 53/30 standard seats per first-class seat [@fra_feis_2020_appj]. Operating cost adds a per-trip
 first-class service cost and an administration cost per discounted trip.
 Revenue to the operator subtracts leakage, a share of standard tickets sold at
 F_low; the social test counts the gross fare, since leakage is a transfer.
@@ -277,7 +277,7 @@ social test.
 
 For a tax with annual yield Y (static, 2025), real base growth g ~ U(0.01,
 0.02), collected for 30 years from t = 2 and discounted at rate r (the draw's
-cost of capital, or 3.2% real for tax-backed bonds):
+cost of capital, or 3.2% real for tax-backed bonds [@fred_dfii30]):
 
 ```
 PV_tax = Y sum_{t=2}^{31} (1 + g)^(t-2) (1 + r)^(-t)
@@ -292,3 +292,9 @@ gap / PV_capex):
 ```
 BCR_M = BCR / (1 + (M - 1) s)
 ```
+
+## References for this appendix
+
+Numbered separately from the paper's list.
+
+{{@references}}

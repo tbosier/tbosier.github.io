@@ -8,8 +8,13 @@ results cannot drift apart. An unknown path is an error, not a blank.
           f0 f1 f2 f3 (fixed decimals), b1 ($1.2B from billions), m0 ($12M from
           millions), x1 (1.2x), d0 (dollars, no decimals), int, raw
 
+Citations: [@key] or [@key1; @key2] become numbered links [1], [1, 2], numbered
+in order of first use, and {{@references}} prints the numbered list. Keys live in
+paper/references.csv; an unknown key is an error.
+
 Usage: render.py <template> <output>
 """
+import csv
 import json
 import re
 import sys
@@ -66,7 +71,90 @@ SPECIAL = {"@param_table": param_table, "@gate_log": _file("gate_log.md"), "@g7_
            "@panel": _file("g9_panel.md")}
 
 
+REFS_CSV = ROOT / "paper" / "references.csv"
+CITE = re.compile(r"\[(@[A-Za-z0-9_:-]+(?:\s*;\s*@[A-Za-z0-9_:-]+)*)\]")
+
+
+def load_refs():
+    """paper/references.csv plus any paper/references_*.csv (generated lists)."""
+    rows = []
+    for p in [REFS_CSV] + sorted(REFS_CSV.parent.glob("references_*.csv")):
+        if p.exists():
+            with open(p, newline="") as fh:
+                rows += list(csv.DictReader(fh))
+    keys = [r["key"] for r in rows]
+    dup = {k for k in keys if keys.count(k) > 1}
+    if dup:
+        raise ValueError(f"duplicate reference keys: {sorted(dup)}")
+    return {r["key"]: r for r in rows}
+
+
+def ref_entry(r):
+    parts = [r["authors"].strip()]
+    if r.get("date", "").strip():
+        parts.append(f"({r['date'].strip()})")
+    head = " ".join(p for p in parts if p)
+    title = r["title"].strip()
+    pub = r.get("publisher", "").strip()
+    out = f"{head}. {title}." if head else f"{title}."
+    if pub:
+        out += f" {pub}."
+    if r.get("url", "").strip():
+        out += f" <{r['url'].strip()}>"
+    if r.get("accessed", "").strip():
+        out += f" Accessed {r['accessed'].strip()}."
+    return out
+
+
+def cite(text, refs):
+    """Replace citation markers with numbers; return text and the ordered keys."""
+    order = []
+
+    def num(key):
+        if key not in refs:
+            raise KeyError(f"unknown reference key '{key}'")
+        if key not in order:
+            order.append(key)
+        return order.index(key) + 1
+
+    def sub(m):
+        keys = [k.strip().lstrip("@") for k in m.group(1).split(";")]
+        nums = [num(k) for k in keys]
+        return "[" + ", ".join(f"[{n}](#ref-{n})" for n in nums) + "]"
+
+    return CITE.sub(sub, text), order
+
+
+def references_block(order, refs):
+    if not order:
+        return "No sources cited."
+    return "\n".join(f'{i}. <span id="ref-{i}"></span>{ref_entry(refs[k])}' for i, k in enumerate(order, 1))
+
+
+INCLUDE = re.compile(r"\{\{\s*@include\s+([A-Za-z0-9_./-]+)\s*\}\}")
+
+
+def expand_includes(text, depth=0):
+    """{{@include paper/sections/x.md}} pastes that file (relative to the project
+    root) before anything else is rendered, so its tokens and citations are
+    numbered with the rest of the document."""
+    if depth > 5:
+        raise RecursionError("includes nested too deep")
+
+    def sub(m):
+        p = (ROOT / m.group(1)).resolve()
+        if ROOT.resolve() not in p.parents:
+            raise ValueError(f"include outside the project: {m.group(1)}")
+        return expand_includes(p.read_text().strip(), depth + 1)
+    return INCLUDE.sub(sub, text)
+
+
 def render(text):
+    text = expand_includes(text)
+    refs = load_refs()
+    text, order = cite(text, refs)
+    text = text.replace("{{@references}}", references_block(order, refs))
+
     def sub(m):
         if m.group(1).strip() in SPECIAL:
             return SPECIAL[m.group(1).strip()]()

@@ -1,0 +1,7 @@
+{
+  "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/ POST seriesid JTU110099000000000HIR,JTU540099000000000HIR 2024-2025",
+  "retrieved_utc": "2026-12-03T20:42:24+00:00",
+  "sha256": "8780d418332a0b5d6d3fa78c928bde41495295cba2298565b933f033be6242c9",
+  "bytes": 4220,
+  "note": "BLS JOLTS NSA monthly hires rates, mining and logging; professional and business services"
+}
