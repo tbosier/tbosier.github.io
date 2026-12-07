@@ -44,7 +44,7 @@ Five findings matter more than the headline:
    and 26% fewer than in 2019 [@dot_airfare_t6]. Car trips are 9 to 16.5 million a year [@nhts_od; @fra_feis_2020_appj]. Whether
    drivers switch decides almost everything. The only Texas evidence is the
    sponsor's own stated-preference survey (2,224 respondents) [@fra_feis_2020_appj], whose microdata
-   are not public, so this study uses a prior instead.
+   this study did not find in public, so it uses a prior instead.
 2. The case for the line rests on the sponsor's forecast. Taken at face value,
    with its assumed $130-180 fares [@fra_feis_2020_appj], a $30 billion line and no overrun [@fr_2020_tcrr_rule], it gives a
    benefit-cost ratio of {{G2_baselines.sponsor_face_value_30b.bcr.1|f2}} at 7%, passing in
@@ -84,7 +84,7 @@ draws, and the sponsor's forecast at face value in
 accounting and on whether the forecast shortfall persists, and this study
 cannot settle either. This is a screening study, not a decision-grade appraisal.
 
-**Paying for it (sections 9 to 11).** Enough tax money exists; the case does
+**Paying for it (section 9).** Enough tax money exists; the case does
 not change. A statewide 2% tax on groceries (less SNAP purchases, which federal
 law keeps untaxed [@ecfr_7cfr272_1]) and gasoline would raise about
 {{G9_funding.yields_b.both_2pct_state|b1}} a year, and 30 years of it would match the
@@ -104,10 +104,51 @@ the income-qualified card costs it a little; neither touches the construction
 gap. Driving the round trip in a non-hybrid Camry [@fueleconomy_47090; @toyota_camry_2025] costs about
 {{G9_driving.fuel.central|d0}} in gasoline [@eia_weekly_tx], so the train cannot win families on price at any fare
 studied. Station sales, a co-brand card and fiber leases add about
-{{G9_fares.S1.extras_y10_m.total.1|m0}} a year, {{G9_fares.S1.extras_y10_m.card_and_fiber.1|m0}} of it from the card and the leases. Houston's energy companies have one strong
-structural reason to want the link (the energy jobs are in Houston and the
-software and data workers are in Dallas [@bls_qcew_2024_county; @bls_oews_2025]) and several weak ones, and
-no public commitment of money from any of them was found.
+{{G9_fares.S1.extras_y10_m.total.1|m0}} a year, {{G9_fares.S1.extras_y10_m.card_and_fiber.1|m0}} of it from the card and the leases. Without taxes the gap stays open: a federal grant (given a 30% chance of
+any award, after the corridor's planning grant was canceled), a federal RRIF
+loan and tax-exempt bonds together cover a median
+{{G10_funding.S1.total_share_of_gap.median|pc0}} of it, and all of it in
+{{G10_funding.S1.P_stack_covers|pct}} of S1 draws.
+
+**The oil and gas industry (section 10).** The line would cost the industry
+little, and probably a little more than it gives back. If the sponsor's
+forecast came true, drivers who switch would stop buying
+{{G10_ledger.S2_face.loss_share_of_tx_gasoline_y10.median|pct}} of the
+gasoline Texas burns, and the lost refining, marketing and crude margins would
+come to a median {{G10_ledger.S2_face.totals.loss.y10_m.median|mm}} a year
+(95% HDI {{G10_ledger.S2_face.totals.loss.y10_m.hdi_lo|mm}} to
+{{G10_ledger.S2_face.totals.loss.y10_m.hdi_hi|mm}}); with the forecast cut by
+past rail projects' errors, {{G10_ledger.S2.totals.loss.y10_m.median|mm}}.
+Against that, the industry's own staff would save time and money on business
+trips. Counting only that gain, the industry comes out ahead in
+{{G10_ledger.S2.P_net_core_pos_pv|pct}} of reference-class draws and
+{{G10_ledger.S2_face.P_net_core_pos_pv|pct}} at face value, and every interval
+spans zero. A business tax to close the funding gap would cost the industry as
+much or more: by their share of wages, oil and gas firms would pay a median
+{{G10_ledger.S1.rows.info_tax_payroll_og.y10_m.median|mm}} a year of a
+payroll levy, {{G10_ledger.S2_face.ratio_payroll_levy_to_loss_y10|f1}} to
+{{G10_ledger.S1.ratio_payroll_levy_to_loss_y10|f1}} times their yearly fuel
+loss depending on ridership.
+Drivers who switch pay the railway more in fares than they save on gasoline
+and wear. This study found no public position on the line by the industry's
+trade groups or companies; the one filing found, by the pipeline association,
+defended the eminent-domain law pipelines share with the railroad
+[@miles_amicus_tpa].
+Houston's energy companies have one strong structural reason to want the link
+(the energy jobs are in Houston and the software and data workers are in
+Dallas [@bls_qcew_2024_county; @bls_oews_2025]) and several weak ones, and no
+public commitment of money from any of them was found.
+
+**Stations and the sponsor's studies (section 11).** The company chose the
+stations and the federal review adopted them [@g10s_1]. The Houston terminal
+at Northwest Mall is 6 to 16 km from every large Houston job center, and the
+review expects 2-4% of its riders to arrive by "non-motorized" modes
+[@g10s_2].
+No public document contains a benefit-cost analysis, a financing plan or the
+ridership model itself; the federal review says viability is outside its
+scope [@g10s_4; @g10s_5], and the sponsor's $36 billion "economic impact"
+counts construction spending as a benefit [@g10s_27]. Every model result in this
+study can be rerun, and every input changed, in the browser (section 13).
 
 ## 1. Question and tests
 
@@ -124,7 +165,7 @@ conditions it would become so. Three tests are defined before any results:
 - V3, social: the benefit-cost ratio over 30 years of operation plus residual
   value, at the USDOT real discount rate [@usdot_bca_2025_12], exceeds 1.
 
-The gates, acceptance criteria and their outcomes are in section 12. Two
+The gates, acceptance criteria and their outcomes are in section 14. Two
 criteria (C4.2 and C6.4) were not met as written and are recorded there with
 the reasons.
 
@@ -140,8 +181,8 @@ eminent-domain authority in *Miles v. Texas Central* (2022) [@miles_2022]. About
 2,000 parcels had been acquired by 2025 [@kbtx_2025_08; @texastribune_2025_04_14]. USDOT terminated the $63.9 million
 Corridor ID grant to Amtrak on April 14, 2025, saying the capital cost "is now
 believed to be over $40 billion" [@fra_2025_grant_termination]. In January 2025 the Japanese investors were
-bought out and the company renamed [@texastribune_2025_04_14; @kprc_2026_09_19]. As of September 2026 there is no financing,
-no track and no timeline [@kprc_2026_09_19].
+bought out [@texastribune_2025_04_14; @kprc_2026_09_19]. As of September 2026 there was "still no track, no train and
+no clear timeline" and no federal money [@kprc_2026_09_19].
 
 Published cost estimates rose from $10 billion (early) [@reason_2025_04_17; @masstransit_2015_tc], $12 billion (2017) [@texastribune_2017_02_23],
 $16-19 billion in 2019 dollars for construction (FEIS) [@fra_feis_2020_vol2], $30 billion all-in
@@ -171,9 +212,9 @@ Flyvbjerg, Holm and Buhl report rail cost overruns averaging 44.7% (SD 38.4,
 n = 58) [@flyvbjerg_2002]. For ridership (2005) they report actual traffic 39.5% below forecast on
 average across all 27 rail projects (SD 52.4), or 51.4% below (SD 28.1) for the
 25 left after excluding two German outliers [@flyvbjerg_2005]. Of those 25, 84% were more than
-20% short; of all 27, 21 (78%) were [@flyvbjerg_2005]. Brightline Florida, the only modern private intercity line in
-the US, carried 2.05, 2.76 and 3.12 million riders in 2023-2025 [@brightline_2024_12; @brightline_2025_12], about 40-60%
-of its forecasts [@louis_berger_2018]. Its parent companies filed for Chapter 11 on September 24,
+20% short; of all 27, 21 (78%) were [@flyvbjerg_2005]. Brightline Florida, a privately financed intercity line, carried
+2.05, 2.76 and 3.12 million riders in 2023-2025 [@brightline_2024_12; @brightline_2025_12]. Against its consultant's
+stabilized forecast of 6.6 million that is 31% (a partial first year), 42% and 47% [@louis_berger_2018]. Its parent companies filed for Chapter 11 on September 24,
 2026 [@masstransit_2026_09_29].
 
 **Research gap.** No independent, probabilistic and reproducible model of the
@@ -330,7 +371,7 @@ drivers who remain (for it) and changes in fuel-tax receipts. Inputs are sampled
 overrun and delay is modeled.
 
 All {{meta.n_draws|f0}} draws use one seed ({{meta.seed|int}}). Every parameter
-is listed with its class and source in section 14. With 20,000 draws a
+is listed with its class and source in section 16. With 20,000 draws a
 probability near 0.2% carries a Monte Carlo standard error of about 0.03
 points.
 
@@ -524,304 +565,33 @@ read as a ranking. This screen scales one design's cost and demand model to
 other routes; it cannot say which line, station plan or speed would be the
 best first build, and it compares no cheaper, slower alternative.
 
-## 9. Paying for it: driving costs, fares, other revenue and taxes
+{{@include paper/sections/09_paying.md}}
 
-This section was added after the first eight, at the author's request, with
-its criteria (G9) written before the numbers. It asks whether the line could be
-paid for in other ways, and who would pay.
+{{@include paper/sections/10_energy.md}}
 
-### 9.1 What driving costs (C9.2)
-
-A 2024 Toyota Camry LE with the 2.5-liter engine, the last model year sold
-without a hybrid, is rated 39 mpg on the highway. At 75 mph that is about
-{{G9_driving.mpg.at_75mph|f1}} mpg, from rescaling fueleconomy.gov's speed curve on the assumption
-(not from a source) that the label holds at 65 mph. The round trip
-from downtown Houston to downtown Dallas is {{G9_driving.round_trip_miles|f0}} miles by road (OSRM
-routing on OpenStreetMap; no TxDOT figure was found). With Texas regular at
-${{G9_driving.gas_price.now|f2}} a gallon (EIA, week of November 30, 2026):
-
-| Round trip, one car | Low | Central | High |
-|---|---|---|---|
-| Gasoline only | {{G9_driving.fuel.low|d0}} | {{G9_driving.fuel.central|d0}} | {{G9_driving.fuel.high|d0}} |
-| Gasoline, wear and extra depreciation | {{G9_driving.marginal.low|d0}} | {{G9_driving.marginal.central|d0}} | {{G9_driving.marginal.high|d0}} |
-| Full cost at the IRS 2025 rate (70 cents a mile) | | {{G9_driving.full.irs_2025|d0}} | |
-
-The low column is 39 mpg at the year's lowest price ($2.32); the high column is
-80 mph at the year's highest ($3.96). To DFW Airport instead of downtown Dallas
-the gasoline is about {{G9_driving.fuel_dfw_central|d0}}.
-
-Most people decide on the gasoline. Against {{G9_driving.fuel.central|d0}}, a $40 fare is $80
-round trip for one person, $160 for two and $320 for a family of four. On
-full cost a solo traveler comes out ahead on the train at any fare up to about
-$165 each way; on gasoline alone, a party of two is better off driving at any
-fare above about $11, and a family of four above about $6. The
-train's market is the solo business or weekend traveler who values two hours of
-free time, and the person who would otherwise fly; families driving to see
-relatives are mostly out of reach. The model does not use this calculation
-directly (its car diversion is a prior), but it agrees in direction: at $40 the
-diversion model draws a median {{G9_fares.S1.one_fare_40.riders_car_y10.1|f1}} million riders from cars in year ten,
-against {{G9_fares.S1.one_fare_reference.riders_car_y10.1|f1}} million at $125.
-
-### 9.2 Tiered fares (C9.3)
-
-Riders are split into business, leisure and income-qualified travelers, each
-with its own price sensitivity, and first class is offered as an upgrade
-inside the train. The split is calibrated so that, at one common fare, riders
-and the overall fare elasticity equal the main model's exactly (tested). The
-anchors are sourced: business is 23-26% of the corridor's trips (the sponsor's
-survey), leisure travelers are 1.8 to 3 times as price sensitive as business
-travelers (UK rail and short-haul air reviews), Brightline sells Premium to 17%
-of long-distance riders at about $56 over its standard fare (while its Premium
-cars sold out, so that share understates demand), 15-41% of eligible people
-enroll in income-qualified transit fares (ORCA LIFT, NYC Fair Fares),
-administration runs about $18 a year per enrollee (NYC Fair Fares) to $87 (King
-County's subsidized annual pass), spread here over an assumed 3-6 intercity
-trips a year, and a first-class seat takes the room of 1.77 standard seats in
-Texas Central's car layout. With a first-class fare the operator is assumed to
-size the premium cabin to demand, so capacity is counted against an
-all-economy train of 424 seats instead of the planned 376. How closely
-riders treat the two cabins as substitutes has no source and is a labeled
-assumption; treating them as unrelated products invents riders and is shown
-as a bound. Non-fare revenue is per rider here (Brightline's $4.52 to $9.56)
-instead of a share of the fare, so a $40 fare does not shrink it.
-
-| Diversion model (S1) | Riders, yr 10 | First class | Avg fare | Running costs covered | Ratio | P(V3) |
-|---|---|---|---|---|---|---|
-| One fare, $125 | {{G9_fares.S1.one_fare_reference.riders_y10.1|f1}}M | | {{G9_fares.S1.one_fare_reference.avg_fare_y10.1|d0}} | {{G9_fares.S1.one_fare_reference.P_V1|pct}} | {{G9_fares.S1.one_fare_reference.bcr.1|f2}} | {{G9_fares.S1.one_fare_reference.P_V3|pct}} |
-| One fare, $40 | {{G9_fares.S1.one_fare_40.riders_y10.1|f1}}M | | {{G9_fares.S1.one_fare_40.avg_fare_y10.1|d0}} | {{G9_fares.S1.one_fare_40.P_V1|pct}} | {{G9_fares.S1.one_fare_40.bcr.1|f2}} | {{G9_fares.S1.one_fare_40.P_V3|pct}} |
-| $40, $20 income card | {{G9_fares.S1.proposal_40_20.riders_y10.1|f1}}M | | {{G9_fares.S1.proposal_40_20.avg_fare_y10.1|d0}} | {{G9_fares.S1.proposal_40_20.P_V1|pct}} | {{G9_fares.S1.proposal_40_20.bcr.1|f2}} | {{G9_fares.S1.proposal_40_20.P_V3|pct}} |
-| $40, $20 card, first class $75 | {{G9_fares.S1.proposal_40_20_first_75.riders_y10.1|f1}}M | {{G9_fares.S1.proposal_40_20_first_75.riders_first_y10.1|f1}}M | {{G9_fares.S1.proposal_40_20_first_75.avg_fare_y10.1|d0}} | {{G9_fares.S1.proposal_40_20_first_75.P_V1|pct}} | {{G9_fares.S1.proposal_40_20_first_75.bcr.1|f2}} | {{G9_fares.S1.proposal_40_20_first_75.P_V3|pct}} |
-| $40, $20 card, first class $120 | {{G9_fares.S1.proposal_40_20_first_120.riders_y10.1|f1}}M | {{G9_fares.S1.proposal_40_20_first_120.riders_first_y10.1|f1}}M | {{G9_fares.S1.proposal_40_20_first_120.avg_fare_y10.1|d0}} | {{G9_fares.S1.proposal_40_20_first_120.P_V1|pct}} | {{G9_fares.S1.proposal_40_20_first_120.bcr.1|f2}} | {{G9_fares.S1.proposal_40_20_first_120.P_V3|pct}} |
-| Best tested for running costs: {{G9_fares.S1.best_for_v1.F_std|d0}}, half price card, first {{G9_fares.S1.best_for_v1.F_first|d0}} | {{G9_fares.S1.best_for_v1.riders_y10.1|f1}}M | {{G9_fares.S1.best_for_v1.riders_first_y10.1|f1}}M | {{G9_fares.S1.best_for_v1.avg_fare_y10.1|d0}} | {{G9_fares.S1.best_for_v1.P_V1|pct}} | {{G9_fares.S1.best_for_v1.bcr.1|f2}} | {{G9_fares.S1.best_for_v1.P_V3|pct}} |
-
-| Reference class (S2) | Riders, yr 10 | First class | Avg fare | Running costs covered | Ratio | P(V3) |
-|---|---|---|---|---|---|---|
-| One fare, sponsor's $130-180 | {{G9_fares.S2.one_fare_reference.riders_y10.1|f1}}M | | {{G9_fares.S2.one_fare_reference.avg_fare_y10.1|d0}} | {{G9_fares.S2.one_fare_reference.P_V1|pct}} | {{G9_fares.S2.one_fare_reference.bcr.1|f2}} | {{G9_fares.S2.one_fare_reference.P_V3|pct}} |
-| One fare, $40 | {{G9_fares.S2.one_fare_40.riders_y10.1|f1}}M | | {{G9_fares.S2.one_fare_40.avg_fare_y10.1|d0}} | {{G9_fares.S2.one_fare_40.P_V1|pct}} | {{G9_fares.S2.one_fare_40.bcr.1|f2}} | {{G9_fares.S2.one_fare_40.P_V3|pct}} |
-| $40, $20 card, first class $75 | {{G9_fares.S2.proposal_40_20_first_75.riders_y10.1|f1}}M | {{G9_fares.S2.proposal_40_20_first_75.riders_first_y10.1|f1}}M | {{G9_fares.S2.proposal_40_20_first_75.avg_fare_y10.1|d0}} | {{G9_fares.S2.proposal_40_20_first_75.P_V1|pct}} | {{G9_fares.S2.proposal_40_20_first_75.bcr.1|f2}} | {{G9_fares.S2.proposal_40_20_first_75.P_V3|pct}} |
-| Best tested for running costs: {{G9_fares.S2.best_for_v1.F_std|d0}}, half price card, first {{G9_fares.S2.best_for_v1.F_first|d0}} | {{G9_fares.S2.best_for_v1.riders_y10.1|f1}}M | {{G9_fares.S2.best_for_v1.riders_first_y10.1|f1}}M | {{G9_fares.S2.best_for_v1.avg_fare_y10.1|d0}} | {{G9_fares.S2.best_for_v1.P_V1|pct}} | {{G9_fares.S2.best_for_v1.bcr.1|f2}} | {{G9_fares.S2.best_for_v1.P_V3|pct}} |
-
-"Running costs covered" is the operating test (V1). Construction is repaid in
-none of these structures (P(V2) below 1% in every row). What the tables say:
-
-- A $40 fare roughly doubles ridership and lifts the social ratio a little,
-  because a cheaper ticket serves more people at nearly the same cost. It also
-  turns the operating test from likely to unlikely. At $40 the public would be
-  paying to run the trains as well as to build them.
-- The $20 income-qualified card adds about {{G9_fares.S1.proposal_40_20.riders_low_y10.1|f1}} million discounted trips a year
-  in S1. It barely moves ridership or the social ratio, and it costs the
-  operating test ({{G9_fares.S1.one_fare_40.P_V1|pct}} to {{G9_fares.S1.proposal_40_20.P_V1|pct}} of draws), through the
-  discount itself, leakage to people who are not eligible, and administration
-  (an assumed $3-30 a discounted trip).
-- First class earns its space. Added to the $40 and $20 fares at $75, it
-  carries about a quarter of riders and lifts the operating test from
-  {{G9_fares.S1.proposal_40_20.P_V1|pct}} to {{G9_fares.S1.proposal_40_20_first_75.P_V1|pct}} of draws. At $120 it carries
-  fewer and brings in less fare revenue, but the operating test does better still,
-  because each first-class seat takes the room of 1.77 standard seats and
-  costs more to serve. Price discrimination at a higher standard fare helps
-  the operating and social tests a little at once: the best structure tested
-  ({{G9_fares.S1.best_for_v1.F_std|d0}} standard, half price with the income card, {{G9_fares.S1.best_for_v1.F_first|d0}} first class)
-  covers running costs in {{G9_fares.S1.best_for_v1.P_V1|pct}} of S1 draws against {{G9_fares.S1.one_fare_reference.P_V1|pct}} for one fare.
-  It does not touch the construction gap.
-- If the two cabins are treated as unrelated products, the $75 first-class
-  case gains {{G9_fares.S1.proposal_first_75_nest_1.riders_y10.1|f1}} million riders against {{G9_fares.S1.proposal_40_20_first_75.riders_y10.1|f1}} million; that
-  gap is a modeling artifact, not evidence.
-- Ratios in this section come from a model in which business travelers are
-  less price sensitive, so they sit a little above the main results (section
-  8); compare rows within a table, not across sections. The first-class
-  calibration uses Brightline's sales while its Premium cars were full, so
-  first-class demand here is, if anything, understated.
-
-### 9.3 Other revenue (C9.4)
-
-Year-ten revenue beyond tickets at the $40/$20/$75 structure, S1 medians:
-food, parking, sponsorship, advertising and other station sales
-{{G9_fares.S1.extras_y10_m.ancillary.1|m0}} (Brightline's $4.52-9.56 per rider; station naming
-deals, $0.2-1.0 million a year each in transit, would sit inside its
-sponsorship line and are not added again); a co-brand credit card
-{{G9_fares.S1.extras_y10_m.card.1|m0}} (assumed 0-25% of what American Airlines receives per
-passenger from its card partner, $27.68; Brightline's Capital One terms are not
-public; part of an airline's card income buys award seats that displace paid
-fares, and that is not deducted, so this is an upper range); fiber on the
-right-of-way {{G9_fares.S1.extras_y10_m.fiber.1|m0}} (state DOT and MBTA rate cards,
-$488-18,480 a mile a year). A transmission tenant is set to zero: ERCOT's
-planned 765-kV path to Houston does not follow this alignment (if one
-appeared, 240 miles at $7,920-21,700 a mile would be $1.9-5.2 million a year).
-The total is about {{G9_fares.S1.extras_y10_m.total.1|m0}} a year. It matters for the operating
-test: without the card and the fiber lease the $40 proposal covers running
-costs in {{G9_fares.S1.proposal_first_75_no_extras.P_V1|pct}} of draws instead of {{G9_fares.S1.proposal_40_20_first_75.P_V1|pct}}. Against a construction
-gap of tens of billions it is a rounding error. The social test leaves these
-payments out, as it leaves out the ancillary revenue in the main model: most
-of them are transfers that would be spent elsewhere.
-
-A card program is worth more if the railway is part of a larger loyalty
-network (an airline partner, a hotel group) than as a single 240-mile line.
-None of the airline figures transfer directly.
-
-### 9.4 Taxes (C9.1)
-
-Annual yields at today's prices, assuming no one changes what they buy (an
-upper bound):
-
-| Tax | A year |
-|---|---|
-| 2% on groceries, statewide, less SNAP purchases | {{G9_funding.yields_b.grocery_2pct_state|b1}} ({{G9_funding.yields_b.interval_grocery_2pct_state.0|b1}}-{{G9_funding.yields_b.interval_grocery_2pct_state.2|b1}}) |
-| 2% on gasoline, statewide | {{G9_funding.yields_b.gasoline_2pct_state|b1}} ({{G9_funding.yields_b.interval_gasoline_2pct_state.0|b1}}-{{G9_funding.yields_b.interval_gasoline_2pct_state.2|b1}}) |
-| Both, statewide | {{G9_funding.yields_b.both_2pct_state|b1}} |
-| Both, only in the 22 Houston, DFW and Brazos counties ({{G9_funding.yields_b.corridor_pop_share|pc0}} of Texans) | {{G9_funding.yields_b.both_2pct_corridor|b1}} |
-| A 25% surcharge on the franchise (business margins) tax | {{G9_funding.yields_b.franchise_25pct_surcharge|b1}} |
-| Portland TriMet's 0.82% payroll tax on private wages in the Houston and DFW metros | {{G9_funding.yields_b.payroll_trimet_rate_two_metros|b1}} ({{G9_funding.yields_b.interval_payroll_trimet_rate_two_metros.2|b1}} on all wages) |
-
-The grocery base is the Comptroller's own valuation of the food exemption
-($4.30 billion of state tax in fiscal 2025, so about $68.8 billion of
-spending) less SNAP purchases, which federal rules keep untaxed (about
-{{G9_funding.yields_b.snap_carveout_b|b1}} a year, USDA, August 2026 times twelve); the low end
-uses the BLS spending survey instead. Gasoline is FHWA's 14.08 billion gallons at the current price, with the
-year's lowest and highest prices as the range; the
-franchise tax raised $7.08 billion in fiscal 2025; private wages in the two
-metros were $527 billion in 2024 (BLS QCEW).
-
-Collected for 30 years from 2027, growing 1-2% a year in real terms
-(assumed), and discounted at a 3.2% real rate, the tax's present value is set
-against the construction gap net of 50 years of operating cash. This is a
-present-value match, not a bond plan: no debt-service schedule or coverage
-test was built. At the study's main fares:
-
-| | S1 | S2 |
-|---|---|---|
-| Construction gap (present value, 2025) | {{G9_funding.S1_reference_fare_tax_backed_3_2.gap_b.1|b0}} | {{G9_funding.S2_reference_fare_tax_backed_3_2.gap_b.1|b0}} |
-| Share of draws in which statewide 2% on both covers it | {{G9_funding.S1_reference_fare_tax_backed_3_2.P_covers_both_2pct_state|pct}} | {{G9_funding.S2_reference_fare_tax_backed_3_2.P_covers_both_2pct_state|pct}} |
-| Same, if the base does not grow | {{G9_funding.S1_reference_fare_tax_backed_3_2.P_covers_both_2pct_state_no_growth|pct}} | {{G9_funding.S2_reference_fare_tax_backed_3_2.P_covers_both_2pct_state_no_growth|pct}} |
-| Same, corridor counties only | {{G9_funding.S1_reference_fare_tax_backed_3_2.P_covers_both_2pct_corridor|pct}} | {{G9_funding.S2_reference_fare_tax_backed_3_2.P_covers_both_2pct_corridor|pct}} |
-| Grocery-only rate that closes the median gap | {{G9_funding.S1_reference_fare_tax_backed_3_2.rate_needed_grocery_pct.1|f1}}% | {{G9_funding.S2_reference_fare_tax_backed_3_2.rate_needed_grocery_pct.1|f1}}% |
-| Franchise tax surcharge that closes it | {{G9_funding.S1_reference_fare_tax_backed_3_2.franchise_surcharge_needed_pct.1|f0}}% | {{G9_funding.S2_reference_fare_tax_backed_3_2.franchise_surcharge_needed_pct.1|f0}}% |
-| Payroll tax rate in the two metros that closes it | {{G9_funding.S1_reference_fare_tax_backed_3_2.payroll_rate_needed_pct.1|f2}}% | {{G9_funding.S2_reference_fare_tax_backed_3_2.payroll_rate_needed_pct.1|f2}}% |
-| Median ratio, with each public dollar (construction and operating shortfall, at the social rate) costing $1.25 | {{G9_funding.S1_reference_fare_tax_backed_3_2.bcr_mcpf_1_25.1|f2}} (from {{G9_funding.S1_reference_fare_tax_backed_3_2.bcr.1|f2}}) | {{G9_funding.S2_reference_fare_tax_backed_3_2.bcr_mcpf_1_25.1|f2}} (from {{G9_funding.S2_reference_fare_tax_backed_3_2.bcr.1|f2}}) |
-
-With the $40 proposal the gap grows to {{G9_funding.S1_proposal_tax_backed_3_2.gap_b.1|b0}} (S1), because the public also
-covers operating losses.
-
-So enough money exists. Thirty years of a statewide 2% tax on groceries and
-gasoline would match the gap in most draws; a payroll tax in the two metros of
-about a quarter to a third of a percent closes the median gap, and Portland's
-0.82% closes it in every draw. That answers a different question from the one this study
-asks. A tax decides who pays. It does not make the benefits larger than the
-costs; raising public money has its own cost (OMB Circular A-94 uses 25 cents
-on the dollar), so the ratio falls. Three practical problems follow:
-
-- Gasoline money cannot go to rail. Article 8, Section 7-a of the Texas
-  Constitution dedicates all taxes on motor fuels to roads and schools, and the
-  Comptroller reads a sales tax on fuel the same way. It would take a
-  constitutional amendment.
-- Groceries and motor fuel are exempt from sales tax today. Taxing groceries
-  may need a two-thirds vote under Article 8, Section 19 (untested), SNAP
-  purchases must stay untaxed under federal rules, and Houston and Dallas
-  already sit at the 8.25% cap.
-- Who pays. A 2% grocery tax would cost the poorest fifth of Texas households
-  about {{G9_funding.incidence_pct_income.grocery_2pct.0|f2}}% of income and the richest fifth
-  {{G9_funding.incidence_pct_income.grocery_2pct.4|f2}}% (scaled from the Comptroller's incidence study
-  of the food exemption, which includes SNAP purchases, so the poorest fifth's
-  figure is an upper bound); gasoline,
-  {{G9_funding.incidence_pct_income.gasoline_2pct.0|f2}}% and {{G9_funding.incidence_pct_income.gasoline_2pct.4|f2}}%. The households that would
-  carry the heaviest burden relative to income are the least likely to ride,
-  and a $20 fare for the poorest riders does not offset that.
-
-A business tax is the better-precedented route. London paid for part of
-Crossrail with a 2% supplement on larger business properties (about £4
-billion), Paris funds its transit with a payroll tax of up to 3.2%, Portland's
-TriMet with 0.82%, and Washington's Silver Line put 14% of its first phase on a
-commercial property district. A payroll levy of about a quarter to a third of a
-percent in the two metro areas closes the median gap; at Portland's 0.82% it
-covers the gap in {{G9_funding.S1_reference_fare_tax_backed_3_2.P_covers_payroll_trimet_rate_two_metros|pct}} of draws. The
-standard result in public finance is that a payroll tax is paid largely by
-workers through lower wages; no income incidence was computed here for the
-payroll or franchise options. Texas has no general payroll tax (employers pay
-state unemployment tax on the first $9,000 of each worker's wages) and no law
-letting a county or transit authority levy one, and whether the 2019
-constitutional ban on a personal income tax would reach a tax on wages is a
-question for counsel.
-
-## 10. Why Houston's energy industry might want it (C9.5)
-
-The full evidence memo is `notes/g9_energy.md`. The case, from strongest to
-weakest:
-
-- The two metros are specialized in opposite directions. Harris County has
-  34,059 oil and gas extraction jobs; Dallas, Tarrant and Collin together have
-  5,368. Dallas and Collin have 97,920 computer systems design jobs to Harris
-  County's 31,144, and the DFW metro has 2.9 times Houston's software
-  developers and 2.5 times its data scientists (BLS, 2024-2025; Austin adds
-  more but has no station on this line; these count jobs where people work).
-  Energy companies want software and data people; most of those jobs are up
-  the road. That complementarity is the
-  structural reason for a fast link, and it is real.
-- The author's hypothesis, that tech workers who moved to Dallas or Austin from
-  California and New York will not move again to Houston and would commute
-  some days a week, fits the evidence without being tested by it. About 91,000
-  Houston-area jobs are held by DFW residents in Census LEHD records (home and
-  work addresses, not commuters); 12% of employees hired since 2020 live more
-  than 50 miles from their employer, fully remote workers included, and 30% in
-  the information sector (Bloom and coauthors, 2025). Against it: ExxonMobil
-  has expected headquarters staff in the office five days a week since 2021,
-  which a 240-mile commute cannot meet; Exxon and Chevron are also building
-  large engineering and data science centers in Bengaluru; and IRS records show
-  fewer Californians moving to the DFW counties in 2023-24 than in 2021-22
-  (the IRS changed its matching method between those years).
-  Whether firms still expect people to prove commitment by moving is not
-  something this study found a source for; the five-day attendance policy is
-  the documented fact. As illustration only: 2,000 workers riding twice a week would be about 370,000
-  trips a year, under 6% of the sponsor's first-year forecast.
-- Business travel. About 3.7 million business trips a year cross between the
-  two regions (2017, all modes). An air day trip costs about $450 with
-  parking; at the sponsor's assumed fare a rail day trip is $260-360 before
-  station parking and saves about an hour each way (the fares are in different
-  price years, so the gap is indicative). How many of those trips are energy business is
-  not measured.
-- Headquarters consolidation. Exxon left Irving for Spring, Chevron is moving
-  from California, and others followed in 2026. Consolidation raises the value
-  of a link for staff left in North Texas after mergers, and also shows that
-  the largest firms have chosen to bring people to Houston rather than run two
-  headquarters.
-- Eminent domain. The Texas Pipeline Association filed in support of Texas
-  Central's legal position in *Miles* (2022), because the same condemnation
-  rules let pipelines cross private land. This is the best-documented energy
-  interest in the project, and it is an interest in the law, not the train.
-- Weak or negative: energy finance in Dallas (the largest upstream private
-  equity fund family checked is in Houston, and the new Dallas exchanges are
-  electronic); construction contracts (the named winners were civil and
-  electrical contractors, not energy firms); traction electricity (about $5
-  million a year to all generators); a transmission line on the right-of-way
-  (ERCOT's planned path runs through East Texas). Lost gasoline sales would be
-  about 0.2% of Texas gasoline at the sponsor's ridership, a weak reason to
-  oppose the line. Organized landowner opposition is the real one.
-
-One more reason, argued here rather than found in a source: the strongest
-version of the talent argument is the household. A data scientist whose spouse
-works in Dallas, or whose children are in school there, may be a hire a
-Houston firm cannot make today, and a 90-minute train would let that household keep
-two jobs in two cities on a two- or three-day office schedule. No source sizes
-it. If energy firms believe it, the test is cheap: commit to a corporate pass
-program or a station sponsorship before construction. This study found no
-public record of any doing so.
+{{@include paper/sections/11_sponsor.md}}
 
 {{@panel}}
 
-## 12. Gates and acceptance criteria
+{{@include paper/sections/13_browser.md}}
+
+## 14. Gates and acceptance criteria
 
 {{@gate_log}}
 
-## 13. Adversarial review
+## 15. Adversarial review
 
 {{@g7_review}}
 
-## 14. Limitations and reproducibility
+## 16. Limitations and reproducibility
 
 Limitations:
 
 - The car diversion share is a prior that does not respond to rail travel
-  time, frequency or station location. No US revealed-preference data on
-  drivers switching to 200-mph rail exist, and the sponsor's Texas
-  stated-preference survey is not public. A real mode-choice model by origin,
+  time, frequency or station location. The United States has no 200-mph
+  intercity line, so there is no domestic record of drivers switching to one,
+  and this study did not find the sponsor's Texas stated-preference survey in
+  public. A real mode-choice model by origin,
   purpose and party size could change the verdict.
 - The dollar scale of user benefits is set by the assumed reference fare
   (section 8), not measured.
@@ -857,8 +627,21 @@ Limitations:
 - Tax yields are static (no change in what people buy) and use statewide
   bases scaled by population for the corridor counties. The legal readings
   are the Comptroller's and the constitution's text [@txcpa_incidence_2025; @tx_const_art8], not counsel's.
-- Section 11's panel is role-play by a language model from one fact sheet.
+- Section 12's panel is role-play by a language model from one fact sheet.
 - The 2025 air figure straddles a change in the DOT sample from 10% to 40% [@bts_od40].
+- Section 9's non-tax mechanisms rest on assumed sizes (a 30% chance of a $1-4
+  billion grant, a $0-12 billion loan, a $0-5 billion bond issue) and an
+  assumed tax-exempt spread; the loan saving treats the whole private cost of
+  capital as the alternative, so it is an upper bound.
+- Section 10's ledger apportions benefits to the energy industry with assumed
+  shares (its share of business trips and of wider benefits), and its hiring
+  row is assumed at every step. Its present values use the social discount
+  rate, which is lower than a company's own. Its fuel margins are 2023-2025
+  medians, before the 2026 price shock; the share of crude value producers
+  lose and the share of diverted flyers' fuel actually saved are assumed; the
+  gas-for-power row is gross sales; diesel used in construction is not sized.
+- Station distances are straight lines between points set from OpenStreetMap;
+  no federal document gives station coordinates.
 
 Reproducibility: `scripts/run_all.py` regenerates `results/results.json` from
 the processed data in about five minutes; `scripts/render.py` fills the numbers in
@@ -873,6 +656,8 @@ from downloaded files with provenance records; their builder scripts are kept
 in `scripts/g9_builders/` but are not part of the one-command rebuild, and the
 BLS wage table is rebuilt by `scripts/fetch_g9_qcew.py`. Python 3.11+, numpy, scipy, pandas. Results generated
 {{meta.generated_utc|raw}}.
+
+{{@include paper/sections/16_statements.md}}
 
 ### Parameters
 

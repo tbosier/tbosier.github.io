@@ -481,7 +481,7 @@ export function simulate(spec, opts = {}) {
   const sc = Array.from({ length: NT }, () => new Float64Array(H));
   const [tNocf, tRevF, tOmF, tCapF, tRsF, tRsS, tCs, tFare, tCrash, tWider, tOmS, tCapS, tAir, tNet,
     tRid, tRidA, tRidC, tRidI, tVma, tGas, tJet, tGwh] = sc;
-  const bought = new Float64Array(H), kArr = new Int32Array(H);
+  const bought = new Float64Array(H), replArr = new Float64Array(H), kArr = new Int32Array(H);
 
   const csShare = lv.social_capex_share, omMult = lv.om_mult, dm = lv.demand_mult;
   const capMult = lv.capture_mult, catchup = lv.ref_catchup, am = lv.airline_margin;
@@ -590,7 +590,9 @@ export function simulate(spec, opts = {}) {
       let b = held - (j === 0 ? 0.0 : prevHeld);
       if (k === 1) b = b - FLEET0;
       bought[j] = b;
-      const repl = j >= life ? bought[j - life] + (kArr[j - life] === 1 ? FLEET0 : 0.0) : 0.0;
+      // every purchase is replaced at the end of its life, and so is every replacement
+      const repl = j >= life ? bought[j - life] + (kArr[j - life] === 1 ? FLEET0 : 0.0) + replArr[j - life] : 0.0;
+      replArr[j] = repl;
       const rs = (b + repl) * tsCost * 1e6;
       const fareRev = R * F;
       const revenue = fareRev * (1 + anc);

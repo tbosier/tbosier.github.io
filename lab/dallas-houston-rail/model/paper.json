@@ -1,0 +1,21 @@
+{
+ "about": "The paper's default runs (results.json main.S1_rate_7 and main.S2_rate_7), written by scripts/build_site.py for model/index.html. Medians are the 50th percentiles.",
+ "n_draws": 20000,
+ "seed": 20261202,
+ "S1": {
+  "P_V1": 0.80905,
+  "P_V2": 0.0,
+  "P_V3": 0.0017,
+  "bcr_median": 0.17596387851389095,
+  "riders_y10_median": 3.8936093804040306,
+  "opening_year_median": 2038.0
+ },
+ "S2": {
+  "P_V1": 0.9135,
+  "P_V2": 0.00575,
+  "P_V3": 0.02315,
+  "bcr_median": 0.3054413045660022,
+  "riders_y10_median": 5.733302712387356,
+  "opening_year_median": 2038.0
+ }
+}

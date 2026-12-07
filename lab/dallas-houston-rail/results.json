@@ -1,12 +1,13 @@
 {
  "meta": {
-  "generated_utc": "2026-12-03T16:57:20Z",
+  "generated_utc": "2026-12-05T19:40:49Z",
   "n_draws": 20000,
   "seed": 20261202,
   "dollars": "real 2024 USD",
   "time_zero": 2025,
-  "n_tests": 40,
-  "runtime_s": 261.9
+  "version": "0.4.0-draft",
+  "n_tests": 57,
+  "runtime_s": 1274.2
  },
  "parameters": [
   {
@@ -4384,7 +4385,7 @@
     536.3354020925856
    ],
    "worst_cum_cash_b": [
-    -4.442257478681498,
+    -4.757190728861691,
     -0.0987895557666077,
     0.0
    ],
@@ -4409,7 +4410,7 @@
     1631.495338275011
    ],
    "worst_cum_cash_b": [
-    -2.5145722285824266,
+    -2.5160121875630437,
     0.0,
     0.0
    ],
@@ -13185,5 +13186,2105 @@
    "source": "240 route-miles times $488 (Vermont, collected) to $18,480 (NCDOT and Maryland rate cards) per mile a year.",
    "note": ""
   }
- ]
+ ],
+ "G10_funding": {
+  "params": [
+   {
+    "name": "grant_award_b",
+    "cls": "assumed",
+    "distribution": "U(1, 4)",
+    "unit": "$B, if an award is made",
+    "source": "FSP-National's two largest HSR awards were $3.07B (California, terminated July 2025) and $3.0B (Brightline West), December 2023. The corridor's $63.9M grant was terminated April 14, 2025; the FY2027 budget requests $0 for FSP (notes/g10_funding_more.md)."
+   },
+   {
+    "name": "grant_prob",
+    "cls": "assumed",
+    "distribution": "0.3",
+    "unit": "probability that any award is made",
+    "source": "Judgment given the 2025 termination and a zeroed FY2027 request."
+   },
+   {
+    "name": "rrif_loan_b",
+    "cls": "assumed",
+    "distribution": "Tri(0, 6, 12)",
+    "unit": "$B RRIF loan",
+    "source": "Brightline West has a $6B RRIF request pending (October 2026); RRIF outstanding cap $35B."
+   },
+   {
+    "name": "rrif_rate_real",
+    "cls": "observed",
+    "distribution": "0.0325",
+    "unit": "real rate on the loan",
+    "source": "RRIF loans are at the Treasury rate of like maturity; 30-year TIPS 3.25% on 2026-12-01 (FRED DFII30)."
+   },
+   {
+    "name": "rrif_term",
+    "cls": "observed",
+    "distribution": "35",
+    "unit": "years of repayment",
+    "source": "RRIF allows up to 75 years after substantial completion; 35 used (TIFIA's maximum), the smaller saving."
+   },
+   {
+    "name": "pab_b",
+    "cls": "assumed",
+    "distribution": "Tri(0, 2, 5)",
+    "unit": "$B tax-exempt private activity bonds",
+    "source": "Brightline West $3.5B, Brightline Florida $1.15B (2017) and $2.2B (2024). USDOT cap $30B, $5.19B left in January 2024."
+   },
+   {
+    "name": "pab_saving_share",
+    "cls": "assumed",
+    "distribution": "U(0, 0.217)",
+    "unit": "PV saving per $ of bonds",
+    "source": "8% taxable yield against a tax-exempt yield 20-30% lower over 30 years saves 14.7-21.7% of principal; no published spread for comparable bonds was found, so the low end is zero."
+   }
+  ],
+  "S1": {
+   "gap_b": {
+    "mean": 29.198529429382102,
+    "median": 28.28984912390871,
+    "hdi_lo": 13.023542173288254,
+    "hdi_hi": 46.74246415412745,
+    "p_pos": 1.0,
+    "n_nonfinite": 0
+   },
+   "vc_in_gap_b": {
+    "mean": 0.49081714127939224,
+    "median": 0.4813833279331566,
+    "hdi_lo": 8.86905698932881e-05,
+    "hdi_hi": 0.9905394610246901,
+    "p_pos": 1.0,
+    "n_nonfinite": 0
+   },
+   "grant_pv_b": {
+    "mean": 0.4595153181033862,
+    "median": 0.0,
+    "hdi_lo": 0.0,
+    "hdi_hi": 2.146006514260764,
+    "p_pos": 0.29865,
+    "n_nonfinite": 0
+   },
+   "grant_share_of_gap": {
+    "mean": 0.017263004075578483,
+    "median": 0.0,
+    "hdi_lo": 0.0,
+    "hdi_hi": 0.08276970156696056,
+    "p_pos": 0.29865,
+    "n_nonfinite": 0
+   },
+   "rrif_pv_b": {
+    "mean": 1.0335953626434418,
+    "median": 0.9759410551268437,
+    "hdi_lo": 0.1313564627757978,
+    "hdi_hi": 2.054414992158214,
+    "p_pos": 1.0,
+    "n_nonfinite": 0
+   },
+   "rrif_share_of_gap": {
+    "mean": 0.03960057643646049,
+    "median": 0.03451750184027834,
+    "hdi_lo": 0.0018151788667425727,
+    "hdi_hi": 0.0887867361040437,
+    "p_pos": 1.0,
+    "n_nonfinite": 0
+   },
+   "pab_pv_b": {
+    "mean": 0.15434107453559295,
+    "median": 0.12733901487076676,
+    "hdi_lo": 5.639031938740218e-06,
+    "hdi_hi": 0.39286964509609434,
+    "p_pos": 1.0,
+    "n_nonfinite": 0
+   },
+   "pab_share_of_gap": {
+    "mean": 0.005775291142246629,
+    "median": 0.004493676198998953,
+    "hdi_lo": 7.810898721973394e-07,
+    "hdi_hi": 0.015513624928089,
+    "p_pos": 1.0,
+    "n_nonfinite": 0
+   },
+   "total_pv_b": {
+    "mean": 1.647451755282421,
+    "median": 1.4351797203546286,
+    "hdi_lo": 0.23012912216715595,
+    "hdi_hi": 3.5178158911695823,
+    "p_pos": 1.0,
+    "n_nonfinite": 0
+   },
+   "total_share_of_gap": {
+    "mean": 0.0626388716542856,
+    "median": 0.05220814677515126,
+    "hdi_lo": 0.004250918720676859,
+    "hdi_hi": 0.14668838610376164,
+    "p_pos": 1.0,
+    "n_nonfinite": 0
+   },
+   "P_grant_any": 0.29865,
+   "P_stack_covers": 0.0,
+   "rest_b": {
+    "mean": 27.551077674099687,
+    "median": 26.645667520054133,
+    "hdi_lo": 11.640964521453753,
+    "hdi_hi": 45.78531563125297,
+    "p_pos": 1.0,
+    "n_nonfinite": 0
+   },
+   "payroll_rate_for_rest_pct": {
+    "mean": 0.33999871251813024,
+    "median": 0.33026811602568695,
+    "hdi_lo": 0.14025921212683543,
+    "hdi_hi": 0.5549016176719772,
+    "p_pos": 1.0,
+    "n_nonfinite": 0
+   },
+   "grocery_rate_for_rest_pct": {
+    "mean": 2.8506215509119004,
+    "median": 2.7690381594362417,
+    "hdi_lo": 1.1759630789230129,
+    "hdi_hi": 4.652413234909719,
+    "p_pos": 1.0,
+    "n_nonfinite": 0
+   },
+   "P_rest_covered_by_both_2pct_state": 0.72255
+  },
+  "S2": {
+   "gap_b": {
+    "mean": 25.311722409800534,
+    "median": 24.764252647100733,
+    "hdi_lo": 7.425527113799553,
+    "hdi_hi": 46.83339611607684,
+    "p_pos": 0.99425,
+    "n_nonfinite": 0
+   },
+   "vc_in_gap_b": {
+    "mean": 0.49081714127939224,
+    "median": 0.4813833279331566,
+    "hdi_lo": 8.86905698932881e-05,
+    "hdi_hi": 0.9905394610246901,
+    "p_pos": 1.0,
+    "n_nonfinite": 0
+   },
+   "grant_pv_b": {
+    "mean": 0.4595153181033862,
+    "median": 0.0,
+    "hdi_lo": 0.0,
+    "hdi_hi": 2.146006514260764,
+    "p_pos": 0.29865,
+    "n_nonfinite": 0
+   },
+   "grant_share_of_gap": {
+    "mean": 0.030493329829063817,
+    "median": 0.0,
+    "hdi_lo": 0.0,
+    "hdi_hi": 0.1076694548139663,
+    "p_pos": 0.3026,
+    "n_nonfinite": 0
+   },
+   "rrif_pv_b": {
+    "mean": 1.0335953626434418,
+    "median": 0.9759410551268437,
+    "hdi_lo": 0.1313564627757978,
+    "hdi_hi": 2.054414992158214,
+    "p_pos": 1.0,
+    "n_nonfinite": 0
+   },
+   "rrif_share_of_gap": {
+    "mean": 0.06157801083098902,
+    "median": 0.04026277365185471,
+    "hdi_lo": 0.001024359845872204,
+    "hdi_hi": 0.12406733435012182,
+    "p_pos": 1.0,
+    "n_nonfinite": 0
+   },
+   "pab_pv_b": {
+    "mean": 0.15434107453559295,
+    "median": 0.12733901487076676,
+    "hdi_lo": 5.639031938740218e-06,
+    "hdi_hi": 0.39286964509609434,
+    "p_pos": 1.0,
+    "n_nonfinite": 0
+   },
+   "pab_share_of_gap": {
+    "mean": 0.015387891673372041,
+    "median": 0.005250574366065772,
+    "hdi_lo": 1.6485220140806324e-07,
+    "hdi_hi": 0.022351259988089185,
+    "p_pos": 1.0,
+    "n_nonfinite": 0
+   },
+   "total_pv_b": {
+    "mean": 1.647451755282421,
+    "median": 1.4351797203546286,
+    "hdi_lo": 0.23012912216715595,
+    "hdi_hi": 3.5178158911695823,
+    "p_pos": 1.0,
+    "n_nonfinite": 0
+   },
+   "total_share_of_gap": {
+    "mean": 0.09595923233342488,
+    "median": 0.06123885108400086,
+    "hdi_lo": 0.00384668256072665,
+    "hdi_hi": 0.20652313531580518,
+    "p_pos": 1.0,
+    "n_nonfinite": 0
+   },
+   "P_grant_any": 0.29865,
+   "P_stack_covers": 0.00815,
+   "rest_b": {
+    "mean": 23.67527161504693,
+    "median": 23.070122808582255,
+    "hdi_lo": 5.437089238750623,
+    "hdi_hi": 45.138613173710155,
+    "p_pos": 0.99185,
+    "n_nonfinite": 0
+   },
+   "payroll_rate_for_rest_pct": {
+    "mean": 0.293852597912152,
+    "median": 0.2884520640187589,
+    "hdi_lo": 0.05251774492455264,
+    "hdi_hi": 0.5443625926938097,
+    "p_pos": 0.99185,
+    "n_nonfinite": 0
+   },
+   "grocery_rate_for_rest_pct": {
+    "mean": 2.4637227070533743,
+    "median": 2.41844348176185,
+    "hdi_lo": 0.4403199482093354,
+    "hdi_hi": 4.564051806991779,
+    "p_pos": 0.99185,
+    "n_nonfinite": 0
+   },
+   "P_rest_covered_by_both_2pct_state": 0.808
+  }
+ },
+ "G10_ledger": {
+  "params": [
+   {
+    "name": "biz_share_air",
+    "cls": "assumed",
+    "distribution": "U(0.35, 0.65)",
+    "unit": "share of air-diverted riders on business",
+    "source": "As in the tiered-fare model (tiers.py): no Dallas-Houston air-only survey was found."
+   },
+   {
+    "name": "biz_share_car",
+    "cls": "assumed",
+    "distribution": "U(0.18, 0.26)",
+    "unit": "share of car-diverted riders on business",
+    "source": "Assumed around the sponsor's survey (FEIS App. J): business is 23% of North Texas-Houston trips by all modes in 2017 and 26% in 2050. No car-only figure was found; the low end of 18% is a judgment."
+   },
+   {
+    "name": "energy_share_biz",
+    "cls": "assumed",
+    "distribution": "Tri(0.03, 0.08, 0.15)",
+    "unit": "energy firms' share of business riders",
+    "source": "No source splits these trips by industry. Anchors: oil and gas is 3.6% of Harris County private jobs (QCEW 2024), Houston's energy and mining cluster 9.4% of metro jobs (Dallas Fed), oil and gas extraction 3.8% of metro GDP (Greater Houston Partnership 2024); energy firms travel more than average."
+   },
+   {
+    "name": "web_share",
+    "cls": "assumed",
+    "distribution": "Tri(0.02, 0.08, 0.2)",
+    "unit": "wider economic benefits / user benefits",
+    "source": "UK TAG: productivity impacts 10-30% of user benefits where relevant; HS2 Phase One 24.2%. A 150-minute door-to-door trip is past every distance-decay threshold found (45, 80 minutes), so lower here."
+   },
+   {
+    "name": "energy_share_web",
+    "cls": "assumed",
+    "distribution": "Tri(0.02, 0.04, 0.12)",
+    "unit": "oil and gas share of those wider benefits",
+    "source": "Oil and gas extraction is 3.8% of Houston metro GDP and a smaller share of DFW's; the high end allows for the broader energy cluster."
+   },
+   {
+    "name": "hires_per_year",
+    "cls": "assumed",
+    "distribution": "lognormal, 90% in [1.2, 1175]",
+    "unit": "energy hires a year the train makes possible",
+    "source": "Chain: Houston energy jobs x tech share x external hire rate x share of hires who live in DFW and would not move x share at employers allowing 1-3 office days (notes/g10_gains.md item 4). Every link assumed; the 5th and 95th percentiles are the chain's low and high products."
+   },
+   {
+    "name": "gain_per_hire",
+    "cls": "assumed",
+    "distribution": "lognormal, 90% in [1200, 85466]",
+    "unit": "$ per train-enabled hire, one time",
+    "source": "SHRM 2025 median cost per hire $1,200 (non-executive) to Worldwide ERC's $85,466 domestic homeowner transfer (unverified, site returned 403); Atlas 2024 most common lump sum $10,000-12,499."
+   },
+   {
+    "name": "carbon_price",
+    "cls": "assumed",
+    "distribution": "U(0, 135)",
+    "unit": "$ per tonne CO2, internal",
+    "source": "ConocoPhillips $60 (sensitivity), Occidental $50 shadow, BP $67 (2026) to $135 (2030), Shell $50-230 (2050), ExxonMobil none where no policy exists; none covers Scope 3 business travel."
+   },
+   {
+    "name": "kwh_per_seat_km_ledger",
+    "cls": "estimated",
+    "distribution": "U(0.036, 0.059)",
+    "unit": "kWh per seat-km, for traction sales",
+    "source": "The model's 0.036-0.050 widened to the 0.059 implied by the sponsor's Draft EIS (248,200 MWh a year for trains alone at 80 trains a day)."
+   },
+   {
+    "name": "og_share_franchise",
+    "cls": "observed",
+    "distribution": "Tri(0.0554, 0.063, 0.1611)",
+    "unit": "mining share of franchise tax",
+    "source": "Comptroller, Tax Exemptions and Tax Incidence 2025, Table 20: mining 6.3% (FY2027 forecast); 5.54% (2019) to 16.11% (2007)."
+   },
+   {
+    "name": "og_share_payroll",
+    "cls": "estimated",
+    "distribution": "U(0.0369, 0.0511)",
+    "unit": "oil and gas share of private wages, two metros",
+    "source": "BLS QCEW 2024, NAICS 211, 213, 324, 486 in the Houston and DFW metros; a floor where counties are suppressed."
+   },
+   {
+    "name": "gas_refining_margin",
+    "cls": "observed",
+    "distribution": "Tri(0.28, 0.48, 0.75)",
+    "unit": "$ per gallon of gasoline",
+    "source": "EIA Gulf Coast conventional gasoline spot minus WTI/42, monthly 2023-2025 (p10, median, p90). Gross of refinery operating cost, so an upper bound on what refiners lose per gallon."
+   },
+   {
+    "name": "gas_marketing_margin",
+    "cls": "observed",
+    "distribution": "Tri(0.12, 0.24, 0.34)",
+    "unit": "$ per gallon of gasoline",
+    "source": "EIA Texas retail minus Gulf Coast spot minus $0.384 of tax, monthly 2023-2025. Goes to wholesalers and retailers, many of them not oil companies."
+   },
+   {
+    "name": "crude_cost_per_gal",
+    "cls": "observed",
+    "distribution": "Tri(1.5, 1.74, 1.94)",
+    "unit": "$ per gallon of product",
+    "source": "EIA WTI spot / 42, monthly 2023-2025."
+   },
+   {
+    "name": "crude_loss_share",
+    "cls": "assumed",
+    "distribution": "U(0, 0.2)",
+    "unit": "share of the crude value producers lose",
+    "source": "No sourced elasticity was found. The lost gallons are about 0.1-0.2% of Texas gasoline; Gulf Coast refiners export much of their output, so producers probably lose little of the crude value."
+   },
+   {
+    "name": "jet_refining_margin",
+    "cls": "observed",
+    "distribution": "Tri(0.41, 0.57, 0.95)",
+    "unit": "$ per gallon of jet fuel",
+    "source": "EIA Gulf Coast kerosene-type jet spot minus WTI/42, monthly 2023-2025."
+   },
+   {
+    "name": "jet_gal_per_pax_ledger",
+    "cls": "estimated",
+    "distribution": "Tri(6, 7.5, 9.5)",
+    "unit": "gallons per Dallas-Houston passenger",
+    "source": "FAA fuel burn per block hour (Table 3-8) x 2025 T-100 block times gives about 9.0; ICCT 36 passenger-miles per gallon over 224 miles gives 6.2. The model uses 6.7 for emissions."
+   },
+   {
+    "name": "flight_cut_passthrough",
+    "cls": "assumed",
+    "distribution": "U(0.3, 1)",
+    "unit": "share of diverted flyers' fuel not burned",
+    "source": "Airlines cut flights only as loads fall; fewer passengers on the same flights save little fuel."
+   },
+   {
+    "name": "tx_retail_gasoline",
+    "cls": "observed",
+    "distribution": "Tri(2.58, 2.75, 3.21)",
+    "unit": "$ per gallon, Texas retail",
+    "source": "EIA Texas regular, monthly 2023-2025; the January-November 2026 mean was 3.37."
+   },
+   {
+    "name": "tx_fuel_tax",
+    "cls": "observed",
+    "distribution": "0.2",
+    "unit": "$ per gallon, Texas motor fuel tax",
+    "source": "Tax Code 162.102; jet fuel put into aircraft is exempt from it."
+   },
+   {
+    "name": "fed_gas_tax",
+    "cls": "observed",
+    "distribution": "0.184",
+    "unit": "$ per gallon, federal gasoline excise",
+    "source": "IRS Form 720 (Rev. June 2026), line 62."
+   },
+   {
+    "name": "fed_jet_tax",
+    "cls": "observed",
+    "distribution": "0.044",
+    "unit": "$ per gallon, federal commercial jet fuel excise",
+    "source": "IRS Form 720 (Rev. June 2026), line 77."
+   },
+   {
+    "name": "henry_hub",
+    "cls": "observed",
+    "distribution": "Tri(2.2, 2.9, 3.5)",
+    "unit": "$ per MMBtu",
+    "source": "EIA STEO November 2026: $2.88 forecast for 2027; 2024 and 2025 annual spot averages 2.19 and 3.52."
+   },
+   {
+    "name": "gas_share_marginal",
+    "cls": "assumed",
+    "distribution": "U(0.44, 0.85)",
+    "unit": "share of the line's power made from gas",
+    "source": "ERCOT's average gas share was 44% in 2021-2025 (EIA). Added load is met more often by gas than the average, but no measured share of hours with gas at the margin was found."
+   },
+   {
+    "name": "gas_heat_rate",
+    "cls": "observed",
+    "distribution": "U(7.689, 7.781)",
+    "unit": "MMBtu per MWh",
+    "source": "EIA Electric Power Annual Table 8.1, natural gas average operating heat rate 2021-2025: 7,689-7,781 Btu/kWh."
+   },
+   {
+    "name": "facilities_mult",
+    "cls": "estimated",
+    "distribution": "U(1, 1.88)",
+    "unit": "whole-system power / train power",
+    "source": "Sponsor's DEIS Table 3.9-15: 467,143 MWh a year in all, 248,200 for trains alone."
+   },
+   {
+    "name": "jet_spot_price",
+    "cls": "observed",
+    "distribution": "Tri(2, 2.31, 2.84)",
+    "unit": "$ per gallon of jet fuel",
+    "source": "EIA Gulf Coast kerosene-type jet spot, monthly 2023-2025 (p10, median, p90)."
+   },
+   {
+    "name": "full_cost_per_mile",
+    "cls": "observed",
+    "distribution": "0.664",
+    "unit": "$ per mile, all costs of owning a car",
+    "source": "AAA Your Driving Costs 2025, medium sedan (gas), 15,000 miles a year. Saved only by a household that gives up a car, so an upper bound."
+   },
+   {
+    "name": "nonfuel_cost_per_mile",
+    "cls": "observed",
+    "distribution": "0.1899",
+    "unit": "$ per mile, maintenance and wear",
+    "source": "AAA Your Driving Costs 2025, medium sedan: maintenance 11.91 cents plus the depreciation that varies with miles (g9 inputs)."
+   }
+  ],
+  "rows": [
+   {
+    "key": "loss_gas_refining",
+    "side": "loss",
+    "label": "Refiners: margin on gasoline drivers stop buying",
+    "note": "Gallons not burned x the Gulf Coast gasoline crack spread."
+   },
+   {
+    "key": "loss_gas_marketing",
+    "side": "loss",
+    "label": "Wholesalers and stations: margin on that gasoline",
+    "note": "Gallons x the Texas distribution and marketing margin. Much of it goes to retailers that are not oil companies."
+   },
+   {
+    "key": "loss_jet_refining",
+    "side": "loss",
+    "label": "Refiners: margin on jet fuel airlines stop buying",
+    "note": "Diverted flyers x gallons per passenger x the share of that fuel actually saved x the jet crack spread."
+   },
+   {
+    "key": "loss_crude",
+    "side": "loss",
+    "label": "Crude producers: lost value of the oil in those gallons",
+    "note": "Gasoline and jet gallons x the crude cost per gallon x an assumed share producers lose."
+   },
+   {
+    "key": "gain_biz_travel",
+    "side": "gain",
+    "label": "Energy firms: travel time and money saved by their staff",
+    "note": "Riders' consumer surplus x the business share x the energy firms' share of business trips. Already inside the model's user benefits: an attribution, not an addition."
+   },
+   {
+    "key": "gain_web",
+    "side": "gain",
+    "label": "Energy firms: their share of wider economic benefits",
+    "note": "Consumer surplus x wider benefits as a share of user benefits x the oil and gas share. The base model counts none."
+   },
+   {
+    "key": "gain_gas_power",
+    "side": "gain",
+    "label": "Gas producers: gas burned to make the line's power",
+    "note": "Train power x whole-system multiplier x gas share x heat rate x Henry Hub. Gross sales, not margin, so an upper bound."
+   },
+   {
+    "key": "info_hiring",
+    "side": "info",
+    "label": "Illustration only: energy hires the train makes possible",
+    "note": "Hires a year x one-time gain per hire. No source sizes any link of the chain, so it is not in the totals; it also overlaps the wider benefits."
+   },
+   {
+    "key": "info_fuel_spend",
+    "side": "info",
+    "label": "Drivers who switch: gasoline no longer bought",
+    "note": "Gallons x the Texas retail price, taxes included."
+   },
+   {
+    "key": "info_running_cost",
+    "side": "info",
+    "label": "Drivers who switch: maintenance and wear avoided",
+    "note": "Vehicle-miles avoided x 19 cents a mile (AAA). Insurance and registration are fixed and not saved."
+   },
+   {
+    "key": "info_full_cost",
+    "side": "info",
+    "label": "Drivers who switch: full cost of the car miles avoided (bound)",
+    "note": "Vehicle-miles avoided x AAA's 66 cents a mile. Only a household that gives up a car saves all of it."
+   },
+   {
+    "key": "info_fares_drivers",
+    "side": "info",
+    "label": "Drivers who switch: fares they pay the railway",
+    "note": "Riders who would have driven x the average fare."
+   },
+   {
+    "key": "info_tx_fuel_tax",
+    "side": "info",
+    "label": "Texas: motor fuel tax not collected",
+    "note": "Gasoline gallons x 20 cents. The tax is dedicated to roads and schools."
+   },
+   {
+    "key": "info_fed_fuel_tax",
+    "side": "info",
+    "label": "Federal: fuel excise not collected",
+    "note": "Gasoline x 18.4 cents plus the jet fuel saved x 4.4 cents."
+   },
+   {
+    "key": "info_power_sales",
+    "side": "info",
+    "label": "Generators: wholesale power sold to the line",
+    "note": "Train power x whole-system multiplier x the ERCOT all-in wholesale price."
+   },
+   {
+    "key": "info_carbon_value",
+    "side": "info",
+    "label": "Energy firms: internal carbon value of their staff's avoided emissions",
+    "note": "Net CO2 avoided x the business and energy shares x an internal carbon price. No firm applies its price to business travel, so this is on no one's books."
+   },
+   {
+    "key": "info_gas_revenue",
+    "side": "info",
+    "label": "Fuel sellers: gasoline sales revenue lost, before tax",
+    "note": "Gallons x (Texas retail price - state and federal tax). Revenue, not margin: most of it pays for crude and refining costs."
+   },
+   {
+    "key": "info_jet_revenue",
+    "side": "info",
+    "label": "Refiners: jet fuel sales revenue lost",
+    "note": "Jet fuel saved x the Gulf Coast jet spot price. Revenue, not margin."
+   },
+   {
+    "key": "info_crude_value",
+    "side": "info",
+    "label": "Bound: the full crude value of the lost gallons",
+    "note": "What producers would lose if every lost gallon cut crude sales one for one."
+   },
+   {
+    "key": "info_tax_payroll_og",
+    "side": "info",
+    "label": "If a two-metro payroll tax closes the gap: oil and gas firms' share",
+    "note": "PV at the cost of capital (the gap's basis), not the social rate. Year-10 column is the first year's levy."
+   },
+   {
+    "key": "info_tax_franchise_og",
+    "side": "info",
+    "label": "If a franchise-tax surcharge closes the gap: the mining sector's share",
+    "note": "As above, with the mining share of franchise tax. Statutory incidence only."
+   }
+  ],
+  "totals": [
+   {
+    "key": "loss",
+    "label": "Energy industry losses",
+    "note": "Sum of the loss rows."
+   },
+   {
+    "key": "gain_core",
+    "label": "Energy industry gains the base model counts",
+    "note": "Staff travel only: an attribution of user benefits the base model already counts."
+   },
+   {
+    "key": "gain_wide",
+    "label": "Energy industry gains, with the sensitivities",
+    "note": "Adds wider economic benefits (zero in the base model) and gross gas sales (not margin)."
+   },
+   {
+    "key": "net_core",
+    "label": "Net for the energy industry, base-model gains",
+    "note": "Per draw: staff travel minus losses."
+   },
+   {
+    "key": "net_wide",
+    "label": "Net for the energy industry, with the sensitivities",
+    "note": "Per draw: all gain rows minus losses. Gross gas sales make it an upper bound."
+   }
+  ],
+  "S1": {
+   "rows": {
+    "loss_gas_refining": {
+     "y10_m": {
+      "mean": 7.37941995624456,
+      "median": 6.36047148256623,
+      "hdi_lo": 0.609304166607509,
+      "hdi_hi": 16.466725484636356,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 38.110759591359596,
+      "median": 32.7888045778123,
+      "hdi_lo": 3.1383958885072767,
+      "hdi_hi": 85.57887132000192,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "loss_gas_marketing": {
+     "y10_m": {
+      "mean": 3.425553413577816,
+      "median": 2.9639257418822917,
+      "hdi_lo": 0.29948358926596585,
+      "hdi_hi": 7.6231071556232886,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 17.687320173926647,
+      "median": 15.182304451317272,
+      "hdi_lo": 1.422373642105312,
+      "hdi_hi": 39.67486161418359,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "loss_jet_refining": {
+     "y10_m": {
+      "mean": 2.6175921029955096,
+      "median": 2.4829658325561397,
+      "hdi_lo": 0.8510558506298869,
+      "hdi_hi": 4.656650831232888,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 13.516934621931904,
+      "median": 12.726220080365733,
+      "hdi_lo": 4.106444290215142,
+      "hdi_hi": 24.399134257650015,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "loss_crude": {
+     "y10_m": {
+      "mean": 3.2383113021427095,
+      "median": 2.667872308562116,
+      "hdi_lo": 0.00031257557642174274,
+      "hdi_hi": 8.259591762472342,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 16.724158544551265,
+      "median": 13.728067226475183,
+      "hdi_lo": 0.002198199404517569,
+      "hdi_hi": 42.8935100867791,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "gain_biz_travel": {
+     "y10_m": {
+      "mean": 15.656532256762485,
+      "median": 12.223467967627855,
+      "hdi_lo": 1.644835195724399,
+      "hdi_hi": 39.00660157800614,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 80.85392383990786,
+      "median": 62.947356928312246,
+      "hdi_lo": 8.327825743952307,
+      "hdi_hi": 203.729073145624,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "gain_web": {
+     "y10_m": {
+      "mean": 3.9128410549828856,
+      "median": 2.7518289597258065,
+      "hdi_lo": 0.13915023993140016,
+      "hdi_hi": 11.021132172468587,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 20.230257045247185,
+      "median": 14.167477029097938,
+      "hdi_lo": 0.6232603488251762,
+      "hdi_hi": 56.60582447903382,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "gain_gas_power": {
+     "y10_m": {
+      "mean": 3.2934865678011644,
+      "median": 3.0927673571188308,
+      "hdi_lo": 1.3919545311368062,
+      "hdi_hi": 5.6663145029813435,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 17.758042773803,
+      "median": 16.68128400472184,
+      "hdi_lo": 6.9778806308121535,
+      "hdi_hi": 30.935536080186605,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "info_hiring": {
+     "y10_m": {
+      "mean": 7.236707252414437,
+      "median": 0.37380735045039093,
+      "hdi_lo": 4.818333494279379e-05,
+      "hdi_hi": 22.67324660533167,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 38.98234619402296,
+      "median": 1.970280933971971,
+      "hdi_lo": 0.00024811097295349697,
+      "hdi_hi": 120.56623110612666,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "info_fuel_spend": {
+     "y10_m": {
+      "mean": 41.75580787816436,
+      "median": 36.817991214100545,
+      "hdi_lo": 3.8342015658909316,
+      "hdi_hi": 89.23855720004505,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 215.6453584675921,
+      "median": 189.1359232394429,
+      "hdi_lo": 19.296991997636827,
+      "hdi_hi": 466.83552746162536,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "info_running_cost": {
+     "y10_m": {
+      "mean": 65.1526500379984,
+      "median": 57.49935104183964,
+      "hdi_lo": 6.505847500960289,
+      "hdi_hi": 139.32313926661965,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 336.5004730639482,
+      "median": 295.1854792736111,
+      "hdi_lo": 32.833117185006564,
+      "hdi_hi": 725.5648310966334,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "info_full_cost": {
+     "y10_m": {
+      "mean": 227.8112671154868,
+      "median": 201.05091675503695,
+      "hdi_lo": 22.748197686348774,
+      "hdi_hi": 487.15410465000235,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 1176.5998636885815,
+      "median": 1032.1388006196828,
+      "hdi_lo": 114.80352717664222,
+      "hdi_hi": 2536.993406256791,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "info_fares_drivers": {
+     "y10_m": {
+      "mean": 328.3464252202837,
+      "median": 290.8839801652881,
+      "hdi_lo": 37.3607372337031,
+      "hdi_hi": 699.7960919091005,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 1695.9284350710645,
+      "median": 1494.3304689897952,
+      "hdi_lo": 187.1565101281398,
+      "hdi_hi": 3656.5901092624226,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "info_tx_fuel_tax": {
+     "y10_m": {
+      "mean": 2.9323868179833026,
+      "median": 2.5879275660982004,
+      "hdi_lo": 0.29281481935882986,
+      "hdi_hi": 6.270648036376304,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 15.145194414691863,
+      "median": 13.285691491860812,
+      "hdi_lo": 1.4777510963938092,
+      "hdi_hi": 32.656181215333014,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "info_fed_fuel_tax": {
+     "y10_m": {
+      "mean": 2.876884367780423,
+      "median": 2.5604743611218073,
+      "hdi_lo": 0.39693109942569255,
+      "hdi_hi": 5.920957172642124,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 14.858274735819775,
+      "median": 13.143188696749686,
+      "hdi_lo": 2.1105976790472836,
+      "hdi_hi": 31.012924759479368,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "info_power_sales": {
+     "y10_m": {
+      "mean": 7.836435314829987,
+      "median": 7.523156812971471,
+      "hdi_lo": 3.8652728568256007,
+      "hdi_hi": 11.962952592116853,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 42.25044461077393,
+      "median": 40.41354446016352,
+      "hdi_lo": 20.806053993245666,
+      "hdi_hi": 67.49608794219533,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "info_carbon_value": {
+     "y10_m": {
+      "mean": 0.1369890606633171,
+      "median": 0.09245064124488316,
+      "hdi_lo": -0.05935224781078228,
+      "hdi_hi": 0.49250618336309054,
+      "p_pos": 0.9224,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 0.6786229983466202,
+      "median": 0.45159255932500725,
+      "hdi_lo": -0.4007942114084409,
+      "hdi_hi": 2.459491152026804,
+      "p_pos": 0.91215,
+      "n_nonfinite": 0
+     }
+    },
+    "info_gas_revenue": {
+     "y10_m": {
+      "mean": 36.12562518763642,
+      "median": 31.84235247184444,
+      "hdi_lo": 3.355026372518028,
+      "hdi_hi": 77.29659696265297,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 186.56658519138372,
+      "median": 163.52714999614847,
+      "hdi_lo": 17.94172783575653,
+      "hdi_hi": 405.71777379463725,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "info_jet_revenue": {
+     "y10_m": {
+      "mean": 9.703783231878942,
+      "median": 9.405811291385493,
+      "hdi_lo": 3.8067578767665022,
+      "hdi_hi": 16.40371801305183,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 50.110423528817115,
+      "median": 48.24485693141898,
+      "hdi_lo": 17.89205107752662,
+      "hdi_hi": 85.8518440496396,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "info_crude_value": {
+     "y10_m": {
+      "mean": 32.333714729741494,
+      "median": 29.341689102167567,
+      "hdi_lo": 7.721911860951049,
+      "hdi_hi": 62.029277476276675,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 166.9963408838121,
+      "median": 150.7808861310796,
+      "hdi_lo": 42.77831800572896,
+      "hdi_hi": 328.8702037721183,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "info_tax_payroll_og": {
+     "y10_m": {
+      "mean": 78.97036398323893,
+      "median": 76.36980665064326,
+      "hdi_lo": 31.22420807595615,
+      "hdi_hi": 130.94015926226515,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 1213.1477875787712,
+      "median": 1166.4590066003843,
+      "hdi_lo": 489.30343453609515,
+      "hdi_hi": 2044.2823504088515,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "info_tax_franchise_og": {
+     "y10_m": {
+      "mean": 167.79292066875047,
+      "median": 155.1482772928157,
+      "hdi_lo": 53.17568353151287,
+      "hdi_hi": 312.05861879936026,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 2578.6883467414195,
+      "median": 2381.4857054405,
+      "hdi_lo": 821.3342704927267,
+      "hdi_hi": 4836.5390132071325,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    }
+   },
+   "totals": {
+    "loss": {
+     "y10_m": {
+      "mean": 16.660876774960595,
+      "median": 14.930287678516027,
+      "hdi_lo": 4.060382026810448,
+      "hdi_hi": 33.77048323335595,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 86.03917293176941,
+      "median": 76.70397908349747,
+      "hdi_lo": 16.95755989664881,
+      "hdi_hi": 172.3912628438878,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "gain_core": {
+     "y10_m": {
+      "mean": 15.656532256762485,
+      "median": 12.223467967627855,
+      "hdi_lo": 1.644835195724399,
+      "hdi_hi": 39.00660157800614,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 80.85392383990786,
+      "median": 62.947356928312246,
+      "hdi_lo": 8.327825743952307,
+      "hdi_hi": 203.729073145624,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "gain_wide": {
+     "y10_m": {
+      "mean": 22.862859879546537,
+      "median": 18.663363542679484,
+      "hdi_lo": 5.428105121605171,
+      "hdi_hi": 52.67540811847315,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 118.84222365895803,
+      "median": 97.04637870411166,
+      "hdi_lo": 26.45577558587121,
+      "hdi_hi": 274.2384180781348,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "net_core": {
+     "y10_m": {
+      "mean": -1.0043445181981099,
+      "median": -2.2548205161949575,
+      "hdi_lo": -22.112370276074664,
+      "hdi_hi": 25.5657996435858,
+      "p_pos": 0.3763,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": -5.185249091861557,
+      "median": -11.679037381268296,
+      "hdi_lo": -119.14503962226685,
+      "hdi_hi": 129.46516978350735,
+      "p_pos": 0.3763,
+      "n_nonfinite": 0
+     }
+    },
+    "net_wide": {
+     "y10_m": {
+      "mean": 6.201983104585939,
+      "median": 3.5528646338614447,
+      "hdi_lo": -16.721263512842633,
+      "hdi_hi": 35.9502613817926,
+      "p_pos": 0.6895,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 32.80305072718862,
+      "median": 19.03612571689805,
+      "hdi_lo": -88.34896097134968,
+      "hdi_hi": 185.94057739758074,
+      "p_pos": 0.69675,
+      "n_nonfinite": 0
+     }
+    }
+   },
+   "P_net_core_pos_pv": 0.3763,
+   "P_net_wide_pos_pv": 0.69675,
+   "ratio_payroll_levy_to_loss_y10": 5.115092776178437,
+   "ratio_franchise_levy_to_loss_y10": 10.391512918807765,
+   "loss_share_of_tx_gasoline_y10": {
+    "mean": 0.0009940987134504364,
+    "median": 0.0008773247268006883,
+    "hdi_lo": 9.926617914754663e-05,
+    "hdi_hi": 0.0021257915590240134,
+    "p_pos": 1.0,
+    "n_nonfinite": 0
+   }
+  },
+  "S2": {
+   "rows": {
+    "loss_gas_refining": {
+     "y10_m": {
+      "mean": 15.501024029984048,
+      "median": 11.568846698055449,
+      "hdi_lo": 1.0392623054143357,
+      "hdi_hi": 41.36352242429415,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 78.42491239507063,
+      "median": 58.66634520703916,
+      "hdi_lo": 5.790121048241646,
+      "hdi_hi": 212.03558073303952,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "loss_gas_marketing": {
+     "y10_m": {
+      "mean": 7.1943097308744735,
+      "median": 5.392720700982425,
+      "hdi_lo": 0.4940331683026398,
+      "hdi_hi": 19.231994861916448,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 36.395236064182576,
+      "median": 27.195944473703683,
+      "hdi_lo": 2.4189786943803866,
+      "hdi_hi": 97.36133341759732,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "loss_jet_refining": {
+     "y10_m": {
+      "mean": 2.195237655242644,
+      "median": 1.9949108286078503,
+      "hdi_lo": 0.23526785280723486,
+      "hdi_hi": 4.455069243852815,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 11.214981705894079,
+      "median": 10.120769187972726,
+      "hdi_lo": 1.2839116102146533,
+      "hdi_hi": 23.255496216669005,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "loss_crude": {
+     "y10_m": {
+      "mean": 5.88087774126354,
+      "median": 4.047108449639694,
+      "hdi_lo": 0.000400365545125334,
+      "hdi_hi": 17.93834541668243,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 29.786053203166322,
+      "median": 20.454852334454788,
+      "hdi_lo": 0.002115374154152192,
+      "hdi_hi": 91.61937196580898,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "gain_biz_travel": {
+     "y10_m": {
+      "mean": 20.995539571481356,
+      "median": 15.809291935369547,
+      "hdi_lo": 1.1751660578642236,
+      "hdi_hi": 55.19495819727569,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 107.23549337141681,
+      "median": 80.28937232637298,
+      "hdi_lo": 5.5444141315834035,
+      "hdi_hi": 282.42394836837775,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "gain_web": {
+     "y10_m": {
+      "mean": 5.720299524002905,
+      "median": 3.8833929825751103,
+      "hdi_lo": 0.15192819473928654,
+      "hdi_hi": 16.704741318712138,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 29.243131455079396,
+      "median": 19.75296959347756,
+      "hdi_lo": 0.7684768572049733,
+      "hdi_hi": 85.57208114495513,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "gain_gas_power": {
+     "y10_m": {
+      "mean": 4.481930361738554,
+      "median": 3.6980056290909205,
+      "hdi_lo": 1.1429729030011189,
+      "hdi_hi": 10.041160902601458,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 23.607739583146955,
+      "median": 19.870155272769907,
+      "hdi_lo": 6.541357468073871,
+      "hdi_hi": 51.55994104627607,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "info_hiring": {
+     "y10_m": {
+      "mean": 7.236707252414437,
+      "median": 0.37380735045039093,
+      "hdi_lo": 4.818333494279379e-05,
+      "hdi_hi": 22.67324660533167,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 38.98234619402296,
+      "median": 1.970280933971971,
+      "hdi_lo": 0.00024811097295349697,
+      "hdi_hi": 120.56623110612666,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "info_fuel_spend": {
+     "y10_m": {
+      "mean": 87.65404253555805,
+      "median": 66.67565947125591,
+      "hdi_lo": 8.148511004958698,
+      "hdi_hi": 229.89406177695992,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 443.4709177203907,
+      "median": 336.9934839794054,
+      "hdi_lo": 35.84569877712823,
+      "hdi_hi": 1159.340271922887,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "info_running_cost": {
+     "y10_m": {
+      "mean": 136.7690848379332,
+      "median": 104.18310057713995,
+      "hdi_lo": 10.06577346628691,
+      "hdi_hi": 355.48040149575536,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 691.9792834604641,
+      "median": 525.5493122427628,
+      "hdi_lo": 47.47340390928688,
+      "hdi_hi": 1802.1737675828329,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "info_full_cost": {
+     "y10_m": {
+      "mean": 478.22365630535893,
+      "median": 364.284248463512,
+      "hdi_lo": 35.19575345768566,
+      "hdi_hi": 1242.9646476734151,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 2419.558947960759,
+      "median": 1837.6237142137675,
+      "hdi_lo": 165.99441914568976,
+      "hdi_hi": 6301.4396086097995,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "info_fares_drivers": {
+     "y10_m": {
+      "mean": 854.819652968388,
+      "median": 647.9446887261729,
+      "hdi_lo": 76.72153676108086,
+      "hdi_hi": 2245.97260421489,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 4325.704214095589,
+      "median": 3280.056988783179,
+      "hdi_lo": 336.2470107940041,
+      "hdi_hi": 11308.120579452234,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "info_tx_fuel_tax": {
+     "y10_m": {
+      "mean": 6.155695297927079,
+      "median": 4.689067146322623,
+      "hdi_lo": 0.453039767501875,
+      "hdi_hi": 15.999441968816488,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 31.14456477140304,
+      "median": 23.653893963208837,
+      "hdi_lo": 2.1366802999908585,
+      "hdi_hi": 81.11213583320206,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "info_fed_fuel_tax": {
+     "y10_m": {
+      "mean": 5.813473841034908,
+      "median": 4.49117992219202,
+      "hdi_lo": 0.522769142033897,
+      "hdi_hi": 15.00509229313066,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 29.4204771866243,
+      "median": 22.62209496980786,
+      "hdi_lo": 2.216607694929002,
+      "hdi_hi": 75.85258230354154,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "info_power_sales": {
+     "y10_m": {
+      "mean": 10.656496228126741,
+      "median": 8.821205548312399,
+      "hdi_lo": 3.740961979258164,
+      "hdi_hi": 23.303967441803774,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 56.135797092623356,
+      "median": 47.65814521735882,
+      "hdi_lo": 18.80950548204562,
+      "hdi_hi": 118.57992278597057,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "info_carbon_value": {
+     "y10_m": {
+      "mean": 0.27398987883767056,
+      "median": 0.16894393890155424,
+      "hdi_lo": -0.08298722328393363,
+      "hdi_hi": 0.9601206931905668,
+      "p_pos": 0.9379,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 1.356164087376751,
+      "median": 0.8186099080502574,
+      "hdi_lo": -0.4586293383850967,
+      "hdi_hi": 4.829910043101337,
+      "p_pos": 0.92925,
+      "n_nonfinite": 0
+     }
+    },
+    "info_gas_revenue": {
+     "y10_m": {
+      "mean": 75.83510756353806,
+      "median": 57.64047253487672,
+      "hdi_lo": 7.137989084046407,
+      "hdi_hi": 199.45405558856794,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 383.67335335929675,
+      "median": 291.6695170778752,
+      "hdi_lo": 32.19772696128538,
+      "hdi_hi": 1005.0574091472622,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "info_jet_revenue": {
+     "y10_m": {
+      "mean": 8.14138984174368,
+      "median": 7.544439718786133,
+      "hdi_lo": 1.2340456665547204,
+      "hdi_hi": 15.964120226536105,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 41.59644982835624,
+      "median": 38.37754938162729,
+      "hdi_lo": 5.9147898461689845,
+      "hdi_hi": 83.2333353402914,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "info_crude_value": {
+     "y10_m": {
+      "mean": 59.021026347734754,
+      "median": 47.14017729613437,
+      "hdi_lo": 5.382306809224912,
+      "hdi_hi": 146.91373890984605,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 298.9139287543682,
+      "median": 237.64251012588647,
+      "hdi_lo": 25.11922104982216,
+      "hdi_hi": 748.7027717074982,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "info_tax_payroll_og": {
+     "y10_m": {
+      "mean": 68.24955338353334,
+      "median": 66.68621432697286,
+      "hdi_lo": 11.007786982054668,
+      "hdi_hi": 128.68656923709133,
+      "p_pos": 0.99185,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 1042.4558145002934,
+      "median": 1009.8152320802992,
+      "hdi_lo": 210.0566884202726,
+      "hdi_hi": 1993.6074017496665,
+      "p_pos": 0.99185,
+      "n_nonfinite": 0
+     }
+    },
+    "info_tax_franchise_og": {
+     "y10_m": {
+      "mean": 145.06373914477567,
+      "median": 134.64847923063218,
+      "hdi_lo": 0.0,
+      "hdi_hi": 282.051908835947,
+      "p_pos": 0.99185,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 2216.7363285137785,
+      "median": 2047.0433907613556,
+      "hdi_lo": 0.0,
+      "hdi_hi": 4330.552212106313,
+      "p_pos": 0.99185,
+      "n_nonfinite": 0
+     }
+    }
+   },
+   "totals": {
+    "loss": {
+     "y10_m": {
+      "mean": 30.771449157364707,
+      "median": 24.078291664361295,
+      "hdi_lo": 2.1068297539751786,
+      "hdi_hi": 77.69452303140524,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 155.82118336831363,
+      "median": 122.10172456634339,
+      "hdi_lo": 12.557144059379555,
+      "hdi_hi": 394.72766680243393,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "gain_core": {
+     "y10_m": {
+      "mean": 20.995539571481356,
+      "median": 15.809291935369547,
+      "hdi_lo": 1.1751660578642236,
+      "hdi_hi": 55.19495819727569,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 107.23549337141681,
+      "median": 80.28937232637298,
+      "hdi_lo": 5.5444141315834035,
+      "hdi_hi": 282.42394836837775,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "gain_wide": {
+     "y10_m": {
+      "mean": 31.19776945722281,
+      "median": 24.839873202983004,
+      "hdi_lo": 4.459929338005962,
+      "hdi_hi": 75.06049173805503,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 160.08636440964318,
+      "median": 127.04881690801389,
+      "hdi_lo": 21.797280066173563,
+      "hdi_hi": 384.88329721326505,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "net_core": {
+     "y10_m": {
+      "mean": -9.77590958588335,
+      "median": -5.402425265405187,
+      "hdi_lo": -76.04952135816055,
+      "hdi_hi": 38.09818566345011,
+      "p_pos": 0.2872,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": -48.585689996896775,
+      "median": -26.92378576965436,
+      "hdi_lo": -394.7491530437163,
+      "hdi_hi": 179.0862103323651,
+      "p_pos": 0.2886,
+      "n_nonfinite": 0
+     }
+    },
+    "net_wide": {
+     "y10_m": {
+      "mean": 0.42632029985810915,
+      "median": 1.484138591105264,
+      "hdi_lo": -71.44066462764773,
+      "hdi_hi": 49.60160836804182,
+      "p_pos": 0.56,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 4.265181041329576,
+      "median": 8.742721554114901,
+      "hdi_lo": -337.7395474357179,
+      "hdi_hi": 272.7047025592624,
+      "p_pos": 0.5682,
+      "n_nonfinite": 0
+     }
+    }
+   },
+   "P_net_core_pos_pv": 0.2886,
+   "P_net_wide_pos_pv": 0.5682,
+   "ratio_payroll_levy_to_loss_y10": 2.7695575440543525,
+   "ratio_franchise_levy_to_loss_y10": 5.592110981441751,
+   "loss_share_of_tx_gasoline_y10": {
+    "mean": 0.002086821813048082,
+    "median": 0.00158962507567396,
+    "hdi_lo": 0.0001535835065324807,
+    "hdi_hi": 0.005423917669928618,
+    "p_pos": 1.0,
+    "n_nonfinite": 0
+   }
+  },
+  "S2_face": {
+   "rows": {
+    "loss_gas_refining": {
+     "y10_m": {
+      "mean": 27.927449179976527,
+      "median": 27.451807368952558,
+      "hdi_lo": 16.99575907112378,
+      "hdi_hi": 39.849782152876614,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 140.83218553743643,
+      "median": 138.8114113217478,
+      "hdi_lo": 82.99140195908613,
+      "hdi_hi": 199.64719005766128,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "loss_gas_marketing": {
+     "y10_m": {
+      "mean": 12.95537759957231,
+      "median": 12.87116633498989,
+      "hdi_lo": 7.617961607655122,
+      "hdi_hi": 18.387818189316942,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 65.32093968548337,
+      "median": 64.89618405222416,
+      "hdi_lo": 38.01867975038443,
+      "hdi_hi": 92.57902685225692,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "loss_jet_refining": {
+     "y10_m": {
+      "mean": 2.8796159158770154,
+      "median": 2.7449181639508797,
+      "hdi_lo": 1.0324321311481075,
+      "hdi_hi": 5.110295926905472,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 14.870599571025307,
+      "median": 14.076657077424866,
+      "hdi_lo": 5.047157916346181,
+      "hdi_hi": 26.76323064810244,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "loss_crude": {
+     "y10_m": {
+      "mean": 10.338378808423021,
+      "median": 10.309903715649579,
+      "hdi_lo": 0.001114596233687447,
+      "hdi_hi": 20.23618823087833,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 52.2271568367507,
+      "median": 51.666300426926924,
+      "hdi_lo": 0.13601293231064843,
+      "hdi_hi": 102.55543574627373,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "gain_biz_travel": {
+     "y10_m": {
+      "mean": 32.80123861066832,
+      "median": 26.337575065301678,
+      "hdi_lo": 1.7105671059046088,
+      "hdi_hi": 79.47296156376201,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 169.01024938606065,
+      "median": 135.7158487621568,
+      "hdi_lo": 19.004135710221256,
+      "hdi_hi": 418.3365503028325,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "gain_web": {
+     "y10_m": {
+      "mean": 9.336837439983263,
+      "median": 6.948093735048072,
+      "hdi_lo": 0.3865103458083506,
+      "hdi_hi": 25.13933071074247,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 48.09619354422299,
+      "median": 35.55505683542147,
+      "hdi_lo": 1.75949575413921,
+      "hdi_hi": 128.20464117252845,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "gain_gas_power": {
+     "y10_m": {
+      "mean": 6.717848652498919,
+      "median": 6.44444251095244,
+      "hdi_lo": 3.112063693035842,
+      "hdi_hi": 10.990831383531207,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 34.23208472129925,
+      "median": 32.8472273287741,
+      "hdi_lo": 15.280853867338493,
+      "hdi_hi": 55.99248756526413,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "info_hiring": {
+     "y10_m": {
+      "mean": 7.236707252414437,
+      "median": 0.37380735045039093,
+      "hdi_lo": 4.818333494279379e-05,
+      "hdi_hi": 22.67324660533167,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 38.98234619402296,
+      "median": 1.970280933971971,
+      "hdi_lo": 0.00024811097295349697,
+      "hdi_hi": 120.56623110612666,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "info_fuel_spend": {
+     "y10_m": {
+      "mean": 157.88223179863664,
+      "median": 156.80098607341586,
+      "hdi_lo": 126.22195882198258,
+      "hdi_hi": 190.9165647706197,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 796.1714714661464,
+      "median": 790.9589886978292,
+      "hdi_lo": 634.1985531602731,
+      "hdi_hi": 972.2857828615445,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "info_running_cost": {
+     "y10_m": {
+      "mean": 246.4208767982682,
+      "median": 244.92629147353995,
+      "hdi_lo": 203.73364714917287,
+      "hdi_hi": 293.59454844559275,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 1242.7306469321006,
+      "median": 1236.504590779829,
+      "hdi_lo": 1008.032616346102,
+      "hdi_hi": 1480.2412981978723,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "info_full_cost": {
+     "y10_m": {
+      "mean": 861.6296060771464,
+      "median": 856.4036731881545,
+      "hdi_lo": 712.3704144657755,
+      "hdi_hi": 1026.5759882457799,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 4345.303578530358,
+      "median": 4323.533692879444,
+      "hdi_lo": 3524.6638086035373,
+      "hdi_hi": 5175.777893646062,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "info_fares_drivers": {
+     "y10_m": {
+      "mean": 1539.4684597162861,
+      "median": 1536.2194524680815,
+      "hdi_lo": 1241.5248867122687,
+      "hdi_hi": 1866.388815147807,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 7764.263593204597,
+      "median": 7736.813796465471,
+      "hdi_lo": 6190.3509946587355,
+      "hdi_hi": 9471.865922183615,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "info_tx_fuel_tax": {
+     "y10_m": {
+      "mean": 11.090896999242435,
+      "median": 11.023628786790166,
+      "hdi_lo": 9.169632561859947,
+      "hdi_hi": 13.214086966401243,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 55.93275124253884,
+      "median": 55.65252925650607,
+      "hdi_lo": 45.369475447991164,
+      "hdi_hi": 66.62261731085962,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "info_fed_fuel_tax": {
+     "y10_m": {
+      "mean": 10.400673307093994,
+      "median": 10.342287278619283,
+      "hdi_lo": 8.547415850751339,
+      "hdi_hi": 12.288934817556349,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 52.47562140101595,
+      "median": 52.2031292526237,
+      "hdi_lo": 42.490205355145854,
+      "hdi_hi": 62.409856195587004,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "info_power_sales": {
+     "y10_m": {
+      "mean": 15.985916975059482,
+      "median": 15.646083393813662,
+      "hdi_lo": 9.369103181403592,
+      "hdi_hi": 23.289497243861838,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 81.45814071360468,
+      "median": 79.56316465003304,
+      "hdi_lo": 46.81850109783003,
+      "hdi_hi": 119.43438935744686,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "info_carbon_value": {
+     "y10_m": {
+      "mean": 0.5048591438529634,
+      "median": 0.4479707415672559,
+      "hdi_lo": 1.615093376214182e-05,
+      "hdi_hi": 1.169628641598652,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 2.5450455731934425,
+      "median": 2.248332425389993,
+      "hdi_lo": 8.533532982178778e-05,
+      "hdi_hi": 5.876022106186975,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "info_gas_revenue": {
+     "y10_m": {
+      "mean": 136.58770956009113,
+      "median": 135.55654251982918,
+      "hdi_lo": 108.57632342212365,
+      "hdi_hi": 166.36827223529545,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 688.7805890804717,
+      "median": 683.9068364966628,
+      "hdi_lo": 540.4300627131918,
+      "hdi_hi": 842.0906489573337,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "info_jet_revenue": {
+     "y10_m": {
+      "mean": 10.676869492416406,
+      "median": 10.388719131696678,
+      "hdi_lo": 4.18385875123218,
+      "hdi_hi": 17.671118769949697,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 55.13902469236092,
+      "median": 53.43598969942498,
+      "hdi_lo": 20.372105627592088,
+      "hdi_hi": 92.87165690489249,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "info_crude_value": {
+     "y10_m": {
+      "mean": 103.44529476496801,
+      "median": 102.97577482653273,
+      "hdi_lo": 82.81823934246823,
+      "hdi_hi": 125.660022853231,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 522.6379664441059,
+      "median": 519.4283101092676,
+      "hdi_lo": 410.10268382625674,
+      "hdi_hi": 643.063079033352,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "info_tax_payroll_og": {
+     "y10_m": {
+      "mean": 53.74256771116976,
+      "median": 51.149472381885204,
+      "hdi_lo": 0.0,
+      "hdi_hi": 103.14851046998271,
+      "p_pos": 0.9932,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 811.3834708827998,
+      "median": 781.8681355070834,
+      "hdi_lo": 95.87478061870611,
+      "hdi_hi": 1605.5801267880795,
+      "p_pos": 0.9932,
+      "n_nonfinite": 0
+     }
+    },
+    "info_tax_franchise_og": {
+     "y10_m": {
+      "mean": 114.17220379296467,
+      "median": 103.659573064884,
+      "hdi_lo": 0.0,
+      "hdi_hi": 236.0426239926482,
+      "p_pos": 0.9932,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 1724.5697714978382,
+      "median": 1574.067413214917,
+      "hdi_lo": 0.0,
+      "hdi_hi": 3528.8166966355257,
+      "p_pos": 0.9932,
+      "n_nonfinite": 0
+     }
+    }
+   },
+   "totals": {
+    "loss": {
+     "y10_m": {
+      "mean": 54.10082150384887,
+      "median": 53.64534216939582,
+      "hdi_lo": 35.41002679686762,
+      "hdi_hi": 73.64062864583633,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 273.25088163069586,
+      "median": 270.71577641710235,
+      "hdi_lo": 179.36384870527857,
+      "hdi_hi": 375.94001060097753,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "gain_core": {
+     "y10_m": {
+      "mean": 32.80123861066832,
+      "median": 26.337575065301678,
+      "hdi_lo": 1.7105671059046088,
+      "hdi_hi": 79.47296156376201,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 169.01024938606065,
+      "median": 135.7158487621568,
+      "hdi_lo": 19.004135710221256,
+      "hdi_hi": 418.3365503028325,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "gain_wide": {
+     "y10_m": {
+      "mean": 48.8559247031505,
+      "median": 40.92795736019056,
+      "hdi_lo": 9.38020439786862,
+      "hdi_hi": 108.34683989215195,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": 251.3385276515829,
+      "median": 210.51795042644062,
+      "hdi_lo": 52.40707497540123,
+      "hdi_hi": 562.5531315650863,
+      "p_pos": 1.0,
+      "n_nonfinite": 0
+     }
+    },
+    "net_core": {
+     "y10_m": {
+      "mean": -21.299582893180556,
+      "median": -26.171907135134283,
+      "hdi_lo": -62.833486543801996,
+      "hdi_hi": 31.12854336103394,
+      "p_pos": 0.1467,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": -104.24063224463518,
+      "median": -130.2212606032093,
+      "hdi_lo": -307.3093300302145,
+      "hdi_hi": 165.56700450525534,
+      "p_pos": 0.1504,
+      "n_nonfinite": 0
+     }
+    },
+    "net_wide": {
+     "y10_m": {
+      "mean": -5.244896800698375,
+      "median": -11.866759317945487,
+      "hdi_lo": -53.36605043926352,
+      "hdi_hi": 58.51937586251515,
+      "p_pos": 0.31525,
+      "n_nonfinite": 0
+     },
+     "pv_m": {
+      "mean": -21.91235397911294,
+      "median": -57.10848838007712,
+      "hdi_lo": -263.95103424101933,
+      "hdi_hi": 298.3684935122721,
+      "p_pos": 0.3222,
+      "n_nonfinite": 0
+     }
+    }
+   },
+   "P_net_core_pos_pv": 0.1504,
+   "P_net_wide_pos_pv": 0.3222,
+   "ratio_payroll_levy_to_loss_y10": 0.953474622649821,
+   "ratio_franchise_levy_to_loss_y10": 1.93231264585019,
+   "loss_share_of_tx_gasoline_y10": {
+    "mean": 0.0037598881465238506,
+    "median": 0.003737083773292866,
+    "hdi_lo": 0.0031085666722602584,
+    "hdi_hi": 0.004479663723817919,
+    "p_pos": 1.0,
+    "n_nonfinite": 0
+   }
+  }
+ },
+ "G10_parity": {
+  "n_cases": 37,
+  "n_values": 33417,
+  "n_bit_exact": 27936,
+  "worst_rel": "2e-13",
+  "failures": 0,
+  "mc_checked": false,
+  "ledger": "ledger parity: 2 cases, 31200 values, worst relative 0.0e+0, 0 failures"
+ }
 }

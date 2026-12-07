@@ -496,6 +496,16 @@ a { color: inherit; }
 }
 .st__table thead th { font-weight: 600; }
 .st__table td.n, .st__table th.n { text-align: right; white-space: nowrap; }
+.st__table .st__iv { display: block; font-size: 0.74rem; color: #4d4c48; }
+.st__table--ledger tbody td:first-child, .st__table--ledger thead th:first-child { min-width: 8rem; }
+.st__table--ledger td, .st__table--ledger th { padding-right: 0.6rem; }
+.st__table--ledger thead th.n { white-space: normal; }
+@media (max-width: 480px) {
+  .st__table--ledger { font-size: 0.74rem; }
+  .st__table--ledger .st__iv { font-size: 0.68rem; }
+  .st__table--ledger tbody td:first-child, .st__table--ledger thead th:first-child { min-width: 0; width: 34%; }
+  .st__table--ledger td, .st__table--ledger th { padding-right: 0.4rem; }
+}
 
 /* The sandbox ------------------------------------------------------------- */
 
@@ -577,6 +587,7 @@ a { color: inherit; }
 }
 .st--doc code { font-family: var(--f-mono); font-size: 0.86em; }
 .st--doc p code, .st--doc li code, .st__body code { overflow-wrap: anywhere; }
+.st--doc p, .st--doc li { overflow-wrap: anywhere; }
 .fg__rowlabel, .fg__rowsub, .fg__reflabel { paint-order: stroke; stroke: #eeede9; stroke-width: 3px; stroke-linejoin: round; }
 .fg__missing { font-style: italic; font-size: 0.9rem; }
 .fg__tip.is-on { pointer-events: auto; }

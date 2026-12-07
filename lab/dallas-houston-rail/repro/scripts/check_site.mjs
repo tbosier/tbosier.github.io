@@ -20,7 +20,7 @@ const browser = await chromium.launch({ executablePath: "/usr/bin/google-chrome-
 const pages = [
   ["lab", "/lab/"], ["study", "/lab/dallas-houston-rail/"], ["paper", "/lab/dallas-houston-rail/paper.html"],
   ["appendix", "/lab/dallas-houston-rail/appendix.html"], ["brainlab", "/brain/#/lab"], ["brainold", "/brain/#/opinions/002"],
-  ["writing", "/writing/vibe-coding-is-a-skill-issue/"], ["home", "/"],
+  ["writing", "/writing/vibe-coding-is-a-skill-issue/"], ["home", "/"], ["model", "/lab/dallas-houston-rail/model/"],
 ];
 for (const [w, h, tag] of [[1280, 900, "d"], [390, 844, "m"]]) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h } });
@@ -30,7 +30,7 @@ for (const [w, h, tag] of [[1280, 900, "d"], [390, 844, "m"]]) {
     page.on("console", m => { if (m.type() === "error" || m.type() === "warning") errs.push(m.text()); });
     page.on("pageerror", e => errs.push("PAGEERROR " + e.message));
     await page.goto(base + url, { waitUntil: "networkidle" }).catch(e => errs.push("GOTO " + e.message));
-    await page.waitForTimeout(1500);
+    await page.waitForTimeout(name === "model" ? 8000 : 1500);
     const final = page.url().replace(base, "");
     const sw = await page.evaluate(() => document.documentElement.scrollWidth);
     await page.screenshot({ path: `${OUT}/${name}-${tag}.png`, fullPage: !name.startsWith("brain") && name !== "home" });

@@ -6,9 +6,14 @@ assistants (Anthropic's Claude, working as the author's agent) under the
 author's direction, with acceptance criteria written before results. Each
 review round used a second model family (OpenAI's Codex models) as an
 adversarial reviewer; its findings and the response to each are in section 15.
-Every number in the text is filled in by script from the model's output file,
-and every external fact carries a citation to a source whose verbatim quote is
-kept in the notes. The author is responsible for the content.
+Every model result in the text is filled in by script from the model's
+output file; figures taken from sources are typed in, each with a citation to a
+source whose verbatim quote is kept in the notes. The funding inputs can be
+rebuilt from copies of their sources kept with the author's raw data
+(`scripts/g10_builders/funding/build.py`); like all raw files, those copies
+are not redistributed here, and the URLs are in the notes.
+The EIA price spreadsheets behind the fuel inputs were not archived; the
+series IDs and URLs are in `notes/g10_fuel.md` and must be downloaded again. The author is responsible for the content.
 
 Funding. None. This study was not commissioned or paid for by anyone.
 

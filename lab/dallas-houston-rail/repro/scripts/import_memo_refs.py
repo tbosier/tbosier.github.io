@@ -43,6 +43,8 @@ def main():
             url = urls[0].rstrip(".,;") if urls else ""
             title = URL.sub("", entry).replace("()", "").strip().rstrip(".,; ")
             title = re.sub(r"\s*Accessed \d{4}-\d{2}-\d{2}\.?", "", title).strip().rstrip(".,;")
+            title = re.sub(r"\s+(and|or)\s*$", "", re.sub(r"\s{2,}(and|or)\s{2,}", " ", title)).strip()
+            title = re.sub(r"\s{2,}", " ", title)
             rows.append({"key": f"{pre}_{num}", "authors": "", "title": title, "publisher": "", "date": "",
                          "url": url, "accessed": acc, "note": f"{path} reference {num}"})
     with open(ROOT / "paper" / "references_g10.csv", "w", newline="") as fh:

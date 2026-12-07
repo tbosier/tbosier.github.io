@@ -1,4 +1,4 @@
-## 11. A role-played panel (C9.6)
+## 12. A role-played panel (C9.6)
 
 The five judges below are role-play written by a language model, one
 independent run per judge, from the same fact sheet

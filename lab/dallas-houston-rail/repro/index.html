@@ -15,7 +15,7 @@
 <div class="grain" aria-hidden="true"></div>
 <header class="wr-top">
   <a class="wr-top__home" href="../">The study</a>
-  <a class="wr-top__index" href="../../">The lab</a>
+  <a class="wr-top__index" href="../../">Laboratory</a>
 </header>
 <main class="wr">
 <article class="st st--doc">
@@ -40,6 +40,7 @@
 <li><a href="data/processed/florida_air_citypair_quarterly.csv">data/processed/florida_air_citypair_quarterly.csv</a></li>
 <li><a href="data/processed/florida_check.csv">data/processed/florida_check.csv</a></li>
 <li><a href="data/processed/florida_nhts_od_directional.csv">data/processed/florida_nhts_od_directional.csv</a></li>
+<li><a href="data/processed/g10_fuel_inputs.csv">data/processed/g10_fuel_inputs.csv</a></li>
 <li><a href="data/processed/g10_funding_inputs.csv">data/processed/g10_funding_inputs.csv</a></li>
 <li><a href="data/processed/g10_gains_inputs.csv">data/processed/g10_gains_inputs.csv</a></li>
 <li><a href="data/processed/g10_station_distances.csv">data/processed/g10_station_distances.csv</a></li>
@@ -336,6 +337,7 @@
 <li><a href="data/raw_provenance/txdot_aadt/truck_percent_layer_metadata.json.provenance.json">data/raw_provenance/txdot_aadt/truck_percent_layer_metadata.json.provenance.json</a></li>
 <li><a href="notes/criteria_log.md">notes/criteria_log.md</a></li>
 <li><a href="notes/g0_literature.md">notes/g0_literature.md</a></li>
+<li><a href="notes/g10_fuel.md">notes/g10_fuel.md</a></li>
 <li><a href="notes/g10_funding_more.md">notes/g10_funding_more.md</a></li>
 <li><a href="notes/g10_gains.md">notes/g10_gains.md</a></li>
 <li><a href="notes/g10_sponsor.md">notes/g10_sponsor.md</a></li>
@@ -361,7 +363,7 @@
 <li><a href="paper/references.csv">paper/references.csv</a></li>
 <li><a href="paper/references_g10.csv">paper/references_g10.csv</a></li>
 <li><a href="paper/sections/09_paying.md">paper/sections/09_paying.md</a></li>
-<li><a href="paper/sections/09_paying.src.md">paper/sections/09_paying.src.md</a></li>
+<li><a href="paper/sections/10_energy.md">paper/sections/10_energy.md</a></li>
 <li><a href="paper/sections/11_sponsor.md">paper/sections/11_sponsor.md</a></li>
 <li><a href="paper/sections/13_browser.md">paper/sections/13_browser.md</a></li>
 <li><a href="paper/sections/16_statements.md">paper/sections/16_statements.md</a></li>
@@ -369,7 +371,9 @@
 <li><a href="scripts/build_site.py">scripts/build_site.py</a></li>
 <li><a href="scripts/build_site_data.py">scripts/build_site_data.py</a></li>
 <li><a href="scripts/check_site.mjs">scripts/check_site.mjs</a></li>
+<li><a href="scripts/contrast_model.mjs">scripts/contrast_model.mjs</a></li>
 <li><a href="scripts/crosscheck_air.py">scripts/crosscheck_air.py</a></li>
+<li><a href="scripts/export_g10_spec.py">scripts/export_g10_spec.py</a></li>
 <li><a href="scripts/export_model_spec.py">scripts/export_model_spec.py</a></li>
 <li><a href="scripts/fetch_aadt.py">scripts/fetch_aadt.py</a></li>
 <li><a href="scripts/fetch_air.py">scripts/fetch_air.py</a></li>
@@ -393,13 +397,23 @@
 <li><a href="scripts/g9_builders/rows_s3.py">scripts/g9_builders/rows_s3.py</a></li>
 <li><a href="scripts/g9_builders/rows_s56.py">scripts/g9_builders/rows_s56.py</a></li>
 <li><a href="scripts/import_memo_refs.py">scripts/import_memo_refs.py</a></li>
+<li><a href="scripts/ledger_parity.mjs">scripts/ledger_parity.mjs</a></li>
+<li><a href="scripts/ledger_parity_ref.py">scripts/ledger_parity_ref.py</a></li>
 <li><a href="scripts/parity.mjs">scripts/parity.mjs</a></li>
 <li><a href="scripts/parity_ref.py">scripts/parity_ref.py</a></li>
 <li><a href="scripts/prov.py">scripts/prov.py</a></li>
 <li><a href="scripts/render.py">scripts/render.py</a></li>
 <li><a href="scripts/run_all.py">scripts/run_all.py</a></li>
+<li><a href="site/model/app.js">site/model/app.js</a></li>
 <li><a href="site/model/engine.js">site/model/engine.js</a></li>
+<li><a href="site/model/funding.js">site/model/funding.js</a></li>
+<li><a href="site/model/g10spec.json">site/model/g10spec.json</a></li>
+<li><a href="site/model/index.html">site/model/index.html</a></li>
+<li><a href="site/model/ledger.js">site/model/ledger.js</a></li>
+<li><a href="site/model/ledger_spec.js">site/model/ledger_spec.js</a></li>
+<li><a href="site/model/model.css">site/model/model.css</a></li>
 <li><a href="site/model/spec.json">site/model/spec.json</a></li>
+<li><a href="site/model/worker.js">site/model/worker.js</a></li>
 <li><a href="site/study.template.html">site/study.template.html</a></li>
 <li><a href="src/hsr/__init__.py">src/hsr/__init__.py</a></li>
 <li><a href="src/hsr/air_curve.py">src/hsr/air_curve.py</a></li>
@@ -411,6 +425,8 @@
 <li><a href="src/hsr/model.py">src/hsr/model.py</a></li>
 <li><a href="src/hsr/params.py">src/hsr/params.py</a></li>
 <li><a href="src/hsr/tiers.py">src/hsr/tiers.py</a></li>
+<li><a href="tests/browser_funding.mjs">tests/browser_funding.mjs</a></li>
+<li><a href="tests/test_browser_funding.py">tests/test_browser_funding.py</a></li>
 <li><a href="tests/test_finance.py">tests/test_finance.py</a></li>
 <li><a href="tests/test_hdi.py">tests/test_hdi.py</a></li>
 <li><a href="tests/test_model.py">tests/test_model.py</a></li>

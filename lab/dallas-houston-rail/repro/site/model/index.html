@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rerun the model, Dallas-Houston rail study</title>
+<meta name="description" content="Draft. The Dallas-Houston high-speed rail model, running in your browser: change any input or the funding mix and rerun it.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#eeede9">
+<link rel="icon" href="../../../assets/images/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../lab.css">
+<link rel="stylesheet" href="model.css">
+<script type="module" src="app.js"></script>
+</head>
+<body class="has-mb-bar">
+<div class="grain" aria-hidden="true"></div>
+<header class="wr-top">
+  <a class="wr-top__home" href="../../../">Taylor Bosier</a>
+  <a class="wr-top__index" href="../../">Laboratory</a>
+</header>
+<main class="wr">
+<article class="st mb">
+
+  <header class="op__masthead">
+    <p class="op__no">Study 1, the model <span class="lab-status">Draft, not yet reviewed</span></p>
+    <h1 class="op__hed">Rerun the model</h1>
+    <p class="op__dek">The Dallas-Houston rail model, running in your browser. Change what you doubt and see what happens.</p>
+  </header>
+
+  <div class="st__body">
+    <p class="mb-lead">This page runs the same model as <a href="../">the study</a>, rewritten in
+      JavaScript and checked against the Python original (<a href="../paper.html">the paper</a>,
+      section 13). Every input has the distribution the study gave it. Change any of them,
+      choose how the line is paid for, and press <b>Run the model</b>. The run uses the same seed
+      each time, so a change in the results comes from your change and not from new random numbers.</p>
+    <p class="mb-lead">Your settings are saved in the page's address. Copy the link to send
+      someone the exact run.</p>
+    <div class="mb-notice" id="mb-notice" role="status" hidden></div>
+    <noscript><p class="mb-empty">This page needs JavaScript to run the model. The study's own
+      results are on <a href="../">the study page</a>.</p></noscript>
+  </div>
+
+  <h2 id="settings-h">Run settings</h2>
+  <form class="mb-globals" id="mb-globals" aria-labelledby="settings-h" novalidate>
+    <fieldset class="mb-structure">
+      <legend>Ridership model</legend>
+      <label><input type="radio" name="structure" value="S1" checked><span><b>Diversion (S1).</b>
+        Counts the fliers and drivers who would switch at the fare, plus new trips.</span></label>
+      <label><input type="radio" name="structure" value="S2"><span><b>Reference class (S2).</b>
+        Takes the sponsor's forecast and scales it by how far past rail forecasts fell short.</span></label>
+    </fieldset>
+    <label class="mb-field" for="g-fare"><span>Fare, $ each way</span>
+      <input type="text" id="g-fare" inputmode="decimal" autocomplete="off" placeholder="reference" aria-describedby="g-fare-hint g-fare-err">
+      <span class="mb-hint" id="g-fare-hint">Leave blank for the reference fare: the ref_fare input in S1, the sponsor's <span id="g-lek-fare">assumed fare</span> in S2.</span>
+      <span class="mb-err" id="g-fare-err" hidden></span>
+    </label>
+    <label class="mb-field" for="g-rate"><span>Social discount rate, %</span>
+      <input type="text" id="g-rate" inputmode="decimal" autocomplete="off" aria-describedby="g-rate-hint g-rate-err">
+      <span class="mb-hint" id="g-rate-hint">USDOT requires 7. It used 3.1 until 2025. This sets the social_rate input below.</span>
+      <span class="mb-err" id="g-rate-err" hidden></span>
+    </label>
+    <label class="mb-field" for="g-n"><span>Number of draws</span>
+      <select id="g-n" aria-describedby="g-n-hint">
+        <option value="5000">5,000</option>
+        <option value="20000" selected>20,000 (as in the paper)</option>
+        <option value="50000">50,000</option>
+      </select>
+      <span class="mb-hint" id="g-n-hint">More draws, smaller Monte Carlo error, longer wait.</span>
+    </label>
+    <label class="mb-field" for="g-seed"><span>Seed</span>
+      <input type="text" id="g-seed" inputmode="numeric" autocomplete="off" aria-describedby="g-seed-hint g-seed-err">
+      <span class="mb-hint" id="g-seed-hint">A whole number. The same seed gives the same draws.</span>
+      <span class="mb-err" id="g-seed-err" hidden></span>
+    </label>
+    <div class="mb-field">
+      <label class="mb-check"><input type="checkbox" id="g-overrun" checked><span>Add the historical cost overrun
+        (the capex_overrun input) to the capital estimate</span></label>
+      <div class="mb-globals__end"><button type="button" class="mb-link" id="g-reset">Reset all settings</button></div>
+    </div>
+  </form>
+
+  <h2 id="results-h">Results</h2>
+  <section class="mb-results" id="mb-results" aria-labelledby="results-h">
+    <p class="mb-res__state" id="mb-res-state" role="status" aria-live="polite">Loading the model.</p>
+    <div class="mb-res__body" id="mb-res-body">
+      <p class="mb-empty">No results yet. The first run starts as soon as the model has loaded.</p>
+    </div>
+  </section>
+
+  <h2 id="funding-h">Paying for it</h2>
+  <section class="mb-panel" id="mb-funding" aria-labelledby="funding-h">
+    <p class="mb-lead">The capital gap is what fares and other revenue cannot repay: the present
+      value in 2025, at each draw's private cost of capital, of construction that operating cash
+      does not cover over the financial test's years of service (the ops_years_fin input, 50 by default). Each source of money below is valued the same way, so its
+      share of the gap is a like-for-like comparison. Taxes are collected for
+      <span id="f-years">30</span> years starting in <span id="f-start">2027</span>, on a base that
+      grows a little each year (the tax_base_growth input).</p>
+    <div class="mb-law">
+      <p><b>Two legal limits the arithmetic ignores.</b> The Texas Constitution dedicates taxes on
+        motor fuels to roads and schools, so a gasoline tax could not pay for the line without an
+        amendment. Transportation Code section 199.003 bars state money for high-speed rail
+        "operated by a private entity," as this line would be. Section 9 of <a href="../paper.html">the paper</a> explains both.</p>
+    </div>
+
+    <h3>Federal and financing help</h3>
+    <div id="f-mech"></div>
+
+    <h3>Taxes</h3>
+    <p class="mb-hint">Zero means the tax is not used. Yields are static: they assume people buy the same amounts.</p>
+    <div class="mb-taxes" id="f-taxes"></div>
+    <div id="f-growth"></div>
+
+    <h3>What this mix pays for</h3>
+    <div id="f-out"><p class="mb-empty">Run the model to see the funding results.</p></div>
+  </section>
+
+  <h2 id="ledger-h">The energy industry's ledger</h2>
+  <section class="mb-panel" id="mb-ledger" aria-labelledby="ledger-h">
+    <p class="mb-lead">Gains and losses to oil and gas companies that follow from building
+      the line, computed from the same draws as the results above. Year-10 figures are in
+      millions of dollars a year in the tenth year of service; present values are in millions
+      of dollars at the social discount rate.</p>
+    <div id="l-placeholder"></div>
+    <div id="l-inputs"></div>
+    <div id="l-out"><p class="mb-empty">Run the model to see the ledger.</p></div>
+  </section>
+
+  <h2 id="inputs-h">Inputs</h2>
+  <section class="mb-panel" id="mb-inputs" aria-labelledby="inputs-h">
+    <p class="mb-lead">Every input of the model, as in the paper's parameter table. The class says
+      where a number comes from: <i>observed</i> in an official dataset, <i>estimated</i> from data
+      or published estimates, <i>assumed</i> as a judgment, or a <i>policy</i> choice. Open
+      <b>Source</b> on any row to see the evidence. A changed row is shaded and says so.</p>
+    <div id="i-groups"><p class="mb-empty">Loading the inputs.</p></div>
+  </section>
+
+  <footer class="wr-foot">
+    <p><a href="../">The study</a> <a href="../paper.html">The paper</a> <a href="../results.json">results.json</a> <a href="../repro/">Code, tests and data</a></p>
+  </footer>
+</article>
+</main>
+
+<div class="mb-bar" role="region" aria-label="Run the model">
+  <div class="mb-bar__in">
+    <button type="button" class="mb-run" id="run-btn">Run the model</button>
+    <p class="mb-bar__status" id="run-status" role="status" aria-live="polite">Loading the model.</p>
+    <button type="button" class="mb-copy" id="copy-btn">Copy link to this run</button>
+    <span class="mb-copy__status" id="copy-status" role="status" aria-live="polite"></span>
+  </div>
+</div>
+</body>
+</html>

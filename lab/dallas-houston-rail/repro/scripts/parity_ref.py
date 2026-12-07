@@ -127,8 +127,8 @@ def cases():
         out.append(c)
         k += 1
     # A short trainset life, so the opening fleet and trainsets bought for growth are
-    # replaced inside the financial and social windows. (simulate replaces each
-    # purchase once; replacements are not themselves replaced.)
+    # replaced inside the financial and social windows, and replacements are
+    # replaced again.
     short = dict(sp)
     short["trainset_life"] = np.full(len(sp["route_miles"]), 12.0)
     for S in ("S1", "S2"):

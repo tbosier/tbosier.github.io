@@ -5,7 +5,7 @@ Rows with src=None are not byte-checked (OCR read by eye, derived or assumed row
 """
 import csv, re, sys, html, os, unicodedata
 
-D = "/tmp/claude-1000/g10/"
+D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "data", "raw", "g10_funding_sources") + "/"
 ACC = "2026-12-03"
 
 def norm(s):

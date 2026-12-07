@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Would high-speed rail between Dallas and Houston pay off? The lab, Taylor Bosier</title>
+<title>Would high-speed rail between Dallas and Houston pay off? Laboratory, Taylor Bosier</title>
 <meta name="description" content="Draft. An independent probabilistic model of demand, cost, financing and benefits for Dallas-Houston high-speed rail, built from public data.">
 <!-- DRAFT: not reviewed. Kept out of search until it is. -->
 <meta name="robots" content="noindex">
@@ -26,7 +26,7 @@
 <div class="grain" aria-hidden="true"></div>
 <header class="wr-top">
   <a class="wr-top__home" href="../../">Taylor Bosier</a>
-  <a class="wr-top__index" href="../">The lab</a>
+  <a class="wr-top__index" href="../">Laboratory</a>
 </header>
 <main class="wr">
 <article class="st">
@@ -85,6 +85,8 @@
       line passes, given the model's assumptions. It is not a probability over everything
       unknown: the inputs are drawn independently, and the structure of the model is fixed.
       With {{meta.n_draws|f0}} draws, a figure like 0.2% is accurate to about a tenth of a point.</p>
+    <p>If you doubt an input, <a href="model/">change any input and rerun the model in your browser</a>.
+      The same page lets you pick how the line is paid for.</p>
     <p>Several judgment calls lean toward the railway: the larger logit valuation of
       travelers' benefits, the share of the air market the train is assumed to take, and the
       residual value of the structures. Some lean the other way: I grow travel more slowly
@@ -408,6 +410,64 @@
       property district.</p>
   </div>
 
+  <h2>Without a tax</h2>
+  <div class="st__body">
+    <p>The federal government has three tools short of a tax: a grant, a cheap loan from its
+      railroad loan program, and permission to sell tax-exempt bonds. Brightline West got
+      $3 billion of the first and is asking for $6 billion of the second. I gave this line a
+      30% chance of any grant at all, since its planning grant was canceled in April 2025
+      and the 2027 budget asks for nothing for the program. All three together cover a median
+      {{G10_funding.S1.total_share_of_gap.median|pc0}} of the construction gap, and the whole gap in
+      {{G10_funding.S1.P_stack_covers|pct}} of futures. The rest needs a tax or doesn't get built.</p>
+  </div>
+
+  <h2>What oil would lose, and gain</h2>
+  <div class="st__body">
+    <p>Oil and gas is the strongest political force in Texas, so I priced what the line
+      would do to it, line by line, in the same 20,000 futures as everything else. The loss
+      is the margin on fuel nobody buys: drivers who take the train stop buying gasoline,
+      and airlines burn less jet fuel if they cut flights. The gains are the industry's own:
+      its staff's business trips get faster, it gets a share of any wider economic boost,
+      and it sells gas to the power plants that run the trains.</p>
+  </div>
+  <table class="st__table st__table--ledger">
+    <caption>$ million a year in the tenth year of service; the two tax rows are the levy's first year. Each cell is the median, with the 95% highest density interval under it: the shortest range that holds 95% of the futures. "Sponsor, corrected" scales the sponsor's forecast by the errors of past rail forecasts; "Sponsor as forecast" takes it at face value. The tax rows are not in the totals.</caption>
+    <thead><tr><th>Row</th><th class="n">Diversion model</th><th class="n">Sponsor, corrected</th><th class="n">Sponsor as forecast</th></tr></thead>
+    <tbody>
+      <tr><td>Refiners: gasoline margin</td><td class="n">{{G10_ledger.S1.rows.loss_gas_refining.y10_m.median|mm}}<span class="st__iv">{{G10_ledger.S1.rows.loss_gas_refining.y10_m.hdi_lo|mm}} to {{G10_ledger.S1.rows.loss_gas_refining.y10_m.hdi_hi|mm}}</span></td><td class="n">{{G10_ledger.S2.rows.loss_gas_refining.y10_m.median|mm}}<span class="st__iv">{{G10_ledger.S2.rows.loss_gas_refining.y10_m.hdi_lo|mm}} to {{G10_ledger.S2.rows.loss_gas_refining.y10_m.hdi_hi|mm}}</span></td><td class="n">{{G10_ledger.S2_face.rows.loss_gas_refining.y10_m.median|mm}}<span class="st__iv">{{G10_ledger.S2_face.rows.loss_gas_refining.y10_m.hdi_lo|mm}} to {{G10_ledger.S2_face.rows.loss_gas_refining.y10_m.hdi_hi|mm}}</span></td></tr>
+      <tr><td>Stations and wholesalers: gasoline margin</td><td class="n">{{G10_ledger.S1.rows.loss_gas_marketing.y10_m.median|mm}}<span class="st__iv">{{G10_ledger.S1.rows.loss_gas_marketing.y10_m.hdi_lo|mm}} to {{G10_ledger.S1.rows.loss_gas_marketing.y10_m.hdi_hi|mm}}</span></td><td class="n">{{G10_ledger.S2.rows.loss_gas_marketing.y10_m.median|mm}}<span class="st__iv">{{G10_ledger.S2.rows.loss_gas_marketing.y10_m.hdi_lo|mm}} to {{G10_ledger.S2.rows.loss_gas_marketing.y10_m.hdi_hi|mm}}</span></td><td class="n">{{G10_ledger.S2_face.rows.loss_gas_marketing.y10_m.median|mm}}<span class="st__iv">{{G10_ledger.S2_face.rows.loss_gas_marketing.y10_m.hdi_lo|mm}} to {{G10_ledger.S2_face.rows.loss_gas_marketing.y10_m.hdi_hi|mm}}</span></td></tr>
+      <tr><td>Refiners: jet fuel margin</td><td class="n">{{G10_ledger.S1.rows.loss_jet_refining.y10_m.median|mm}}<span class="st__iv">{{G10_ledger.S1.rows.loss_jet_refining.y10_m.hdi_lo|mm}} to {{G10_ledger.S1.rows.loss_jet_refining.y10_m.hdi_hi|mm}}</span></td><td class="n">{{G10_ledger.S2.rows.loss_jet_refining.y10_m.median|mm}}<span class="st__iv">{{G10_ledger.S2.rows.loss_jet_refining.y10_m.hdi_lo|mm}} to {{G10_ledger.S2.rows.loss_jet_refining.y10_m.hdi_hi|mm}}</span></td><td class="n">{{G10_ledger.S2_face.rows.loss_jet_refining.y10_m.median|mm}}<span class="st__iv">{{G10_ledger.S2_face.rows.loss_jet_refining.y10_m.hdi_lo|mm}} to {{G10_ledger.S2_face.rows.loss_jet_refining.y10_m.hdi_hi|mm}}</span></td></tr>
+      <tr><td>Crude producers</td><td class="n">{{G10_ledger.S1.rows.loss_crude.y10_m.median|mm}}<span class="st__iv">{{G10_ledger.S1.rows.loss_crude.y10_m.hdi_lo|mm}} to {{G10_ledger.S1.rows.loss_crude.y10_m.hdi_hi|mm}}</span></td><td class="n">{{G10_ledger.S2.rows.loss_crude.y10_m.median|mm}}<span class="st__iv">{{G10_ledger.S2.rows.loss_crude.y10_m.hdi_lo|mm}} to {{G10_ledger.S2.rows.loss_crude.y10_m.hdi_hi|mm}}</span></td><td class="n">{{G10_ledger.S2_face.rows.loss_crude.y10_m.median|mm}}<span class="st__iv">{{G10_ledger.S2_face.rows.loss_crude.y10_m.hdi_lo|mm}} to {{G10_ledger.S2_face.rows.loss_crude.y10_m.hdi_hi|mm}}</span></td></tr>
+      <tr><td><b>Losses</b></td><td class="n">{{G10_ledger.S1.totals.loss.y10_m.median|mm}}<span class="st__iv">{{G10_ledger.S1.totals.loss.y10_m.hdi_lo|mm}} to {{G10_ledger.S1.totals.loss.y10_m.hdi_hi|mm}}</span></td><td class="n">{{G10_ledger.S2.totals.loss.y10_m.median|mm}}<span class="st__iv">{{G10_ledger.S2.totals.loss.y10_m.hdi_lo|mm}} to {{G10_ledger.S2.totals.loss.y10_m.hdi_hi|mm}}</span></td><td class="n">{{G10_ledger.S2_face.totals.loss.y10_m.median|mm}}<span class="st__iv">{{G10_ledger.S2_face.totals.loss.y10_m.hdi_lo|mm}} to {{G10_ledger.S2_face.totals.loss.y10_m.hdi_hi|mm}}</span></td></tr>
+      <tr><td>Energy firms: staff travel time and money</td><td class="n">{{G10_ledger.S1.rows.gain_biz_travel.y10_m.median|mm}}<span class="st__iv">{{G10_ledger.S1.rows.gain_biz_travel.y10_m.hdi_lo|mm}} to {{G10_ledger.S1.rows.gain_biz_travel.y10_m.hdi_hi|mm}}</span></td><td class="n">{{G10_ledger.S2.rows.gain_biz_travel.y10_m.median|mm}}<span class="st__iv">{{G10_ledger.S2.rows.gain_biz_travel.y10_m.hdi_lo|mm}} to {{G10_ledger.S2.rows.gain_biz_travel.y10_m.hdi_hi|mm}}</span></td><td class="n">{{G10_ledger.S2_face.rows.gain_biz_travel.y10_m.median|mm}}<span class="st__iv">{{G10_ledger.S2_face.rows.gain_biz_travel.y10_m.hdi_lo|mm}} to {{G10_ledger.S2_face.rows.gain_biz_travel.y10_m.hdi_hi|mm}}</span></td></tr>
+      <tr><td>Energy firms: wider economic benefits</td><td class="n">{{G10_ledger.S1.rows.gain_web.y10_m.median|mm}}<span class="st__iv">{{G10_ledger.S1.rows.gain_web.y10_m.hdi_lo|mm}} to {{G10_ledger.S1.rows.gain_web.y10_m.hdi_hi|mm}}</span></td><td class="n">{{G10_ledger.S2.rows.gain_web.y10_m.median|mm}}<span class="st__iv">{{G10_ledger.S2.rows.gain_web.y10_m.hdi_lo|mm}} to {{G10_ledger.S2.rows.gain_web.y10_m.hdi_hi|mm}}</span></td><td class="n">{{G10_ledger.S2_face.rows.gain_web.y10_m.median|mm}}<span class="st__iv">{{G10_ledger.S2_face.rows.gain_web.y10_m.hdi_lo|mm}} to {{G10_ledger.S2_face.rows.gain_web.y10_m.hdi_hi|mm}}</span></td></tr>
+      <tr><td>Gas producers: gas for the line's power (gross sales)</td><td class="n">{{G10_ledger.S1.rows.gain_gas_power.y10_m.median|mm}}<span class="st__iv">{{G10_ledger.S1.rows.gain_gas_power.y10_m.hdi_lo|mm}} to {{G10_ledger.S1.rows.gain_gas_power.y10_m.hdi_hi|mm}}</span></td><td class="n">{{G10_ledger.S2.rows.gain_gas_power.y10_m.median|mm}}<span class="st__iv">{{G10_ledger.S2.rows.gain_gas_power.y10_m.hdi_lo|mm}} to {{G10_ledger.S2.rows.gain_gas_power.y10_m.hdi_hi|mm}}</span></td><td class="n">{{G10_ledger.S2_face.rows.gain_gas_power.y10_m.median|mm}}<span class="st__iv">{{G10_ledger.S2_face.rows.gain_gas_power.y10_m.hdi_lo|mm}} to {{G10_ledger.S2_face.rows.gain_gas_power.y10_m.hdi_hi|mm}}</span></td></tr>
+      <tr><td><b>Net, staff travel only</b></td><td class="n">{{G10_ledger.S1.totals.net_core.y10_m.median|mm}}<span class="st__iv">{{G10_ledger.S1.totals.net_core.y10_m.hdi_lo|mm}} to {{G10_ledger.S1.totals.net_core.y10_m.hdi_hi|mm}}</span></td><td class="n">{{G10_ledger.S2.totals.net_core.y10_m.median|mm}}<span class="st__iv">{{G10_ledger.S2.totals.net_core.y10_m.hdi_lo|mm}} to {{G10_ledger.S2.totals.net_core.y10_m.hdi_hi|mm}}</span></td><td class="n">{{G10_ledger.S2_face.totals.net_core.y10_m.median|mm}}<span class="st__iv">{{G10_ledger.S2_face.totals.net_core.y10_m.hdi_lo|mm}} to {{G10_ledger.S2_face.totals.net_core.y10_m.hdi_hi|mm}}</span></td></tr>
+      <tr><td><b>Net, all gains</b></td><td class="n">{{G10_ledger.S1.totals.net_wide.y10_m.median|mm}}<span class="st__iv">{{G10_ledger.S1.totals.net_wide.y10_m.hdi_lo|mm}} to {{G10_ledger.S1.totals.net_wide.y10_m.hdi_hi|mm}}</span></td><td class="n">{{G10_ledger.S2.totals.net_wide.y10_m.median|mm}}<span class="st__iv">{{G10_ledger.S2.totals.net_wide.y10_m.hdi_lo|mm}} to {{G10_ledger.S2.totals.net_wide.y10_m.hdi_hi|mm}}</span></td><td class="n">{{G10_ledger.S2_face.totals.net_wide.y10_m.median|mm}}<span class="st__iv">{{G10_ledger.S2_face.totals.net_wide.y10_m.hdi_lo|mm}} to {{G10_ledger.S2_face.totals.net_wide.y10_m.hdi_hi|mm}}</span></td></tr>
+      <tr><td>If a payroll tax closed the gap: oil and gas firms' share</td><td class="n">{{G10_ledger.S1.rows.info_tax_payroll_og.y10_m.median|mm}}<span class="st__iv">{{G10_ledger.S1.rows.info_tax_payroll_og.y10_m.hdi_lo|mm}} to {{G10_ledger.S1.rows.info_tax_payroll_og.y10_m.hdi_hi|mm}}</span></td><td class="n">{{G10_ledger.S2.rows.info_tax_payroll_og.y10_m.median|mm}}<span class="st__iv">{{G10_ledger.S2.rows.info_tax_payroll_og.y10_m.hdi_lo|mm}} to {{G10_ledger.S2.rows.info_tax_payroll_og.y10_m.hdi_hi|mm}}</span></td><td class="n">{{G10_ledger.S2_face.rows.info_tax_payroll_og.y10_m.median|mm}}<span class="st__iv">{{G10_ledger.S2_face.rows.info_tax_payroll_og.y10_m.hdi_lo|mm}} to {{G10_ledger.S2_face.rows.info_tax_payroll_og.y10_m.hdi_hi|mm}}</span></td></tr>
+      <tr><td>If a franchise-tax surcharge closed it: mining's share</td><td class="n">{{G10_ledger.S1.rows.info_tax_franchise_og.y10_m.median|mm}}<span class="st__iv">{{G10_ledger.S1.rows.info_tax_franchise_og.y10_m.hdi_lo|mm}} to {{G10_ledger.S1.rows.info_tax_franchise_og.y10_m.hdi_hi|mm}}</span></td><td class="n">{{G10_ledger.S2.rows.info_tax_franchise_og.y10_m.median|mm}}<span class="st__iv">{{G10_ledger.S2.rows.info_tax_franchise_og.y10_m.hdi_lo|mm}} to {{G10_ledger.S2.rows.info_tax_franchise_og.y10_m.hdi_hi|mm}}</span></td><td class="n">{{G10_ledger.S2_face.rows.info_tax_franchise_og.y10_m.median|mm}}<span class="st__iv">{{G10_ledger.S2_face.rows.info_tax_franchise_og.y10_m.hdi_lo|mm}} to {{G10_ledger.S2_face.rows.info_tax_franchise_og.y10_m.hdi_hi|mm}}</span></td></tr>
+    </tbody>
+  </table>
+  <div class="st__body">
+    <p>The industry loses a little. Even if the sponsor's forecast came true, the gasoline
+      drivers stop buying would be {{G10_ledger.S2_face.loss_share_of_tx_gasoline_y10.median|pct}} of what Texas burns.
+      Its own staff gain back part of it. Counting only that, the industry comes out ahead in
+      {{G10_ledger.S2.P_net_core_pos_pv|pct}} of futures with the corrected forecast and
+      {{G10_ledger.S2_face.P_net_core_pos_pv|pct}} with the forecast as made, and every interval spans
+      zero. The sign is not settled. The size is: tens of millions a year at most, in an
+      industry with 34,059 extraction jobs in Harris County alone.</p>
+    <p>The way the line gets paid for matters as much. By its share of wages, oil and gas
+      would pay about {{G10_ledger.S1.rows.info_tax_payroll_og.y10_m.median|mm}} a year of a payroll tax, one to
+      five times what it loses on fuel, depending on how many people ride. More riders
+      mean more lost fuel and a smaller gap to fund. If the industry ever fights this line,
+      I would expect the tax to be part of the fight.</p>
+    <p>And the drivers who switch? They spend more, not less. They stop buying about
+      {{G10_ledger.S1.rows.info_fuel_spend.y10_m.median|mm}} of gasoline a year and save about
+      {{G10_ledger.S1.rows.info_running_cost.y10_m.median|mm}} in wear, and they pay the railway about
+      {{G10_ledger.S1.rows.info_fares_drivers.y10_m.median|mm}} in fares. They are buying back two hours.
+      Texas loses about {{G10_ledger.S1.rows.info_tx_fuel_tax.y10_m.median|mm}} a year of fuel tax.</p>
+  </div>
+
   <h2>Why Houston's oil companies might want it</h2>
   <div class="st__body">
     <p>The best reason is structural. Harris County has 34,059 oil and gas extraction jobs;
@@ -429,10 +489,10 @@
       regions, and a rail day trip at the sponsor's fare would save maybe an hour each way
       against flying. The pipeline industry backed Texas Central in the 2022 Supreme Court
       case over eminent domain, but that was about keeping its own power to condemn land, not
-      about wanting a train. The electricity is worth about five million dollars a year to
-      every generator in the state combined, and ERCOT's new transmission to Houston runs
-      through East Texas, not along the rail line. The lost gasoline would be about 0.2% of
-      what Texas burns. If the companies believed the talent argument, the test would be
+      about wanting a train. The electricity is worth about {{G10_ledger.S2.rows.info_power_sales.y10_m.median|mm}} a year to
+      every generator in the state combined, counting the stations and depots, and ERCOT's new transmission to Houston runs
+      through East Texas, not along the rail line. I found no public statement on the line by any oil trade group or company, in the
+      Legislature or anywhere else I looked. If the companies believed the talent argument, the test would be
       cheap: sign a corporate pass program or sponsor a station now. I found no record of
       any of them doing it.</p>
   </div>
@@ -470,6 +530,32 @@
       at the Dallas end. The two executives would stay quiet in public. They share the
       pipelines' interest in eminent-domain law, and they need the landowners who oppose
       the line.</p>
+  </div>
+
+  <h2>Where the stations are</h2>
+  <div class="st__body">
+    <p>Texas Central picked the stations and the federal review adopted them. Dallas is
+      fine: the terminal sits about 1.5 kilometers from downtown, between two light-rail
+      stops. Houston is the problem. The terminal is at the old Northwest Mall, 6 kilometers
+      from the Galleria, 10 from downtown, 11 from the Medical Center and 16 from the Energy
+      Corridor, and the review expects only 2 to 4% of riders to get there without a motor
+      vehicle. The sponsor's own ridership consultant assumed everyone would arrive by car.
+      For a Dallas engineer with a meeting on the west side of Houston, the train ends where
+      the traffic starts.</p>
+  </div>
+
+  <h2>What Texas Central's studies leave out</h2>
+  <div class="st__body">
+    <p>I read what is public: the federal environmental review, its appendices, the
+      record of decision and the sponsor's economic impact summary. None of them contains a
+      benefit-cost analysis or a financing plan, and the review says outright that viability
+      is not its job. The ridership model belongs to a consultant and has never been
+      published; the review's own reviewer wrote that its check "does not constitute a
+      validation of the model results." The $36 billion economic impact the company
+      advertised counts the money spent building the line as a benefit. This study is the
+      other kind: every input has a distribution and a source, forecast error and cost
+      overrun come from what happened to other projects, and you can change any of it and
+      rerun it in your browser.</p>
   </div>
 
   <h2>The rest of the Texas Triangle</h2>
@@ -573,7 +659,7 @@
 
   <footer class="wr-foot">
     <p class="wr-share"><button type="button" data-share>[ share ]</button><span class="wr-share__status" data-share-status aria-live="polite"></span></p>
-    <p class="wr-more"><a href="../">[ the lab ]</a> <a href="../../">[ the rest of the site ]</a></p>
+    <p class="wr-more"><a href="../">[ laboratory ]</a> <a href="../../">[ the rest of the site ]</a></p>
   </footer>
 </article>
 </main>

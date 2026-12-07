@@ -230,8 +230,11 @@ def simulate(n=20000, seed=20261202, structure="S1", fare=None, overrides=None,
     bought = np.diff(held, axis=1, prepend=0.0)
     bought = np.where(k == 1, bought - 15.0, bought)          # opening fleet is in K
     life = int(d["trainset_life"][0])
+    # Every purchase is replaced at the end of its life, and so is every replacement.
+    first = bought + np.where(k == 1, 15.0, 0.0)
     replace = np.zeros_like(bought)
-    replace[:, life:] = bought[:, :-life] + np.where(k[:, :-life] == 1, 15.0, 0.0)
+    for j in range(life, bought.shape[1]):
+        replace[:, j] = first[:, j - life] + replace[:, j - life]
     rs_capex = (bought + replace) * d["trainset_cost_m"][:, None] * 1e6
     if seg is None:
         fare_rev = R * F                       # what riders pay

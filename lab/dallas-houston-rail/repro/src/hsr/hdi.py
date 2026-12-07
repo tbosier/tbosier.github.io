@@ -25,7 +25,11 @@ def hdi(x, mass=0.95):
 
 
 def summary(x, mass=0.95):
+    """Mean, median and HDI over the finite draws (as site/model/funding.js does);
+    p_pos is over all draws (a NaN draw is not positive); n_nonfinite counts the rest."""
     x = np.asarray(x, dtype=float)
-    lo, hi = hdi(x, mass)
-    return {"mean": float(np.mean(x)), "median": float(np.median(x)), "hdi_lo": lo, "hdi_hi": hi,
-            "p_pos": float(np.mean(x > 0))}
+    fin = x[np.isfinite(x)]
+    lo, hi = hdi(fin, mass)
+    return {"mean": float(np.mean(fin)) if len(fin) else float("nan"),
+            "median": float(np.median(fin)) if len(fin) else float("nan"), "hdi_lo": lo, "hdi_hi": hi,
+            "p_pos": float(np.mean(x > 0)), "n_nonfinite": int(len(x) - len(fin))}

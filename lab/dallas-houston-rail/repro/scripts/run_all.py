@@ -19,7 +19,8 @@ OUT.mkdir(exist_ok=True)
 def main():
     t0 = time.time()
     res = {"meta": {"generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "n_draws": A.N,
-                    "seed": 20261202, "dollars": "real 2024 USD", "time_zero": 2025}}
+                    "seed": 20261202, "dollars": "real 2024 USD", "time_zero": 2025,
+                    "version": "0.4.0-draft"}}
     res["parameters"] = [dict(name=p.name, cls=p.cls, distribution=p.summary(), unit=p.unit, source=p.source,
                               note=p.note) for p in PARAMS]
     res["G2_baselines"] = A.baselines()
@@ -62,8 +63,7 @@ def main():
                                  note=p.note) for p in TIER_PARAMS + g9.EXTRA_PARAMS]
     from hsr import g10
     res["G10_funding"] = g10.funding_by_mechanism()
-    if hasattr(g10, "ledger"):          # the energy ledger is still being built
-        res["G10_ledger"] = g10.ledger()
+    res["G10_ledger"] = g10.ledger()
     import subprocess
     import shutil
     import tempfile
@@ -81,6 +81,16 @@ def main():
             res["G10_parity"] = json.loads(summ.read_text())
             if p.returncode != 0:
                 raise SystemExit("browser engine parity failed:\n" + p.stdout[-2000:])
+            # The ledger: spec regenerated from g10, then JS against Python at fixed inputs.
+            lref = Path(td) / "ledger_ref.json"
+            subprocess.run([sys.executable, "-I", str(ROOT / "scripts" / "export_g10_spec.py")], check=True, cwd=ROOT)
+            subprocess.run([sys.executable, "-I", str(ROOT / "scripts" / "ledger_parity_ref.py"), str(lref)], check=True,
+                           cwd=ROOT, capture_output=True)
+            lp = subprocess.run(["node", str(ROOT / "scripts" / "ledger_parity.mjs"), str(lref)], cwd=ROOT,
+                                capture_output=True, text=True)
+            if lp.returncode != 0:
+                raise SystemExit("ledger parity failed:\n" + lp.stdout[-2000:])
+            res["G10_parity"]["ledger"] = lp.stdout.strip().splitlines()[0]
     col = subprocess.run([sys.executable, "-m", "pytest", "--collect-only", "-q", str(ROOT / "tests")],
                          capture_output=True, text=True, cwd=ROOT)
     res["meta"]["n_tests"] = sum(1 for line in col.stdout.splitlines() if "::" in line)

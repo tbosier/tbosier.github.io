@@ -45,9 +45,11 @@ inflated by one block reporting 7,660 manufacturing jobs at one address
 
 The Dallas terminal is at the edge of downtown, between two DART light-rail
 stations. The Houston terminal is 6-16 km from every large Houston job center,
-and the review expects only 2-4% of its riders to arrive on foot or by transit
-"due to the lack of a high-capacity transit network" (the two figures appear
-on different pages of the same document) [@g10s_2]. The METRO connections the
+and the review expects only 2-4% of its riders to arrive by "non-motorized"
+modes "due to the lack of a high-capacity transit network" (the two figures
+appear on different pages of the same document); taxis and buses are counted
+with the motor vehicles, so the share by bus is not given separately
+[@g10s_2]. The METRO connections the
 review lists, including a half-mile extension of an Uptown line planned for
 2035, had "not been formally defined or approved" [@g10s_2]. The Brazos Valley
 station has no transit and 1,280 parking spaces and is 38 km from Texas A&M
@@ -55,11 +57,15 @@ station has no transit and 1,280 parking spaces and is 38 km from Texas A&M
 would access the station via auto", with 17-25 minutes at the station and 20
 minutes of processing [@g10s_3].
 
-For the energy industry this matters directly. The Energy Corridor, with
-112,000 jobs by its management district's count [@g10s_49], is 16 km from the
-terminal in a straight line and about 18.5 km by road. A Dallas-based employee commuting to it would
-add a Houston drive of that length each way to the 90-minute train, which is
-the access penalty the model already charges (up to 45 minutes, section 5).
+For the energy industry this matters directly. The Energy Corridor, whose
+management district says its employers "support 112,000 jobs" (an economic
+impact figure, which may count jobs outside the district) [@g10s_49], is 16
+km from the terminal in a straight line and about 18.5 km by road. A
+Dallas-based employee commuting to it would add a Houston drive of that length
+each way to the 90-minute train. The model's access penalty (up to 45
+minutes, section 5) applies only to the share of air travelers who switch in
+S1; car diversion and S2 do not depend on it, so the model does not price
+this drive.
 
 ### 11.2 What the sponsor's studies contain and leave out
 

@@ -173,3 +173,68 @@ results and sources before anything changed. Fixed:
 Rejected: none. Not fixed: no debt-service schedule or coverage test for
 tax-backed bonds, and no income incidence for the franchise and payroll
 options.
+
+### Round 5: G10 (ledger, funding by mechanism, stations, browser model)
+
+Reviewer: OpenAI Codex (gpt-6-astra, maximum reasoning effort), read-only,
+December 5, 2026, given the files and asked for claims the code or sources do
+not support. It reproduced the ledger outputs and reran both parity checks.
+Eighteen findings; each was checked against the code or the source before
+acting.
+
+- The reference-class run (S2) was called "the sponsor's ridership". It is the
+  sponsor's forecast times a ratio with median about 0.46. Relabeled
+  everywhere, and the sponsor's forecast at face value is now a third ledger
+  scenario with its own table. At face value the industry's net is negative
+  at the median, which changed the headline.
+- The "wash" conclusion added gross gas sales and the wider-benefit
+  sensitivity to the net. The ledger now reports a narrow net (staff travel
+  only, the one gain the base model counts) and a wide net (with the
+  sensitivities), with the probability of each being positive. The text says
+  the sign is not settled.
+- The largest gain was described as valued at $86 an hour; the code uses the
+  model's consumer surplus. Description corrected. The 18-26% business share
+  for car-diverted riders was attributed to the sponsor's survey, which gives
+  23-26% for all modes; relabeled as an assumption.
+- The hiring row had no source for any link and so, by C10.1, should be
+  unsized. It is now an illustration outside every total, and the note says
+  its 5th-95th percentile reading of the chain's extremes widens the tail.
+- The agglomeration distance claim was categorical; it now quotes the UK
+  review's "appear to be real but are hard to identify".
+- The paper said the model's access penalty covers a commuter to the Energy
+  Corridor; it applies only to S1's air diversion. Corrected.
+- The page's ledger table put the tax rows under a "7% over 30 years" caption
+  they do not use, and the paper compared present values on different bases.
+  The page table is now annual flows, and the comparison is of annual medians
+  (the levy's first year against the year-10 loss): 1.0 to 5.1 times for a
+  payroll levy, 1.9 to 10.4 for a franchise surcharge.
+- The browser reported finite-draw summaries where Python returned NaN. Both
+  now summarize the finite draws and count the rest; the ledger panel says
+  when any were left out.
+- An undefined funding gap counted as 100% covered in the share summaries, in
+  both engines. It now stays undefined.
+- A social window longer than the simulated horizon extended only the hiring
+  row. Both engines now cap it at the horizon; a parity case covers it.
+- Trainset replacements were never themselves replaced (known, disclosed).
+  Fixed in both engines; the published windows were unaffected.
+- "On foot or by transit" was not the source's category ("non-motorized";
+  taxis and buses are counted with motor vehicles). Corrected.
+- "Publicly owned" does not meet Transportation Code 199.003, which turns on
+  who operates the line. Corrected to "publicly operated".
+- The Chapter 11 sentence cited two downgrade reports; it now cites the
+  bankruptcy report. The real-rate citation pointed at the nominal series; the
+  reference now leads with DFII30.
+- "Under 6% of the first-year forecast" was 13% of 2.8 million (6% of the 2029
+  forecast); corrected. "About five million dollars" for power sales is now
+  filled from results.
+- "No public position" and "any bill" were stated as fact; they now say what
+  this study checked and found.
+- "Every number in the text is filled in by script" was too broad. The
+  statement now separates model results from typed source figures, the
+  funding sources are kept with the raw data (not redistributed) and rebuild their inputs exactly, and the
+  unarchived EIA spreadsheets are disclosed.
+- The Energy Corridor's 112,000 is the district's "support" figure from an
+  economic impact study; now quoted as such.
+
+Rejected: none. Not fixed: the EIA price spreadsheets behind the fuel inputs
+were not kept and must be downloaded again.

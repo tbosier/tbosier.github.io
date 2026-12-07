@@ -1,6 +1,7 @@
 """Render the study into the site repo. Usage: build_site.py <site lab dir>, e.g.
 ~/work/Resumes/tbosier.github.io/lab . Writes lab/dallas-houston-rail/{index.html,
-paper.html, appendix.html, data.js, results.json, repro/}. study.js and lab.css live
+paper.html, appendix.html, data.js, results.json, model/, repro/}. model/ is the model
+in the browser, copied from site/model/. study.js and lab.css live
 in the site repo and are edited there."""
 import shutil
 import subprocess
@@ -30,7 +31,7 @@ PAGE = """<!DOCTYPE html>
 <div class="grain" aria-hidden="true"></div>
 <header class="wr-top">
   <a class="wr-top__home" href="./">The study</a>
-  <a class="wr-top__index" href="../">The lab</a>
+  <a class="wr-top__index" href="../">Laboratory</a>
 </header>
 <main class="wr">
 <article class="st st--doc">
@@ -66,6 +67,26 @@ def write_repro_index(repro):
                                       .replace('<a class="wr-top__index" href="../">', '<a class="wr-top__index" href="../../">'))
 
 
+def write_model_page(dst):
+    """The model in the browser: copy site/model/ (page, scripts, spec.json, g10spec.json)
+    and write paper.json, the paper's default runs the page compares a reader's run with."""
+    import json
+    if dst.exists():
+        shutil.rmtree(dst)
+    shutil.copytree(ROOT / "site" / "model", dst, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".*"))
+    res = json.loads((ROOT / "results" / "results.json").read_text())
+    main = res["main"]
+    paper = {"about": "The paper's default runs (results.json main.S1_rate_7 and main.S2_rate_7), "
+                      "written by scripts/build_site.py for model/index.html. Medians are the 50th percentiles.",
+             "n_draws": res["meta"]["n_draws"], "seed": res["meta"]["seed"]}
+    for s in ("S1", "S2"):
+        m = main[f"{s}_rate_7"]
+        paper[s] = {"P_V1": m["P_V1_operating"], "P_V2": m["P_V2_financial"], "P_V3": m["P_V3_social"],
+                    "bcr_median": m["bcr"][1], "riders_y10_median": m["riders_y10"][1],
+                    "opening_year_median": m["opening_year"][1]}
+    (dst / "paper.json").write_text(json.dumps(paper, indent=1) + "\n")
+
+
 def main(lab_dir):
     out = Path(lab_dir).expanduser().resolve() / "dallas-houston-rail"
     repro_dir = (out / "repro").resolve()
@@ -86,6 +107,7 @@ def main(lab_dir):
     assert "{{" not in appendix and "[@" not in appendix
     (out / "appendix.html").write_text(md_page(appendix, "Mathematical appendix"))
     shutil.copy(ROOT / "results" / "results.json", out / "results.json")
+    write_model_page(out / "model")
     repro = out / "repro"
     if repro.exists():
         shutil.rmtree(repro)

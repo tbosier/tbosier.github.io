@@ -46,10 +46,20 @@ def pct(p):
     return f"{round(p * 100)}%"
 
 
+def money_m(v):
+    """$M with a sign that reads: -$82M, $0.4M, and $1.2B from $1,000M up."""
+    a = abs(v)
+    if a >= 999.5:
+        body, unit = f"{a / 1000:,.1f}", "B"
+    else:
+        body, unit = (f"{a:,.1f}" if a < 9.95 else f"{a:,.0f}"), "M"
+    return ("-" if v < 0 and body.strip("0.,") else "") + f"${body}{unit}"
+
+
 FMT = {
     "pct": pct,
     "f0": lambda v: f"{v:,.0f}", "f1": lambda v: f"{v:,.1f}", "f2": lambda v: f"{v:,.2f}", "f3": lambda v: f"{v:,.3f}",
-    "b0": lambda v: f"${v:,.0f}B", "b1": lambda v: f"${v:,.1f}B", "m0": lambda v: f"${v:,.0f}M",
+    "b0": lambda v: f"${v:,.0f}B", "mm": money_m, "b1": lambda v: f"${v:,.1f}B", "m0": lambda v: f"${v:,.0f}M",
     "x1": lambda v: f"{v:.1f}x", "d0": lambda v: f"${v:,.0f}", "int": lambda v: f"{int(round(v))}",
     "pc0": lambda v: f"{v * 100:.0f}%", "raw": str,
 }
@@ -67,7 +77,55 @@ def _file(name):
     return lambda: (ROOT / "notes" / name).read_text().strip()
 
 
-SPECIAL = {"@param_table": param_table, "@gate_log": _file("gate_log.md"), "@g7_review": _file("g7_review.md"),
+def _cell(s):
+    return f"{money_m(s['mean'])} | {money_m(s['median'])} | {money_m(s['hdi_lo'])} to {money_m(s['hdi_hi'])}"
+
+
+def ledger_table(col, sides, totals=()):
+    """Ledger rows from results.json G10_ledger: S1 and S2, mean, median and 95% HDI."""
+    L = R["G10_ledger"]
+    head = ("| Row | S1 mean | S1 median | S1 95% HDI | S2 mean | S2 median | S2 95% HDI |\n"
+            "|---|---|---|---|---|---|---|\n")
+    out = []
+    for r in L["rows"]:
+        if r["side"] in sides:
+            out.append(f"| {r['label']} | {_cell(L['S1']['rows'][r['key']][col])} | "
+                       f"{_cell(L['S2']['rows'][r['key']][col])} |")
+    for t in L["totals"]:
+        if t["key"] in totals:
+            out.append(f"| **{t['label']}** | {_cell(L['S1']['totals'][t['key']][col])} | "
+                       f"{_cell(L['S2']['totals'][t['key']][col])} |")
+    return head + "\n".join(out)
+
+
+def ledger_face():
+    """The sponsor's forecast at face value (S2 with the reference-class ratio at 1):
+    losses, base-model gains and the totals, mean, median and 95% HDI, PV and year 10."""
+    L = R["G10_ledger"]
+    keys = [("rows", r["key"], r["label"]) for r in L["rows"] if r["side"] in ("loss", "gain")]
+    keys += [("totals", t["key"], f"**{t['label']}**") for t in L["totals"]]
+    out = ["| Row | Year 10 mean | Year 10 median | Year 10 95% HDI | PV mean | PV median | PV 95% HDI |",
+           "|---|---|---|---|---|---|---|"]
+    for grp, k, label in keys:
+        v = L["S2_face"][grp][k]
+        out.append(f"| {label} | {_cell(v['y10_m'])} | {_cell(v['pv_m'])} |")
+    return "\n".join(out)
+
+
+def ledger_params():
+    rows = ["| Input | Class | Distribution | Unit | Source |", "|---|---|---|---|---|"]
+    for p in R["G10_ledger"]["params"]:
+        rows.append(f"| `{p['name']}` | {p['cls']} | {p['distribution']} | {p['unit']} | {p['source']} |")
+    return "\n".join(rows)
+
+
+TOTALS = ("loss", "gain_core", "gain_wide", "net_core", "net_wide")
+SPECIAL = {"@ledger_pv": lambda: ledger_table("pv_m", ("loss", "gain"), TOTALS),
+           "@ledger_y10": lambda: ledger_table("y10_m", ("loss", "gain"), TOTALS),
+           "@ledger_info_pv": lambda: ledger_table("pv_m", ("info",)),
+           "@ledger_info_y10": lambda: ledger_table("y10_m", ("info",)),
+           "@ledger_params": ledger_params, "@ledger_face": ledger_face,
+           "@param_table": param_table, "@gate_log": _file("gate_log.md"), "@g7_review": _file("g7_review.md"),
            "@panel": _file("g9_panel.md")}
 
 

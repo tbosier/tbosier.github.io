@@ -175,7 +175,7 @@ $3.5 billion of allocation and Brightline Florida issued $2.2 billion in 2024
 [@g10f_7; @g10f_25]. That precedent cuts both ways: the Florida bonds were cut
 to CCC+ in February 2026 after the debt service reserve was tapped, and 17 of
 Brightline's parent companies filed for Chapter 11 on September 24, 2026
-[@g10f_25; @g10f_27]. The model draws an issue of $0-5 billion (mode $2
+[@g10f_25; @g10f_28]. The model draws an issue of $0-5 billion (mode $2
 billion) and a present-value saving of 0-21.7% of principal (assumed; no
 published spread for comparable bonds was found). The cost falls on federal
 income tax not collected. Both savings overlap the model's sensitivity with all
@@ -341,4 +341,5 @@ public money to private corporations except for a public purpose with
 adequate controls [@g10f_36]. Whether the state could pass federal grant money
 through to the line under section 199.003, and whether a city could pay zone
 increment to it under section 52, are questions for counsel. Every state tax in
-9.7-9.9 assumes this law is repealed or that the line is publicly owned.
+9.7-9.9 assumes this law is repealed or that the line is publicly operated;
+public ownership alone would not satisfy it if a private company ran the trains.

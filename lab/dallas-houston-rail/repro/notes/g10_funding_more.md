@@ -225,7 +225,7 @@ All accessed 2026-12-03.
 15. "Las Vegas high-speed rail project may hinge on $6B federal loan." Construction Dive (Industry Dive), published 2026-09-17, updated 2026-10-12. https://www.constructiondive.com/news/brightline-west-florida-financials-private-sector/830649/
 16. 49 U.S.C. 22402. Legal Information Institute, current. https://www.law.cornell.edu/uscode/text/49/22402
 17. 23 U.S.C. 603. Legal Information Institute, current. https://www.law.cornell.edu/uscode/text/23/603
-18. FRED series DGS30 and DFII30 (Federal Reserve Board H.15), observation 2026-12-01. Federal Reserve Bank of St. Louis. https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS30&cosd=2026-10-01 and https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFII30&cosd=2026-10-01
+18. FRED series DGS30 and DFII30 (Federal Reserve Board H.15), observation 2026-12-01. Federal Reserve Bank of St. Louis. https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFII30&cosd=2026-10-01 and https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS30&cosd=2026-10-01
 19. "'We're not going away': Texas high-speed rail investor says project is shovel-ready." KBTX, 2025-08-11. https://www.kbtx.com/2025/08/11/were-not-going-away-texas-high-speed-rail-investor-says-project-is-shovel-ready/
 20. "Brightline West still waiting on federal funding for Las Vegas high-speed rail project." FOX5 Las Vegas, 2026-10-27. https://www.fox5vegas.com/2026/10/27/brightline-west-still-waiting-federal-funding-las-vegas-high-speed-rail-project/
 21. "Brightline West's future may rely on $6 billion federal loan." Planetizen, 2026-09-17. https://www.planetizen.com/news/2026/09/138434-brightline-wests-future-may-rely-6-billion-federal-loan
