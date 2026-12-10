@@ -6,111 +6,77 @@ No build step, no dependencies. GitHub Pages serves it straight from `main`.
 ## Layout
 
 ```
-index.html            Single page: hero, metrics, decision systems, about,
-                      experience, work, skills, education, contact
+index.html            The home page: one invented truckload carrier, run live
 cv.html               Resume page with an inline PDF viewer
 404.html              Styled not-found page
-about.html            Redirect to index.html#about  (old links)
-portfolio.html        Redirect to index.html#work   (old links)
-pre-ai/               The site as it stood in May 2025, kept verbatim and
-                      shown behind the Pre-AI switch. Marked noindex.
+about.html            Redirect to the home page (old links)
+portfolio.html        Redirect to the home page (old links)
+pre-ai/               The site as it stood in May 2025, kept verbatim.
+                      Marked noindex.
 robots.txt
 sitemap.xml
 
-assets/css/styles.css Design tokens, one locked palette, light and dark, all layout
-assets/css/door.css   The collapse sequence and the consent terminal
-assets/js/main.js     Every behavior; one module per feature, no dependencies
-assets/js/door.js     The door: kills the page, boots a tty, waits for a keystroke
+assets/js/system/     The decision engine: world, forecast, price, commit,
+                      dispatch, and pipeline.js, which runs them in order
+assets/js/home/       The home page: kit.js (shared drawing helpers),
+                      sequence.js (the page), boot.js (runs and redraws it)
+assets/css/home.css   The home page's styles
+assets/css/styles.css The older stylesheets and assets/js/main.js still serve
+                      cv.html and 404.html
+assets/css/door.css,  Unused since the home page changed; due for removal
+assets/js/door.js
 brain/                Taylor's Brain. A separate page with its own design
                       system; see below. Marked noindex.
 resume/               The LaTeX source the PDF is built from
 assets/resume/        The published resume PDF
 assets/images/        Portrait, favicons, social card
+tests/system/         Node tests for the engine
+tools/verify/         Independent checks of the engine in Python
 ```
 
-## The decision systems
+## The home page
 
-Five tools under one tabbed section, in this order. The first three compute.
-Agents and Contracts do not, and the page says so.
+The page invents a desert truckload carrier from a seed and runs it through
+five stages, each drawn as a large word with a small diagram of what goes in
+and what comes out:
 
-- **Capacity** (computes) is a two-stage stochastic program with recourse over
-  400 sampled demand scenarios. The capacity constraint binds only the first
-  stage, so the second stage separates by lane and the Lagrangian decomposes:
-  bisect on the scalar dual until the per-lane newsvendor quantiles sum to the
-  fleet. Reports EVPI and VSS off the same scenario set. It leads the tabs
-  because it is the strongest of the three that compute.
-- **Pricing** (computes) is a three-level Normal hierarchy fitted by empirical
-  Bayes. Within-lane sums of squares give sigma-squared; tau-squared comes from
-  a weighted moment equation solved by bisection, *not* from the variance of
-  the lane means, which would count thin lanes' sampling noise as real spread.
-  The quote is the precision-weighted blend.
-- **Dispatch** (computes) is a pickup-and-delivery problem. Candidate routes
-  are built by randomized cheapest insertion under precedence, capacity and a
-  range limit; a greedy pass then covers every order with a disjoint subset of
-  them. It is a heuristic with no LP relaxation and therefore no optimality
-  gap, and the panel copy says that outright. Do not call it set partitioning.
-  It does not always cover all eleven orders (seeds 51, 62, 68 and 98 serve
-  ten); the readout reports the shortfall and the copy says it can happen.
-  Time windows, service times and hours-of-service are not modeled. Nothing
-  that is not enforced may be displayed as though it were a constraint.
-- **Agents** (does **not** compute) is a drawn walkthrough of one invented
-  deduction case worked twice on one timeline: on top by an analyst agent (a tool
-  call to a SQL data agent that reads a knowledge base, four checks as parallel
-  tool calls, a question to the associate manager on Teams through Azure Bot
-  Service, what it learned written to a knowledge base a vector index reads), underneath by a person in
-  Power BI, Excel and a Teams message. It then pulls back to a queue: one agent
-  with every open case in flight above eight analysts working one case each;
-  every case on both sides waits on the manager.
-  The customer, prices, elapsed times and queue counts at the top of
-  `initAgents` are invented, and the panel says the agents are designed and
-  through security review but not deployed, so they have no results. Two
-  rules keep it honest. The manager answers the person and
-  the agent equally fast (see `HUMAN_CLOCK` against `AGENT_CLOCK`): the gap is the manual work, not a
-  slower manager. And no employer's customers, volumes or headcount belong on
-  that canvas.
-- **Contracts** (does **not** compute) is a hand-authored six-beat walkthrough
-  of the *shape* of a contract retrieval pipeline. Every constant at the top of
-  `initContracts` (chunk count, token counts, eligible revenue, tier rate, the
-  customer) is invented, and must stay invented. No employer's corpus size,
-  customer, or commercial terms belong on that canvas or anywhere else on this
-  site. The panel carries a disclosure saying the data is not real, and the
-  section intro names it and Agents as the exceptions to the other three. If you change
-  those numbers, or make this panel compute for real, update both.
+- History: five years of weekly loads and brokered rates on nine lanes.
+- Forecast: a Kalman filter with a posterior over its variances. Next
+  quarter's loads, 50, 80 and 95% HDIs, and 400 scenarios. The HDIs are
+  exact when the posterior has one hump; with more, `hdi` returns outer
+  bounds that can hold more than their share, and the page says so.
+- Price: lane rates a mile by empirical Bayes, pooled toward their region,
+  and 400 rate scenarios paired with the demand scenarios.
+- Commit: a two-stage stochastic program that promises a 700-truckload fleet
+  across the lanes. When the fleet binds it bisects on the fleet's shadow
+  price, and when it does not each lane takes its own best promise. A lane
+  whose marginal values are not concave sends the whole plan to an exact
+  dynamic program.
+- Dispatch: a greedy first-week assignment, best of 40 randomized passes,
+  with a simplified 11-hour driving limit and 10-hour rests.
 
-Every number in the first three readouts is measured off the solution being
-drawn. If you change a model, check the readout still agrees with the picture.
+The name, the links and the footer are static markup in `index.html`, so they
+show before the engine runs and stay if a script fails. `boot.js` runs the
+engine after the first paint. If you change the header in `sequence.js`,
+change the static copy in `index.html` to match.
+
+Every figure on the page is computed from the run. The fixed inputs are the
+fleet, the own and idle truck costs, the driving rules and the counts of
+scenarios and passes; the footer says so. If you change a model, run the
+tests and the two checks:
+
+```sh
+node --test tests/system/
+python3 tools/verify/check_forecast.py 20261201
+python3 tools/verify/check_handoff.py 20261201
+```
+
+The checks need numpy, scipy and statsmodels.
 
 ## Taylor's Brain
 
-The site serves two readers. `index.html` is Taylor as observed from outside:
-ordered, concise, and enough for a hiring manager in forty-five seconds. At the
-bottom of it is one marked exit, `[ enter Taylor's brain ]`, and everything past
-that door is allowed to be art.
-
-**The weirdness is opt-in, and the opt-in is real.** Clicking the door does not
-navigate. It desaturates the portfolio, removes its navigation, fades it to
-black, and boots a terminal that runs a fake `pacman` sync and then asks
-`Continue? [y/N]:`. The visitor types `y`, or clicks the `[ y ]` that appears
-at the foot of the terminal with the prompt (`[ n ]` beside it goes back).
-Under the door, a quiet second link goes straight to `brain/` for anyone who
-has seen the terminal before. `n` and `Escape` both print `reasonable.` and put the portfolio
-back exactly as it was. Anything else prints `error: expected a decision.` and
-asks again — and a key pressed while that prompt is reprinting is held, not
-dropped, with Escape always taking priority over anything queued.
-
-**The exit is never not available, and that is a load-bearing claim.** Escape
-aborts at any point in the roughly sixteen-second boot, not only once the
-prompt appears; on a touch device a tap on the black does the same.
-
-**The boot can be skipped.** A typing key during the boot (a letter, digit,
-space or Enter), or the `[ skip ]` control pinned to the foot of the terminal,
-finishes every pending line at once and goes straight to the prompt. Function
-keys, arrows, Tab and anything with a modifier are left to the browser, and a
-key held down from the skip does not auto-repeat into an answer. The skip control stops its own click from reaching the black, so
-on a phone a tap on `[ skip ]` skips and a tap anywhere else still goes back. A refusal
-tags its own cleanup, so pressing the door again during the 1.5s restore does
-not leave the new run's terminal hidden. And a `pageshow` handler puts the page
-back if a browser restores it from the back/forward cache mid-sequence.
+The home page links to `brain/` at the top and in the footer. The door that
+used to lead there from the old home page (`door.js`) is no longer loaded.
 
 `brain/` is a single page of eight rooms (two of them closed for now, see
 below), one mounted at a time from
@@ -287,17 +253,3 @@ Publishing a new essay:
 - **Canvas modules** must survive being measured at zero size, because a panel
   inside a closed tab reports no dimensions. Defer first paint until a real
   measurement arrives rather than returning early.
-
-## Adding a project
-
-Copy any `<article class="card reveal reveal--scale">` block in the `#work`
-section, swap the icon path, title, description, and `.tag` list. The grid
-reflows on its own.
-
-## Adding a photography section later
-
-The page is sectioned so this drops in without restructuring: add a
-`<section class="section" id="photos">` following the pattern of `#work`, and
-add a matching `<li>` to the nav list in both `index.html` and `cv.html`.
-Active-section tracking picks up any nav link whose `href` starts with `#`
-and points at a real element, so no JS changes are needed.
