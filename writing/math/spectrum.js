@@ -28,11 +28,9 @@
     };
   }
 
-  /* Lanes in a group share one common number each week; rho is how much.
-     carry is how much of this week is left over from last week. */
-  function fakeWeeks(seed, lanes, weeks, groups, carry) {
+  /* Lanes in a group share one common number each week; rho is how much. */
+  function fakeWeeks(seed, lanes, weeks, groups) {
     var z = normals(seed), X = new Float64Array(lanes * weeks);
-    var keep = carry || 0, fresh = Math.sqrt(1 - keep * keep);
     var group = [], rho = [], i, t, g;
     for (i = 0; i < lanes; i++) group.push(-1);
     var at = 0;
@@ -48,7 +46,7 @@
       for (i = 0; i < lanes; i++) {
         var e = z(), k = group[i];
         if (k >= 0) e = Math.sqrt(rho[k]) * shared[k] + Math.sqrt(1 - rho[k]) * e;
-        X[i * weeks + t] = t && keep ? keep * X[i * weeks + t - 1] + fresh * e : e;
+        X[i * weeks + t] = e;
       }
     }
     return { X: X, lanes: lanes, weeks: weeks };
@@ -61,14 +59,6 @@
       X.set(D.X.subarray(i * D.weeks, i * D.weeks + weeks), i * weeks);
     }
     return { X: X, lanes: D.lanes, weeks: weeks };
-  }
-
-  function changes(D) {
-    var w = D.weeks - 1, X = new Float64Array(D.lanes * w);
-    for (var i = 0; i < D.lanes; i++)
-      for (var t = 0; t < w; t++)
-        X[i * w + t] = D.X[i * D.weeks + t + 1] - D.X[i * D.weeks + t];
-    return { X: X, lanes: D.lanes, weeks: w };
   }
 
   function standardize(D) {
@@ -217,7 +207,7 @@
   }
 
   var api = {
-    rng: rng, fakeWeeks: fakeWeeks, first: first, changes: changes,
+    rng: rng, fakeWeeks: fakeWeeks, first: first,
     standardize: standardize, correlation: correlation, eigen: eigen,
     noiseEdge: noiseEdge, noiseDensity: noiseDensity, clean: clean
   };

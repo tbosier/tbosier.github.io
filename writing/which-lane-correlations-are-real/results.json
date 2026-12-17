@@ -2,16 +2,17 @@
  "lanes": 200,
  "weeks": 104,
  "pairs": 19900,
- "edge": 5.6966,
+ "edge": 5.69658,
  "unrelated": {
-  "lanes_leaning_the_same_way_in_top_basket": 0.5287,
+  "lanes_leaning_the_same_way_in_top_basket": 0.52874,
+  "chance_past_0.3": 0.00197,
   "pairs_over_0.3": 39.215,
   "pairs_5_95": [
    29.0,
    49.0
   ],
-  "largest_r": 0.3963,
-  "top_eigenvalue": 5.4878,
+  "largest_r": 0.39633,
+  "top_eigenvalue": 5.48785,
   "share_of_runs_past_edge": 0.0775,
   "zero_eigenvalues": 97.0
  },
@@ -39,54 +40,56 @@
    1500,
    2000
   ],
-  "first_500_same_direction": {
-   "raw": 0.7711,
-   "cleaned": 0.9948
+  "typical_rank": {
+   "real_at_0.11_before": 3328.0,
+   "real_at_0.11_after": 578.0,
+   "lucky_at_0.3_before": 233.0,
+   "lucky_at_0.3_after": 3119.0
   },
   "northwest_pairs_in_first_500": 0.0,
   "raw_share_real": [
-   0.985,
-   0.99,
-   0.9865,
-   0.9682,
-   0.9534,
-   0.9358,
-   0.9182,
-   0.8839,
-   0.8513,
-   0.8195,
-   0.79,
-   0.7339,
-   0.6832,
-   0.637,
-   0.5956,
-   0.5591,
-   0.5059,
-   0.448,
-   0.3906,
-   0.323
+   0.995,
+   0.996,
+   0.9945,
+   0.9824,
+   0.975,
+   0.96513,
+   0.95465,
+   0.93367,
+   0.91065,
+   0.88754,
+   0.86412,
+   0.8173,
+   0.77111,
+   0.72552,
+   0.68292,
+   0.64342,
+   0.58362,
+   0.51781,
+   0.45054,
+   0.36945
   ],
   "clean_share_real": [
    1.0,
    1.0,
    1.0,
    1.0,
-   0.9999,
-   0.9999,
-   0.9997,
-   0.9996,
-   0.9991,
-   0.9984,
-   0.9978,
-   0.9954,
-   0.9899,
-   0.98,
-   0.9617,
-   0.93,
-   0.845,
-   0.7191,
-   0.5906,
-   0.4512
+   1.0,
+   1.0,
+   0.99985,
+   0.9998,
+   0.99945,
+   0.99918,
+   0.99885,
+   0.9976,
+   0.99477,
+   0.98901,
+   0.97739,
+   0.95351,
+   0.87402,
+   0.73916,
+   0.60306,
+   0.45749
   ],
   "eigenvalues_past_edge": {
    "2": 4,
@@ -94,278 +97,55 @@
   },
   "rules": {
    "r over 0.3": {
-    "listed": 240.475,
+    "listed": 221.485,
     "real": 202.765,
-    "real_if_cleaned": 240.285
+    "real_if_cleaned": 221.395
    },
    "Bonferroni": {
-    "listed": 8.27,
+    "listed": 8.235,
     "real": 8.225,
-    "real_if_cleaned": 8.27
-   },
-   "false discovery rate": {
-    "listed": 83.8,
-    "real": 80.07,
-    "real_if_cleaned": 83.8
+    "real_if_cleaned": 8.235
    }
-  }
- },
- "book": {
-  "raw": {
-   "promised": 0.0686,
-   "delivered": 0.4977,
-   "promised_5_95": [
-    0.0408,
-    0.099
-   ],
-   "delivered_5_95": [
-    0.4596,
-    0.5477
-   ],
-   "lanes_used": 88.65
-  },
-  "shrunk": {
-   "promised": 0.2555,
-   "delivered": 0.3487,
-   "promised_5_95": [
-    0.2444,
-    0.2675
-   ],
-   "delivered_5_95": [
-    0.326,
-    0.3714
-   ],
-   "lanes_used": 192.72
-  },
-  "cleaned": {
-   "promised": 0.2633,
-   "delivered": 0.3363,
-   "promised_5_95": [
-    0.2479,
-    0.2797
-   ],
-   "delivered_5_95": [
-    0.3155,
-    0.3583
-   ],
-   "lanes_used": 181.47
-  },
-  "even split": {
-   "promised": null,
-   "delivered": 0.5063,
-   "promised_5_95": [
-    null,
-    null
-   ],
-   "delivered_5_95": [
-    0.4836,
-    0.5267
-   ],
-   "lanes_used": 200.0
-  },
-  "perfect knowledge": {
-   "promised": 0.2951,
-   "delivered": 0.2951,
-   "promised_5_95": [
-    0.2817,
-    0.3089
-   ],
-   "delivered_5_95": [
-    0.2817,
-    0.3089
-   ],
-   "lanes_used": 157.32
   }
  },
  "memory": {
-  "unrelated": {
-   "rates": {
-    "pairs_over_0.3": 2678.93,
-    "past_textbook_edge": 10.81,
-    "shuffled_edge": 19.9248,
-    "past_shuffled_edge": 0.22,
-    "share_of_runs_past_shuffled_edge": 0.22
-   },
-   "weekly changes": {
-    "pairs_over_0.3": 51.05,
-    "past_textbook_edge": 0.39,
-    "shuffled_edge": 5.9549,
-    "past_shuffled_edge": 0.05,
-    "share_of_runs_past_shuffled_edge": 0.05
-   }
-  },
-  "four groups": {
-   "rates": {
-    "pairs_over_0.3": 2880.8,
-    "past_textbook_edge": 10.8,
-    "shuffled_edge": 19.8861,
-    "past_shuffled_edge": 0.71,
-    "share_of_runs_past_shuffled_edge": 0.7
-   },
-   "weekly changes": {
-    "pairs_over_0.3": 259.31,
-    "past_textbook_edge": 3.0,
-    "shuffled_edge": 5.9654,
-    "past_shuffled_edge": 2.92,
-    "share_of_runs_past_shuffled_edge": 1.0
-   }
-  }
- },
- "jumpy": {
-  "unrelated": {
-   "as they come": {
-    "past_textbook_edge": 10.07,
-    "past_shuffled_edge": 10.08
-   },
-   "steadied": {
-    "past_textbook_edge": 0.06,
-    "past_shuffled_edge": 0.07
-   }
-  },
-  "four groups": {
-   "as they come": {
-    "past_textbook_edge": 10.02,
-    "past_shuffled_edge": 10.01
-   },
-   "steadied": {
-    "past_textbook_edge": 2.94,
-    "past_shuffled_edge": 2.93
-   }
-  }
- },
- "lone_pair": {
-  "rho": 0.85,
-  "true_eigenvalue": 1.85,
-  "runs_past_edge": 0.15,
-  "runs_edge_named_the_pair": 0.04,
-  "runs_pair_line_caught_it": 1.0
+  "pairs_over_0.3_rates": 2678.93,
+  "pairs_over_0.3_weekly_changes": 51.05
  },
  "messy": {
   "share_real_in_first_500": {
-   "raw": 0.2539,
-   "average subtracted": 0.1433,
-   "market taken out": 0.222,
-   "and weeks steadied": 0.4058,
-   "whole recipe": 0.8569
+   "raw": 0.25386,
+   "average subtracted": 0.22288,
+   "market taken out": 0.35228,
+   "and weeks steadied": 0.5833,
+   "whole recipe": 0.98126
   },
   "groups_found": 2.7,
   "lanes_leaning_the_same_way_in_top_basket": 1.0,
   "false_alarm_groups": 0.06,
-  "false_alarm_couples": 0.06,
+  "false_alarm_couples": 0.02,
+  "false_alarm_either": 0.08,
   "lone_pair_found": 1.0,
   "book": {
    "raw": {
-    "promised": 1.4814,
+    "promised": 1.48141,
     "delivered": 2.0907
    },
    "shrunk": {
-    "promised": 1.42,
-    "delivered": 2.0632
+    "promised": 1.41996,
+    "delivered": 2.06318
    },
    "cleaned": {
     "promised": 1.5424,
-    "delivered": 2.1224
+    "delivered": 2.12235
    },
    "perfect knowledge": {
-    "delivered": 1.8402
+    "delivered": 1.84025
    }
   }
  },
- "limit": {
-  "threshold_rho": 0.073,
-  "sweep": [
-   {
-    "rho": 0,
-    "true": 1,
-    "seen": 5.4872,
-    "seen_5_95": [
-     5.2506,
-     5.7572
-    ]
-   },
-   {
-    "rho": 0.025,
-    "true": 1.475,
-    "seen": 5.4927,
-    "seen_5_95": [
-     5.2437,
-     5.7495
-    ]
-   },
-   {
-    "rho": 0.05,
-    "true": 1.95,
-    "seen": 5.5205,
-    "seen_5_95": [
-     5.271,
-     5.7581
-    ]
-   },
-   {
-    "rho": 0.075,
-    "true": 2.425,
-    "seen": 5.6012,
-    "seen_5_95": [
-     5.3099,
-     5.9054
-    ]
-   },
-   {
-    "rho": 0.1,
-    "true": 2.9,
-    "seen": 5.7703,
-    "seen_5_95": [
-     5.4097,
-     6.2542
-    ]
-   },
-   {
-    "rho": 0.15,
-    "true": 3.85,
-    "seen": 6.356,
-    "seen_5_95": [
-     5.7321,
-     7.1222
-    ]
-   },
-   {
-    "rho": 0.2,
-    "true": 4.8,
-    "seen": 7.1165,
-    "seen_5_95": [
-     6.3334,
-     8.0824
-    ]
-   },
-   {
-    "rho": 0.25,
-    "true": 5.75,
-    "seen": 7.9469,
-    "seen_5_95": [
-     7.0584,
-     9.0706
-    ]
-   },
-   {
-    "rho": 0.3,
-    "true": 6.7,
-    "seen": 8.8124,
-    "seen_5_95": [
-     7.8233,
-     10.0648
-    ]
-   }
-  ],
-  "four_past_edge": {
-   "2_years": 0.0,
-   "10_years": 0.68
-  },
-  "northwest": {
-   "among_200_lanes": 0.16,
-   "among_40_lanes": 0.695,
-   "right_lanes_in_top_ten": 7.3813,
-   "among_200_lanes_10_years": 0.97,
-   "false_alarm_40_lanes": 0.045
-  }
+ "small_table": {
+  "northwest_among_40": 0.695,
+  "false_alarm_among_40": 0.045
  }
 }

@@ -228,7 +228,7 @@ Publishing a new opinion:
    `lastBuildDate`) and `sitemap.xml`.
 
 A math piece skips step 1 and has three more files in its folder: a NumPy
-script that prints every number in the text, the `results.json` it writes, and
+script that runs every test in the text, the `results.json` it writes, and
 a `figures.js` that draws them. `writing/math/` has the shared styles and the
 browser's copy of the arithmetic. Equations and code blocks are filled in by a
 build step, so readers load no math library and the code on the page is always

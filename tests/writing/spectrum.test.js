@@ -61,17 +61,6 @@ test("the browser's lanes behave like the script's lanes", () => {
   near(found / runs, 3, 0.15, "groups");
 });
 
-test("rates with memory cross the line and their changes do not", () => {
-  let levels = 0, diffs = 0, runs = 20;
-  for (let s = 0; s < runs; s++) {
-    const D = S.fakeWeeks(s, 200, 104, [], 0.8), d = S.changes(D);
-    levels += past(S.eigen(S.correlation(D), 200).values, S.noiseEdge(200, 104));
-    diffs += past(S.eigen(S.correlation(d), 200).values, S.noiseEdge(200, 103));
-  }
-  near(levels / runs, results.memory.unrelated.rates.past_textbook_edge, 0.8);
-  near(diffs / runs, results.memory.unrelated["weekly changes"].past_textbook_edge, 0.4);
-});
-
 test("cleaning keeps the groups and drops the rest", () => {
   const C = S.correlation(S.fakeWeeks(5, 200, 104, GROUPS));
   const { matrix: K, kept } = S.clean(C, 200, S.noiseEdge(200, 104));

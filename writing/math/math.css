@@ -32,7 +32,7 @@
   line-height: 1.14;
   letter-spacing: -0.015em;
 }
-.mx > p code, .mx li code { font-family: var(--f-mono); font-size: 0.84em; }
+.mx > p code, .mx li code { font-family: var(--f-mono); font-size: 0.84em; overflow-wrap: anywhere; }
 .mx-dek {
   max-width: 41rem;
   margin: 1rem 0 0;
@@ -114,7 +114,6 @@ x-tex[display] .katex-display > .katex { text-align: left; }
 .g-curve { fill: none; stroke: var(--ink); stroke-width: 1.5; }
 .g-blue { fill: none; stroke: #002fa7; stroke-width: 2.5; }
 .g-gray { fill: none; stroke: var(--mark); stroke-width: 2.5; }
-.g-open { fill: #eeede9; stroke: #002fa7; stroke-width: 2; }
 
 .mx details { max-width: 47rem; margin: 1.4rem 0; }
 .mx summary { cursor: pointer; font-size: 1.05rem; padding: 0.3rem 0; }

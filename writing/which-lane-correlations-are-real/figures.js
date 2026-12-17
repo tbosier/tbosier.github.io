@@ -1,12 +1,11 @@
-/* The seven figures. The four you can push on make their lanes in the browser
-   (writing/math/spectrum.js); the other three draw results.json, which
-   lanes.py wrote. */
+/* The four figures. Three make their lanes in the browser
+   (writing/math/spectrum.js); the last draws results.json, which lanes.py
+   wrote. */
 (function () {
   "use strict";
   var S = window.Spectrum;
   var LANES = 200, MAX_WEEKS = 520;
-  var GROUPS = [{ name: "California produce", size: 30, rho: 0.25 }, { name: "Texas border", size: 25, rho: 0.2 },
-                { name: "Midwest plants", size: 20, rho: 0.2 }, { name: "Pacific Northwest", size: 10, rho: 0.12 }];
+  var GROUPS = [{ size: 30, rho: 0.25 }, { size: 25, rho: 0.2 }, { size: 20, rho: 0.2 }, { size: 10, rho: 0.12 }];
   var NS = "http://www.w3.org/2000/svg";
   var still = matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -104,7 +103,7 @@
     }
     var move = mover(function (k) {
       var w = hist.clientWidth, h = 300, B = 34, T = 20;
-      var s = stage(hist, w, h, "Histogram of all 19,900 correlations. " + comma(now.over) + " are past 0.3 in either direction.");
+      var s = stage(hist, w, h, "Histogram of all 19,900 correlations. " + comma(now.over) + " are past 0.3, up or down.");
       var x = function (r) { return (r + 0.8) / 1.6 * w; };
       var bins = Array.prototype.map.call(now.bins, function (v, i) { return old ? old[i] + (v - old[i]) * k : v; });
       var top = Math.max.apply(null, bins), y = function (v) { return h - B - Math.sqrt(v / top) * (h - B - T); };
@@ -120,7 +119,7 @@
     });
     function say() {
       shown.textContent = slider.value;
-      read.innerHTML = "<b>" + comma(now.over) + "</b> of 19,900 pairs are past 0.3 in one direction or the other. The strongest is lane " + (now.best[0] + 1) +
+      read.innerHTML = "<b>" + comma(now.over) + "</b> of 19,900 pairs are past 0.3, up or down. The strongest is lane " + (now.best[0] + 1) +
         " with lane " + (now.best[1] + 1) + ", at <b>" + now.r.toFixed(2).replace("-", "−") + "</b>. Every one of them is a coincidence.";
     }
     function update() { compute(); drawDots(); move(); say(); }
@@ -133,23 +132,21 @@
     });
   })();
 
-  /* ---- Eigenvalues as dots, and the line noise cannot cross -------------- */
+  /* ---- Eigenvalues as dots, and the line luck rarely crosses ---------- */
   function spectrumFigure(fig, opt) {
     var plot = $("[data-plot]", fig), read = $("[data-read]", fig);
-    var weeks = $("[data-weeks]", fig), carry = $("[data-carry]", fig), diff = $("[data-diff]", fig);
+    var weeks = $("[data-weeks]", fig);
     var seed = opt.seed, now, old = null;
 
-    function grouped() { var g = $("input[data-groups]:checked", fig); return !g || g.value === "groups"; }
+    function grouped() { return $("input[data-groups]:checked", fig).value === "groups"; }
     function compute() {
-      var D = S.fakeWeeks(seed, LANES, carry ? 104 : MAX_WEEKS, opt.never || !grouped() ? [] : GROUPS, carry ? +carry.value : 0);
-      if (weeks) D = S.first(D, +weeks.value);
-      if (diff && diff.checked) D = S.changes(D);
+      var D = S.first(S.fakeWeeks(seed, LANES, MAX_WEEKS, grouped() ? GROUPS : []), +weeks.value);
       var v = S.eigen(S.correlation(D), LANES).values, edge = S.noiseEdge(LANES, D.weeks);
       now = { values: v, weeks: D.weeks, edge: edge, past: v.filter(function (x) { return x > edge; }).length,
               zero: v.filter(function (x) { return x < 1e-9; }).length };
     }
     /* Where each eigenvalue's dot sits: its value across, and how many
-       smaller-or-equal neighbors share its bin, up. */
+       dots already share its bin, up. */
     function places(w) {
       var span = Math.max(opt.span, Math.ceil(now.values[0] / 2) * 2), bin = span * 11 / w, stack = {};
       return { span: span, bin: bin, at: now.values.slice(0, LANES - now.zero).map(function (v) {
@@ -163,7 +160,7 @@
       for (var c = P.bin; c < now.edge; c += P.bin) most = Math.max(most, LANES * P.bin * S.noiseDensity(c, LANES, now.weeks));
       var unit = Math.min(11, (h - B - T) / most), span = old ? old.span + (P.span - old.span) * k : P.span;
       var x = function (v) { return v / span * (w - 8) + 4; }, y = function (n) { return h - B - n * unit; };
-      var s = stage(plot, w, h, "Each dot is one eigenvalue. The noise line is at " + now.edge.toFixed(2) + " and " + now.past + " are past it.");
+      var s = stage(plot, w, h, "Each dot is one basket's score. The luck line is at " + now.edge.toFixed(2) + " and " + now.past + " are past it.");
       put(s, "line", { "class": "g-axis", x1: 0, x2: w, y1: h - B, y2: h - B });
       P.at.forEach(function (p, i) {
         var from = old && old.at[i], v = from ? from.v + (p.v - from.v) * k : p.v, up = from ? from.up + (p.up - from.up) * k : p.up;
@@ -180,24 +177,23 @@
       put(s, "path", { "class": "g-curve", d: line(curve) });
       var ex = x(now.edge);
       put(s, "line", { "class": "g-edge", x1: ex, x2: ex, y1: T - 8, y2: h - B });
-      put(s, "text", { "class": "say halo", x: ex + 7, y: T + 4 }, "the noise line, " + now.edge.toFixed(2));
+      put(s, "text", { "class": "say halo", x: ex + 7, y: T + 4 }, "the luck line, " + now.edge.toFixed(2));
       var by = span > 20 ? 5 : 2, marks = [];
       for (var m = 0; m <= span; m += by) marks.push(m);
       ticks(s, "x", marks, x, { at: h - B + 18, f: String });
-      put(s, "text", { x: w, y: h - 6, "text-anchor": "end" }, "eigenvalue");
+      put(s, "text", { x: w, y: h - 6, "text-anchor": "end" }, "basket score (eigenvalue)");
       if (k === 1) old = P;
     });
     function say() {
-      if (weeks) $("[data-weeks-out]", fig).textContent = weeks.value;
-      if (carry) $("[data-carry-out]", fig).textContent = Math.round(carry.value * 100) + "%";
-      read.innerHTML = opt.say(now, { grouped: grouped(), carry: carry && +carry.value, diff: diff && diff.checked });
+      $("[data-weeks-out]", fig).textContent = weeks.value;
+      read.innerHTML = opt.say(now, grouped());
     }
     function update() { compute(); move(); say(); }
     mount(plot, function () {
       update();
       fig.addEventListener("input", update);
       var again = $("button", fig);
-      if (again) again.addEventListener("click", function () { seed = (seed * 31 + 17) % 1000003; update(); });
+      again.addEventListener("click", function () { seed = (seed * 31 + 17) % 1000003; update(); });
       return function () { old = null; move(true); };
     });
   }
@@ -205,27 +201,17 @@
 
   if ($("[data-fig=spectrum]")) spectrumFigure($("[data-fig=spectrum]"), {
     seed: 4, span: 14, height: 310,
-    say: function (n, c) {
-      var zero = n.zero ? " Another " + n.zero + " sit at exactly zero, off the plot." : "";
-      var found = count(n.past, "eigenvalue", "eigenvalues");
-      return "<b>" + found.charAt(0).toUpperCase() + found.slice(1) + "</b> past the line" +
-        (c.grouped ? ", with four real groups in the data." : ", with nothing real in the data.") + zero;
+    say: function (n, real) {
+      var found = count(n.past, "basket", "baskets");
+      return "<b>" + found.charAt(0).toUpperCase() + found.slice(1) + "</b> past the line, with " +
+        (real ? "four real groups in the table." : "only random numbers in the table.");
     }
   });
-  if ($("[data-fig=memory]")) spectrumFigure($("[data-fig=memory]"), {
-    seed: 9, span: 24, height: 300, never: true,
-    say: function (n, c) {
-      if (c.diff) return "Same lanes, but using the change from one week to the next: <b>" + count(n.past, "false alarm", "false alarms") + "</b>.";
-      return (c.carry ? "Each week keeps " + Math.round(c.carry * 100) + "% of the last one" : "Each week is brand new") +
-        ". Nothing here is related, and there are <b>" + count(n.past, "false alarm", "false alarms") + "</b>.";
-    }
-  });
-
   /* ---- The matrix before and after -------------------------------------- */
   (function () {
     var fig = $("[data-fig=clean]"); if (!fig) return;
     var raw = $("[data-raw]", fig), done = $("[data-clean]", fig), button = $("button", fig), read = $("[data-read]", fig);
-    var mixed = false, C, K, order, seenSorted = done.getAttribute("aria-label");
+    var mixed = false, C, K, order, seenSorted = done.getAttribute("aria-label"), rawSorted = raw.getAttribute("aria-label");
     function paint(canvas, M, plain) {
       canvas.width = canvas.height = LANES;
       var g = canvas.getContext("2d"), im = g.createImageData(LANES, LANES);
@@ -243,14 +229,15 @@
       K = out.matrix;
       order = Array.from({ length: LANES }, function (_, i) { return i; });
       for (var i = LANES - 1; i > 0; i--) { var j = Math.floor(u() * (i + 1)), t = order[i]; order[i] = order[j]; order[j] = t; }
-      read.textContent = "Lanes are lined up by group, so real groups show as squares along the diagonal. " + count(out.kept, "eigenvalue", "eigenvalues").replace(/^./, function (c) { return c.toUpperCase(); }) + " kept.";
+      read.textContent = "Lanes are lined up by group, so real groups show as squares along the diagonal.";
       draw();
       button.addEventListener("click", function () {
         mixed = !mixed;
         button.textContent = mixed ? "Put the groups back together" : "Shuffle the lanes, the way a spreadsheet has them";
         read.textContent = mixed
-          ? "Same two matrices, lanes in random order. Your eye can no longer find the groups. The eigenvalues do not care what order you use."
+          ? "Same two tables, lanes in random order. Your eye can no longer find the groups, but the math still can."
           : "Lanes are lined up by group, so real groups show as squares along the diagonal.";
+        raw.setAttribute("aria-label", mixed ? "Heat map of the raw correlations with lanes in random order. Speckle everywhere, no squares." : rawSorted);
         done.setAttribute("aria-label", mixed ? "Heat map of the cleaned correlations with lanes in random order. No squares, only scattered marks." : seenSorted);
         draw();
       });
@@ -258,12 +245,12 @@
     });
   })();
 
-  /* ---- The three drawn from results.json --------------------------------- */
+  /* ---- The one drawn from results.json ------------------------------------ */
   function listFigure(host, R) {
     var p = R.pairs_test, pct = function (v) { return Math.round(v * 100) + "%"; };
     return function () {
       var w = host.clientWidth, small = w < 560, h = small ? 320 : 380, L = 46, B = 46, T = 16;
-      var s = stage(host, w, h, "Share of listed pairs that are real, by length of list. At 500 pairs: raw 68%, cleaned 99%.");
+      var s = stage(host, w, h, "Share of listed pairs that are real, by length of list. At 500 pairs: raw 77%, cleaned 99%.");
       var x = function (n) { return L + n / 2000 * (w - L - 8); }, y = function (v) { return h - B - v * (h - B - T); };
       [0, 0.25, 0.5, 0.75, 1].forEach(function (v) { put(s, "line", { "class": v ? "g-grid" : "g-axis", x1: L, x2: w - 8, y1: y(v), y2: y(v) }); });
       ticks(s, "y", [0, 0.25, 0.5, 0.75, 1], y, { at: L - 8, f: pct });
@@ -272,9 +259,9 @@
       var of = function (a) { return line(p.list_lengths.map(function (n, i) { return [x(n), y(a[i])]; })); };
       put(s, "path", { "class": "g-gray", d: of(p.raw_share_real) });
       put(s, "path", { "class": "g-blue", d: of(p.clean_share_real) });
-      put(s, "text", { "class": "say say--blue halo", x: x(1010), y: y(0.86) }, small ? "cleaned" : "sorted by the cleaned matrix");
-      put(s, "text", { "class": "say halo", x: x(small ? 700 : 640), y: y(small ? 0.64 : 0.655) }, small ? "raw" : "sorted by raw correlation");
-      [["Bonferroni", "Bonferroni", 0.09], ["false discovery rate", "false discovery rate", 0.19], ["r over 0.3", "|r| over 0.3", 0.29]].forEach(function (d) {
+      put(s, "text", { "class": "say say--blue halo", x: x(1010), y: y(0.86) }, small ? "cleaned" : "sorted by the cleaned table");
+      put(s, "text", { "class": "say halo", x: x(small ? 700 : 640), y: y(small ? 0.64 : 0.655) }, small ? "plain" : "sorted by plain correlation");
+      [["Bonferroni", "strict cutoff", 0.12], ["r over 0.3", "0.3 rule", 0.27]].forEach(function (d) {
         var z = p.rules[d[0]], v = z.real / z.listed;
         put(s, "line", { "class": "g-axis", x1: x(z.listed), x2: x(z.listed), y1: y(v), y2: y(d[2]) });
         put(s, "circle", { cx: x(z.listed), cy: y(v), r: 4.5, fill: "#141414" });
@@ -282,64 +269,13 @@
       });
     };
   }
-  function bookFigure(host, R) {
-    var rows = [["raw", "Raw matrix"], ["shrunk", "Ledoit–Wolf"], ["cleaned", "Cleaned"], ["even split", "Even split, no math"], ["perfect knowledge", "Perfect knowledge"]];
-    return function () {
-      var w = host.clientWidth, small = w < 560, row = small ? 62 : 48, L = small ? 4 : 176, T = 34, B = 44, h = T + rows.length * row + B;
-      var s = stage(host, w, h, "Weekly swing promised and delivered by each book. Raw matrix: promised 0.07%, delivered 0.50%. Cleaned: promised 0.26%, delivered 0.34%.");
-      var x = function (v) { return L + v / 0.6 * (w - L - 22); };
-      [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6].forEach(function (v) { put(s, "line", { "class": v ? "g-grid" : "g-axis", x1: x(v), x2: x(v), y1: T, y2: h - B }); });
-      ticks(s, "x", small ? [0, 0.2, 0.4, 0.6] : [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], x, { at: h - B + 18, f: function (v) { return v ? v.toFixed(1) + "%" : "0"; } });
-      put(s, "text", { x: w - 4, y: h - 4, "text-anchor": "end" }, "weekly swing, share of spend");
-      rows.forEach(function (d, i) {
-        var b = R.book[d[0]], y = T + i * row + (small ? 42 : row / 2);
-        put(s, "text", { "class": "say halo", x: small ? x(0) + 4 : L - 14, y: small ? y - 16 : y + 5, "text-anchor": small ? "start" : "end" }, d[1]);
-        if (d[0] !== "even split" && d[0] !== "perfect knowledge") {
-          put(s, "line", { stroke: "#002fa7", "stroke-width": 1.5, x1: x(b.promised_5_95[0]), x2: x(b.promised_5_95[1]), y1: y, y2: y });
-          put(s, "circle", { "class": "g-open", cx: x(b.promised), cy: y, r: 5 });
-        }
-        put(s, "line", { stroke: "#002fa7", "stroke-width": 1.5, x1: x(b.delivered_5_95[0]), x2: x(b.delivered_5_95[1]), y1: y, y2: y });
-        put(s, "circle", { "class": "g-real", cx: x(b.delivered), cy: y, r: 5.5 });
-        if (!i) {
-          put(s, "text", { "class": "say say--blue halo", x: x(b.promised), y: 20, "text-anchor": "middle" }, "promised");
-          put(s, "text", { "class": "say say--blue halo", x: x(b.delivered), y: 20, "text-anchor": "middle" }, "delivered");
-        }
-      });
-    };
-  }
-  function limitFigure(host, R) {
-    return function () {
-      var w = host.clientWidth, small = w < 560, h = small ? 320 : 360, L = 34, B = 46, T = 14;
-      var q = R.lanes / R.weeks, cut = R.limit.threshold_rho;
-      var s = stage(host, w, h, "Largest eigenvalue against how strongly a group of 20 lanes moves together. Below 0.07 it barely differs from noise.");
-      var x = function (v) { return L + v / 0.32 * (w - L - 8); }, y = function (v) { return h - B - v / 11 * (h - B - T); };
-      [0, 2, 4, 6, 8, 10].forEach(function (v) { put(s, "line", { "class": v ? "g-grid" : "g-axis", x1: L, x2: w - 8, y1: y(v), y2: y(v) }); });
-      ticks(s, "y", [0, 2, 4, 6, 8, 10], y, { at: L - 8, f: String });
-      ticks(s, "x", [0, 0.1, 0.2, 0.3], x, { at: h - B + 18, f: String });
-      put(s, "text", { x: w - 8, y: h - 6, "text-anchor": "end" }, small ? "true correlation in the group" : "true correlation inside a group of 20 lanes");
-      var pts = [[x(0), y(R.edge)], [x(cut), y(R.edge)]];
-      for (var r = cut; r <= 0.3101; r += 0.004) { var l = 1 + 19 * r; pts.push([x(r), y(l * (1 + q / (l - 1)))]); }
-      put(s, "line", { "class": "g-edge", "stroke-dasharray": "3 3", x1: x(cut), x2: x(cut), y1: y(R.edge), y2: y(0) });
-      put(s, "path", { "class": "g-curve", d: line(pts) });
-      R.limit.sweep.forEach(function (p) {
-        put(s, "line", { stroke: "#002fa7", "stroke-width": 1.5, x1: x(p.rho), x2: x(p.rho), y1: y(p.seen_5_95[0]), y2: y(p.seen_5_95[1]) });
-        put(s, "circle", { "class": "g-real", cx: x(p.rho), cy: y(p.seen), r: 4.5 });
-      });
-      put(s, "text", { "class": "say halo", x: x(cut) + 8, y: y(2.6) }, "left of here the group is real,");
-      put(s, "text", { "class": "say halo", x: x(cut) + 8, y: y(2.6) + 18 }, "and the theory says it is lost");
-    };
-  }
-  fetch("results.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (R) {
-    [["list", listFigure], ["book", bookFigure], ["limit", limitFigure]].forEach(function (d) {
-      var host = $("[data-fig=" + d[0] + "] [data-plot]"); if (!host) return;
-      var draw = d[1](host, R);
-      mount(host, function () { draw(); return draw; });
-    });
+  var list = $("[data-fig=list] [data-plot]");
+  if (list) fetch("results.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (R) {
+    var draw = listFigure(list, R);
+    mount(list, function () { draw(); return draw; });
   }).catch(function () {
-    document.querySelectorAll("[data-fig=list] [data-plot], [data-fig=book] [data-plot], [data-fig=limit] [data-plot]").forEach(function (n) {
-      n.textContent = "This chart did not load. The numbers behind it are in results.json, next to this page.";
-      n.className += " fig__off";
-    });
+    list.textContent = "This chart did not load. The numbers behind it are in results.json, next to this page.";
+    list.className += " fig__off";
   });
 
   /* An equation too wide for the screen scrolls, so let the keyboard in. */

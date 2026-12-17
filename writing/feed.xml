@@ -8,11 +8,11 @@
     <language>en-us</language>
     <lastBuildDate>Wed, 16 Dec 2026 12:00:00 +0000</lastBuildDate>
     <item>
-      <title>Which of your lane correlations are bullshit?</title>
+      <title>Which of your lane correlations are real?</title>
       <link>https://tbosier.github.io/writing/which-lane-correlations-are-real/</link>
       <guid isPermaLink="true">https://tbosier.github.io/writing/which-lane-correlations-are-real/</guid>
       <pubDate>Wed, 16 Dec 2026 12:00:00 +0000</pubDate>
-      <description>I made up 200 freight lanes with nothing to do with each other, and about 39 pairs looked related anyway. How random matrix theory tells the real ones apart, in NumPy.</description>
+      <description>With two years of rates on 200 freight lanes, about 39 pairs look related by luck alone. How to find the ones that really move together, in plain words, with the math and the code.</description>
     </item>
     <item>
       <title>Vibe coding is a skill issue</title>
