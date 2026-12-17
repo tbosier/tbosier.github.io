@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which of your lane correlations are bullshit? By Taylor Bosier</title>
+<meta name="description" content="I made up 200 freight lanes with nothing to do with each other, and about 39 pairs looked related anyway. How random matrix theory tells the real ones apart, in NumPy.">
+<link rel="canonical" href="https://tbosier.github.io/writing/which-lane-correlations-are-real/">
+<meta name="theme-color" content="#eeede9">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Taylor Bosier">
+<meta property="og:title" content="Which of your lane correlations are bullshit?">
+<meta property="og:description" content="I made up 200 freight lanes with nothing to do with each other, and about 39 pairs looked related anyway. How random matrix theory tells the real ones apart, in NumPy.">
+<meta property="og:url" content="https://tbosier.github.io/writing/which-lane-correlations-are-real/">
+<meta property="og:image" content="https://tbosier.github.io/writing/which-lane-correlations-are-real/card.png">
+<meta property="og:image:alt" content="Which of your lane correlations are bullshit? By Taylor Bosier. A plot of eigenvalues as dots, three of them past the noise line.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Which of your lane correlations are bullshit?">
+<meta name="twitter:description" content="I made up 200 freight lanes with nothing to do with each other, and about 39 pairs looked related anyway. How random matrix theory tells the real ones apart, in NumPy.">
+<meta name="twitter:image" content="https://tbosier.github.io/writing/which-lane-correlations-are-real/card.png">
+<meta name="twitter:image:alt" content="Which of your lane correlations are bullshit? By Taylor Bosier. A plot of eigenvalues as dots, three of them past the noise line.">
+<meta property="article:published_time" content="2026-12-16">
+<meta property="article:author" content="https://tbosier.github.io/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Which of your lane correlations are bullshit?", "description": "I made up 200 freight lanes with nothing to do with each other, and about 39 pairs looked related anyway. How random matrix theory tells the real ones apart, in NumPy.", "datePublished": "2026-12-16", "url": "https://tbosier.github.io/writing/which-lane-correlations-are-real/", "image": "https://tbosier.github.io/writing/which-lane-correlations-are-real/card.png", "author": {"@type": "Person", "name": "Taylor Bosier", "url": "https://tbosier.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Taylor Bosier, writing" href="https://tbosier.github.io/writing/feed.xml">
+<link rel="icon" href="../../assets/images/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/images/favicon-32x32.png">
+<link rel="apple-touch-icon" href="../../assets/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&amp;family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../writing.css">
+<link rel="stylesheet" href="../math/math.css">
+<noscript><style>.fig__ctl, .fig__key, .fig__pair, [data-script] { display: none; }</style></noscript>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="wr-top">
+  <a class="wr-top__home" href="../../">Taylor Bosier</a>
+  <a class="wr-top__index" href="../">Writing</a>
+</header>
+<main class="wr">
+  <div class="op">
+
+    <header class="op__masthead">
+      <h1 class="op__hed">Which of your lane correlations<br>are bullshit?</h1>
+      <p class="mx-dek">Two hundred freight lanes, two years of rates, and a formula from 1967 that says how much of the pattern is luck.</p>
+      <p class="wr-date"><time datetime="2026-12-16">December 16, 2026</time></p>
+    </header>
+
+    <article class="mx">
+
+      <p>Say you run pricing at a freight brokerage. In January you promise your
+        shippers a fixed price on 200 lanes for the year. Then every week you go
+        out and buy the trucks at whatever trucks cost that week. When one lane
+        jumps, you lose a little. When forty of them jump in the same week, you
+        explain it to somebody.</p>
+
+      <p>So before you sign, you want to know which lanes move together. Those
+        are the ones you don&rsquo;t want to stack in the same book. You may also want
+        to price a quiet lane off a busy one, and that only works if the two are
+        related. Both questions come down to the same table: the correlation of
+        every lane with every other lane.</p>
+
+      <p>You have two years of weekly rate changes. That is 104 numbers per lane. It
+        sounds like plenty.</p>
+
+      <h2>What most of us would do</h2>
+
+      <p>Take each lane&rsquo;s weekly rate change and correlate every pair.
+        Two hundred lanes make 19,900 pairs. Sort them by size, draw a
+        line at 0.3 in either direction, and send the list to whoever asked. Lanes
+        that move together are a risk. Lanes that move opposite ways are a hedge.</p>
+
+      <p>I would have done exactly that, and the list would have looked good.
+        Here is the top of one.</p>
+
+      <figure class="fig" data-fig="pair">
+        <p class="fig__title">The best-matched pair out of 200 lanes, and all the others</p>
+        <div class="fig__ctl">
+          <label>Weeks of history <input type="range" min="26" max="520" step="2" value="104"> <output>104</output></label>
+          <button type="button">Make another 200 lanes</button>
+        </div>
+        <div class="fig__pair">
+          <div><p class="fig__sub">The winning pair. Each dot is a week.</p><div class="fig__plot" data-dots></div></div>
+          <div><p class="fig__sub">All 19,900 correlations. Blue is past 0.3, either way.</p><div class="fig__plot" data-hist></div></div>
+        </div>
+        <p class="fig__read" data-read role="status"><noscript>With 104 weeks, about 39 of the 19,900 pairs clear 0.3.</noscript></p>
+        <figcaption>The lanes are random numbers, made in your browser just now.
+          Bar heights are on a square-root scale so the thin ends stay visible.</figcaption>
+      </figure>
+
+      <p>None of those lanes exist. They don&rsquo;t even share a national market, which
+        yours do. I&rsquo;ll add one before the end. I had the computer draw 200 columns of
+        bell-curve noise, each with nothing to do with any other, and over 400
+        tries an average of 39 pairs came out past 0.3 one way or the other. The best match in each
+        batch averaged 0.40. Put two city names on it and somebody will explain
+        why it makes sense.</p>
+
+      <p>Drag the weeks to the right and the coincidences melt. At ten years
+        there is usually nothing left past 0.3. Nobody has ten years of rates
+        that still mean anything, so we need another way.</p>
+
+      <h2>Why nothing looks like something</h2>
+
+      <p>Take one pair of unrelated lanes. Their true correlation is zero, but
+        the number you measure from <x-tex tex="T"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span></x-tex> weeks lands near zero,
+        give or take about</p>
+
+      <x-tex display tex="\frac{1}{\sqrt{T}} = \frac{1}{\sqrt{104}} \approx 0.10."><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mn>1</mn><msqrt><mi>T</mi></msqrt></mfrac><mo>=</mo><mfrac><mn>1</mn><msqrt><mn>104</mn></msqrt></mfrac><mo>≈</mo><mn>0.10.</mn></mrow><annotation encoding="application/x-tex">\frac{1}{\sqrt{T}} = \frac{1}{\sqrt{104}} \approx 0.10.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.2514em;vertical-align:-0.93em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.1833em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9267em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span><span style="top:-2.8867em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1133em;"><span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.93em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.2514em;vertical-align:-0.93em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.2028em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">104</span></span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.93em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.10.</span></span></span></span></span></x-tex>
+
+      <p>A reading of 0.3 is three of those away. For a single pair that is
+        strange: it happens about once in 500 tries. You did not look at a single
+        pair.</p>
+
+      <x-tex display tex="\underbrace{\frac{200 \times 199}{2}}_{\text{pairs}} \times \underbrace{0.00197}_{P(|r| &gt; 0.3)} \approx 39"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><munder><mfrac><mrow><mn>200</mn><mo>×</mo><mn>199</mn></mrow><mn>2</mn></mfrac><mo stretchy="true">⏟</mo></munder><mtext>pairs</mtext></munder><mo>×</mo><munder><munder><mn>0.00197</mn><mo stretchy="true">⏟</mo></munder><mrow><mi>P</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mi>r</mi><mi mathvariant="normal">∣</mi><mo>&gt;</mo><mn>0.3</mn><mo stretchy="false">)</mo></mrow></munder><mo>≈</mo><mn>39</mn></mrow><annotation encoding="application/x-tex">\underbrace{\frac{200 \times 199}{2}}_{\text{pairs}} \times \underbrace{0.00197}_{P(|r| &gt; 0.3)} \approx 39</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:3.459em;vertical-align:-2.1376em;"></span><span class="minner munder"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-1.3199em;"><span class="pstrut" style="height:3.3214em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">pairs</span></span></span></span></span><span style="top:-3.3214em;"><span class="pstrut" style="height:3.3214em;"></span><span class="minner munder"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span class="svg-align" style="top:-1.9874em;"><span class="pstrut" style="height:3.3214em;"></span><span class="katex-stretchy" style="height:0.548em;min-width:1.6em;"><span class="brace-left" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMinYMin slice"><path d="M0 6l6-6h17c12.688 0 19.313.3 20 1 4 4 7.313 8.3 10 13
+ 35.313 51.3 80.813 93.8 136.5 127.5 55.688 33.7 117.188 55.8 184.5 66.5.688
+ 0 2 .3 4 1 18.688 2.7 76 4.3 172 5h399450v120H429l-6-1c-124.688-8-235-61.7
+-331-161C60.687 138.7 32.312 99.3 7 54L0 41V6z"/></svg></span><span class="brace-center" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMidYMin slice"><path d="M199572 214
+c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
+ 53.3-86.7 123.7-153 211-199 66.7-36 137.3-56.3 212-62h199568v120H200432c-178.3
+ 11.7-311.7 78.3-403 201-6 8-9.7 12-11 12-.7.7-6.7 1-18 1s-17.3-.3-18-1c-1.3 0
+-5-4-11-12-44.7-59.3-101.3-106.3-170-141s-145.3-54.3-229-60H0V214z"/></svg></span><span class="brace-right" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMaxYMin slice"><path d="M399994 0l6 6v35l-6 11c-56 104-135.3 181.3-238 232-57.3
+ 28.7-117 45-179 50H-300V214h399897c43.3-7 81-15 113-26 100.7-33 179.7-91 237
+-174 2.7-5 6-9 10-13 .7-1 7.3-1 20-1h17z"/></svg></span></span></span><span style="top:-3.3214em;"><span class="pstrut" style="height:3.3214em;"></span><span class="mord"><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">200</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">199</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.334em;"><span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:2.1376em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.1924em;vertical-align:-1.548em;"></span><span class="minner munder"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6444em;"><span style="top:-1.627em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">P</span><span class="mopen mtight">(</span><span class="mord mtight">∣</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span><span class="mord mtight">∣</span><span class="mrel mtight">&gt;</span><span class="mord mtight">0.3</span><span class="mclose mtight">)</span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="minner munder"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6444em;"><span class="svg-align" style="top:-2.352em;"><span class="pstrut" style="height:3em;"></span><span class="katex-stretchy" style="height:0.548em;min-width:1.6em;"><span class="brace-left" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMinYMin slice"><path d="M0 6l6-6h17c12.688 0 19.313.3 20 1 4 4 7.313 8.3 10 13
+ 35.313 51.3 80.813 93.8 136.5 127.5 55.688 33.7 117.188 55.8 184.5 66.5.688
+ 0 2 .3 4 1 18.688 2.7 76 4.3 172 5h399450v120H429l-6-1c-124.688-8-235-61.7
+-331-161C60.687 138.7 32.312 99.3 7 54L0 41V6z"/></svg></span><span class="brace-center" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMidYMin slice"><path d="M199572 214
+c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
+ 53.3-86.7 123.7-153 211-199 66.7-36 137.3-56.3 212-62h199568v120H200432c-178.3
+ 11.7-311.7 78.3-403 201-6 8-9.7 12-11 12-.7.7-6.7 1-18 1s-17.3-.3-18-1c-1.3 0
+-5-4-11-12-44.7-59.3-101.3-106.3-170-141s-145.3-54.3-229-60H0V214z"/></svg></span><span class="brace-right" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMaxYMin slice"><path d="M399994 0l6 6v35l-6 11c-56 104-135.3 181.3-238 232-57.3
+ 28.7-117 45-179 50H-300V214h399897c43.3-7 81-15 113-26 100.7-33 179.7-91 237
+-174 2.7-5 6-9 10-13 .7-1 7.3-1 20-1h17z"/></svg></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">0.00197</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.648em;"><span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.548em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">39</span></span></span></span></span></x-tex>
+
+      <p>A careful analyst knows this and raises the bar. The strict version is
+        the Bonferroni correction. The gentler one, from Benjamini and Hochberg
+        in 1995, aims to hold the false share of your list to a set level on
+        average. I set both at 5%. Both are good statistics and you should know
+        them. To see what they cost, I need lanes
+        where the right answer is known, so I planted four groups that really do
+        move together and left the other 115 lanes alone.</p>
+
+      <ul>
+        <li>California produce, 30 lanes, true correlation 0.25 with each other</li>
+        <li>Texas border, 25 lanes, 0.20</li>
+        <li>Midwest plants, 20 lanes, 0.20</li>
+        <li>Pacific Northwest, 10 lanes, 0.12</li>
+      </ul>
+
+      <p>That makes 970 pairs worth finding. Averaged over 200 made-up histories,
+        Bonferroni lists 8 of them. Benjamini and Hochberg&rsquo;s method lists 84, of
+        which 80 are real. The 0.3 rule lists 240, of which 203 are real. The
+        safest list misses nearly everything, and the longest is wrong about one
+        time in six.</p>
+
+      <p>There is a reason none of them does well. They all sort pairs by the
+        size of the raw correlation and then argue about where to cut. Moving the
+        cut can&rsquo;t fix the order.</p>
+
+      <h2>Ask the whole table at once</h2>
+
+      <p>A pair of lanes is thin evidence. Thirty lanes leaning the same way in
+        the same weeks is a lot of evidence, even if no two of them agree very
+        well. What we want is a tool that looks for groups and tells us how big a
+        group luck alone can fake.</p>
+
+      <p>Scale every lane so its weekly change has an average of zero and a
+        variance of one. Stack them in a table <x-tex tex="Z"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi></mrow><annotation encoding="application/x-tex">Z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">Z</span></span></span></span></x-tex>, weeks down
+        and lanes across. The correlation table is</p>
+
+      <x-tex display tex="C = \frac{1}{T}\, Z^{\top} Z."><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mo>=</mo><mfrac><mn>1</mn><mi>T</mi></mfrac><mtext> </mtext><msup><mi>Z</mi><mi mathvariant="normal">⊤</mi></msup><mi>Z</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">C = \frac{1}{T}\, Z^{\top} Z.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">Z</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8991em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">⊤</span></span></span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.0715em;">Z</span><span class="mord">.</span></span></span></span></span></x-tex>
+
+      <p>Now build a basket: some weight <x-tex tex="v_i"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">v_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></x-tex> on each lane,
+        with the squared weights adding up to one. How much the basket swings
+        from week to week is its variance, <x-tex tex="v^{\top} C v"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mi mathvariant="normal">⊤</mi></msup><mi>C</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">v^{\top} C v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8491em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">⊤</span></span></span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span></x-tex>. The
+        basket that swings the most is the top <em>eigenvector</em> of
+        <x-tex tex="C"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span></x-tex>, and how much it swings is the top
+        <em>eigenvalue</em>. Set that basket aside, find the next swingiest one whose
+        ups and downs are unrelated to the first, and keep going. You get 200
+        baskets and 200 eigenvalues. A lane can have weight in many of them.</p>
+
+      <p>If the lanes are truly unrelated, no basket is special and every true
+        eigenvalue is 1. If <x-tex tex="k"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></x-tex> lanes share a true
+        correlation <x-tex tex="\rho"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi></mrow><annotation encoding="application/x-tex">\rho</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span></span></span></span></x-tex>, the basket holding all of them has</p>
+
+      <x-tex display tex="\lambda = 1 + (k-1)\,\rho."><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>1</mn><mo>+</mo><mo stretchy="false">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mtext> </mtext><mi>ρ</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\lambda = 1 + (k-1)\,\rho.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">λ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">ρ</span><span class="mord">.</span></span></span></span></span></x-tex>
+
+      <p>For California produce that is 1 + 29 × 0.25 = 8.25. A faint link, held
+        by thirty lanes at once, turns into a very loud basket.</p>
+
+      <p>Noise makes loud baskets too. The shape of that noise was worked out in 1967 by two
+        mathematicians in Kharkiv, Vladimir Marchenko and Leonid Pastur. Take
+        <x-tex tex="N"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span></x-tex> unrelated lanes, <x-tex tex="T"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span></x-tex> unrelated
+        weeks, and let <x-tex tex="q = N/T"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mi>N</mi><mi mathvariant="normal">/</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">q = N/T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span></x-tex>. When both are large, the
+        measured eigenvalues that aren&rsquo;t zero spread out and fill the range</p>
+
+      <x-tex display tex="\lambda_{\pm} = \left(1 \pm \sqrt{q}\,\right)^2,"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>λ</mi><mo lspace="0em" rspace="0em">±</mo></msub><mo>=</mo><msup><mrow><mo fence="true">(</mo><mn>1</mn><mo>±</mo><msqrt><mi>q</mi></msqrt><mtext> </mtext><mo fence="true">)</mo></mrow><mn>2</mn></msup><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">\lambda_{\pm} = \left(1 \pm \sqrt{q}\,\right)^2,</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9028em;vertical-align:-0.2083em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2583em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">±</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.244em;vertical-align:-0.2881em;"></span><span class="minner"><span class="minner"><span class="mopen delimcenter" style="top:0em;">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">±</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span></span></span><span style="top:-2.7119em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2881em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mclose delimcenter" style="top:0em;">)</span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9559em;"><span style="top:-3.2048em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span></span></span></span></span></x-tex>
+
+      <p>piling up inside it in this shape:</p>
+
+      <x-tex display tex="f(\lambda) = \frac{\sqrt{(\lambda_{+} - \lambda)(\lambda - \lambda_{-})}}{2 \pi q \lambda}."><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>λ</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><msqrt><mrow><mo stretchy="false">(</mo><msub><mi>λ</mi><mo lspace="0em" rspace="0em">+</mo></msub><mo>−</mo><mi>λ</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>λ</mi><mo>−</mo><msub><mi>λ</mi><mo lspace="0em" rspace="0em">−</mo></msub><mo stretchy="false">)</mo></mrow></msqrt><mrow><mn>2</mn><mi>π</mi><mi>q</mi><mi>λ</mi></mrow></mfrac><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">f(\lambda) = \frac{\sqrt{(\lambda_{+} - \lambda)(\lambda - \lambda_{-})}}{2 \pi q \lambda}.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal">λ</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.5104em;vertical-align:-0.8804em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.63em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mord mathnormal">λ</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.695em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.935em;"><span class="svg-align" style="top:-3.2em;"><span class="pstrut" style="height:3.2em;"></span><span class="mord" style="padding-left:1em;"><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2583em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">+</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">λ</span><span class="mclose">)</span><span class="mopen">(</span><span class="mord mathnormal">λ</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2583em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span><span style="top:-2.895em;"><span class="pstrut" style="height:3.2em;"></span><span class="hide-tail" style="min-width:1.02em;height:1.28em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.28em" viewBox="0 0 400000 1296" preserveAspectRatio="xMinYMin slice"><path d="M263,681c0.7,0,18,39.7,52,119
+c34,79.3,68.167,158.7,102.5,238c34.3,79.3,51.8,119.3,52.5,120
+c340,-704.7,510.7,-1060.3,512,-1067
+l0 -0
+c4.7,-7.3,11,-11,19,-11
+H40000v40H1012.3
+s-271.3,567,-271.3,567c-38.7,80.7,-84,175,-136,283c-52,108,-89.167,185.3,-111.5,232
+c-22.3,46.7,-33.8,70.3,-34.5,71c-4.7,4.7,-12.3,7,-23,7s-12,-1,-12,-1
+s-109,-253,-109,-253c-72.7,-168,-109.3,-252,-110,-252c-10.7,8,-22,16.7,-34,26
+c-22,17.3,-33.3,26,-34,26s-26,-26,-26,-26s76,-59,76,-59s76,-60,76,-60z
+M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.305em;"><span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mord">.</span></span></span></span></span></x-tex>
+
+      <p>For 200 lanes and 104 weeks the top of the range is 5.70. It depends on
+        how many lanes and how many weeks, and on nothing whatever about freight,
+        which I found a little insulting. In code it is the last line here.</p>
+
+      <pre data-from="lanes.py" data-def="standardize correlation noise_edge" tabindex="0" aria-label="Python: standardize, correlation and noise_edge"><code>def standardize(X):
+    return (X - X.mean(axis=0)) / X.std(axis=0)
+
+
+def correlation(X):
+    Z = standardize(X)
+    return Z.T @ Z / len(Z)
+
+
+def noise_edge(lanes, weeks):
+    <i>"""Largest eigenvalue that pure noise should produce (Marchenko-Pastur)."""</i>
+    return (1 + np.sqrt(lanes / weeks)) ** 2</code></pre>
+
+      <p>So there is the test. An eigenvalue past 5.70 is more than luck usually
+        manages. One under it might be real, but this method can&rsquo;t tell.</p>
+
+      <figure class="fig" data-fig="spectrum">
+        <p class="fig__title">Two hundred lanes, sorted into baskets</p>
+        <div class="fig__ctl" role="group" aria-label="What is in the data">
+          <label><input type="radio" name="sp" data-groups value="none"> Nothing related</label>
+          <label><input type="radio" name="sp" data-groups value="groups" checked> Four real groups</label>
+        </div>
+        <div class="fig__ctl">
+          <label>Weeks of history <input type="range" data-weeks min="78" max="520" step="2" value="104"> <output data-weeks-out>104</output></label>
+          <button type="button">Make another 200 lanes</button>
+        </div>
+        <div class="fig__plot" data-plot></div>
+        <p class="fig__read" data-read role="status"><noscript>With the four groups planted and 104 weeks, three eigenvalues pass 5.70.</noscript></p>
+        <figcaption>Each dot is one eigenvalue. The curve is Marchenko and
+          Pastur&rsquo;s formula for pure noise, with nothing fitted to these lanes.</figcaption>
+      </figure>
+
+      <p>With nothing in the data, the dots fill the curve and stop at the line.
+        The formula is exact only for endless tables. With a real
+        one the largest dot leaks past in about 8 runs out of 100. With the groups planted, three dots stood clear in 196
+        of 200 runs, and two in the other four. There are four groups. I&rsquo;ll come
+        back for the missing one.</p>
+
+      <p>Look also at what is not on the plot. With 104 weeks, 97 of the 200
+        eigenvalues are exactly zero. The table is claiming that there are 97
+        separate baskets of lanes with no risk in them at all. There are none. A
+        person would laugh at that. A solver will believe it.</p>
+
+      <h2>Clean the table</h2>
+
+      <p>The repair is short. Keep the eigenvalues past the line. Replace all the
+        rest with their average. They are not really all equal. We just can&rsquo;t tell
+        them apart on this much data, so we stop pretending to. Put the table back together, and rescale so each lane still has
+        a correlation of one with itself.</p>
+
+      <x-tex display tex="\tilde{C} = \sum_{\lambda_k &gt; \lambda_{+}} \lambda_k\, v_k v_k^{\top} \; + \; \bar{\lambda} \sum_{\lambda_k \le \lambda_{+}} v_k v_k^{\top}"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>C</mi><mo>~</mo></mover><mo>=</mo><munder><mo>∑</mo><mrow><msub><mi>λ</mi><mi>k</mi></msub><mo>&gt;</mo><msub><mi>λ</mi><mo lspace="0em" rspace="0em">+</mo></msub></mrow></munder><msub><mi>λ</mi><mi>k</mi></msub><mtext> </mtext><msub><mi>v</mi><mi>k</mi></msub><msubsup><mi>v</mi><mi>k</mi><mi mathvariant="normal">⊤</mi></msubsup><mtext>  </mtext><mo>+</mo><mtext>  </mtext><mover accent="true"><mi>λ</mi><mo>ˉ</mo></mover><munder><mo>∑</mo><mrow><msub><mi>λ</mi><mi>k</mi></msub><mo>≤</mo><msub><mi>λ</mi><mo lspace="0em" rspace="0em">+</mo></msub></mrow></munder><msub><mi>v</mi><mi>k</mi></msub><msubsup><mi>v</mi><mi>k</mi><mi mathvariant="normal">⊤</mi></msubsup></mrow><annotation encoding="application/x-tex">\tilde{C} = \sum_{\lambda_k &gt; \lambda_{+}} \lambda_k\, v_k v_k^{\top} \; + \; \bar{\lambda} \sum_{\lambda_k \le \lambda_{+}} v_k v_k^{\top}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9202em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9202em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span><span style="top:-3.6023em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1667em;"><span class="mord">~</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.4939em;vertical-align:-1.4439em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8479em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.3488em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1512em;"><span></span></span></span></span></span></span><span class="mrel mtight">&gt;</span><span class="mord mtight"><span class="mord mathnormal mtight">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2737em;"><span style="top:-2.357em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mtight">+</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2025em;"><span></span></span></span></span></span></span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.4439em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8991em;"><span style="top:-2.453em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">⊤</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.4939em;vertical-align:-1.4439em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8312em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">λ</span></span><span style="top:-3.2634em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.25em;"><span class="mord">ˉ</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8479em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.3488em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1512em;"><span></span></span></span></span></span></span><span class="mrel mtight">≤</span><span class="mord mtight"><span class="mord mathnormal mtight">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2737em;"><span style="top:-2.357em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mtight">+</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2025em;"><span></span></span></span></span></span></span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.4439em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8991em;"><span style="top:-2.453em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">⊤</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span></span></span></span></span></x-tex>
+
+      <p>Physicists brought this to stock returns in 1999. They took 406 stocks from
+        the S&amp;P 500 and, once they had fitted the noise level to the data, found that
+        94% of the eigenvalues sat inside the range noise would give. Keeping the rest and flattening those is called
+        eigenvalue clipping, and it has been part of the furniture in quantitative
+        finance since. It needs
+        nothing about stocks, only a table with too many columns and not enough
+        rows. That describes every lane file I can think of.</p>
+
+      <pre data-from="lanes.py" data-def="clean" tabindex="0" aria-label="Python: clean"><code>def clean(C, edge):
+    <i>"""Keep the eigenvalues past the edge. Flatten the rest to their average."""</i>
+    values, vectors = np.linalg.eigh(C)
+    noise = values &lt;= edge
+    values[noise] = values[noise].mean()
+    cleaned = (vectors * values) @ vectors.T
+    scale = np.sqrt(np.diag(cleaned))
+    return cleaned / np.outer(scale, scale)</code></pre>
+
+      <figure class="fig" data-fig="clean">
+        <p class="fig__title">The same table before and after</p>
+        <div class="fig__pair fig__pair--even">
+          <div><p class="fig__sub">Raw correlations</p><canvas data-raw role="img" aria-label="Heat map of raw correlations between 200 lanes. Faint squares for the real groups, lost in speckle everywhere else."></canvas></div>
+          <div><p class="fig__sub">Cleaned</p><canvas data-clean role="img" aria-label="Heat map of the cleaned correlations. Three clear squares, faint streaks beside them, and little else."></canvas></div>
+        </div>
+        <div class="fig__key" aria-hidden="true">0 <span style="background:linear-gradient(90deg,#f6f5f2,#002fa7)"></span> 0.4 or more, either sign</div>
+        <div class="fig__ctl"><button type="button">Shuffle the lanes, the way a spreadsheet has them</button></div>
+        <p class="fig__read" data-read role="status"><noscript>This figure is drawn by JavaScript. Before cleaning, three faint squares are lost in speckle. After, the squares stand nearly alone.</noscript></p>
+      </figure>
+
+      <h2>Does it earn its keep?</h2>
+
+      <p>Pretty pictures are cheap, so I gave it the two jobs from the top of the
+        page.</p>
+
+      <p><strong>Find the related lanes.</strong> Sort the pairs by the cleaned
+        table and take a list exactly as long as the one the 0.3 rule gave you,
+        about 240 pairs. The raw list had 38 fakes on it. The cleaned list
+        averages less than one. Ask for 500 pairs and the raw list is 68% real.
+        The cleaned one is 99%. If you only want lanes that move the same way and
+        throw out the opposites, the raw list improves to 77% and the cleaned one
+        stays at 99%.</p>
+
+      <figure class="fig" data-fig="list">
+        <p class="fig__title">How much of your list is real</p>
+        <div class="fig__plot" data-plot><noscript>This figure is drawn by JavaScript. Share of the list that is real at 100, 250, 500 and 1,200 pairs: raw 92%, 82%, 68%, 45%. Cleaned 100%, 100%, 99%, 72%.</noscript></div>
+        <figcaption>Average of 200 made-up histories, 104 weeks each, 970 real
+          pairs out of 19,900. The three usual rules are places to stop on the
+          gray list. Their dots sit a hair above it because the length of those
+          lists changes from run to run.</figcaption>
+      </figure>
+
+      <p>It works because each pair gets to borrow from the others. Two produce
+        lanes might show 0.11 between them, which is nothing. But both lean with
+        the same 28 neighbors, and the cleaned table knows it.</p>
+
+      <p>It has a blind side. Across 200 runs, the cleaned lists of 500 contained not
+        one pair from the Pacific Northwest. A list can be 99% right and still leave
+        a whole region out.</p>
+
+      <p><strong>Build the calmest book.</strong> Now the money. Give each lane
+        its own weekly swing, somewhere between 2% and 6%, and ask a solver to
+        split the year&rsquo;s spend across the lanes so that the total moves as little
+        as possible. Every share has to be zero or more. The solver sees only the
+        104 weeks. I can see the truth, so I can check what the book it chose will
+        really do. A real book has commitments, minimums and margins. This is a test of the risk table, and a bid plan would need the rest. It also
+        has no national market in it, as if every contract moved with an index. Hold
+        that thought.</p>
+
+      <figure class="fig" data-fig="book">
+        <p class="fig__title">What each book promised, and what it delivered</p>
+        <div class="fig__plot" data-plot><noscript>This figure is drawn by JavaScript. Promised and delivered: raw 0.07% and 0.50%, Ledoit&ndash;Wolf 0.26% and 0.35%, cleaned 0.26% and 0.34%. Even split delivers 0.51%, perfect knowledge 0.30%.</noscript></div>
+        <figcaption>One standard deviation of weekly cost, with no national market in
+          the data. Dots are averages over 100 made-up brokerages and
+          the bars hold the middle 90 of them.</figcaption>
+      </figure>
+
+      <p>The raw table promises a weekly swing of 0.07% of spend and delivers
+        0.50%. It is off by a factor of seven. On $10 million a week, that is a
+        book sold upstairs as a $7,000 wobble that turns out to wobble by
+        $50,000. Splitting the money evenly, with no math at all, gives 0.51%. Most of those 97
+        imaginary riskless baskets need negative shares, which I didn&rsquo;t allow, so
+        the solver never found a free lunch. It got as close as the rules let it,
+        and what it found was mostly noise.</p>
+
+      <p>The cleaned table promises 0.26% and delivers 0.34%. Someone who knew
+        the truth would get 0.30%. It is still too optimistic, though by a
+        quarter and no longer by a factor of seven.</p>
+
+      <p>I should be fair to the competition. The standard fix for this job is
+        Ledoit and Wolf&rsquo;s shrinkage, from 2004. Used on the correlation table, as I
+        did here, it pulls every correlation toward zero by the same proportion. It
+        delivers 0.35%, a hair behind. If all you need is a steadier optimizer, use it and go to lunch. But shrinking everything equally leaves the pairs in the
+        same order, or flattens them all to zero when it finds nothing, so it does
+        nothing for the list.</p>
+
+      <p>And I picked the weather. My lanes come in tidy blocks with bell-curve
+        noise, which is the kind of data this method likes best. The current state
+        of the art is a step further on: adjust each eigenvalue by its own amount
+        in place of keeping some and flattening the rest. Bun, Bouchaud and
+        Potters wrote the long review, and Ledoit and Wolf have a version with a
+        formula you can type in. Start with the simple one. It fits on an index
+        card, and you will understand what it did.</p>
+
+      <h2>Three ways to fool it</h2>
+
+      <p>The formula assumed the weeks are unrelated too. Rates are not like
+        that. This week&rsquo;s rate is mostly last week&rsquo;s rate. Two lanes that each
+        wander slowly, for their own reasons, will often wander the same way for
+        a few months, and the table will call it a relationship.</p>
+
+      <figure class="fig" data-fig="memory">
+        <p class="fig__title">Two hundred unrelated lanes with a memory</p>
+        <div class="fig__ctl">
+          <label>Left over from last week <input type="range" data-carry min="0" max="0.85" step="0.05" value="0.8"> <output data-carry-out>80%</output></label>
+          <label><input type="checkbox" data-diff> Use weekly changes</label>
+        </div>
+        <div class="fig__plot" data-plot></div>
+        <p class="fig__read" data-read role="status"><noscript>With 80% carried over, about 11 eigenvalues pass the line and none of them is real.</noscript></p>
+        <figcaption>104 weeks. Nothing here is related to anything, so every blue
+          dot is a false alarm.</figcaption>
+      </figure>
+
+      <p>At 80% carry-over, 200 unrelated lanes give you 2,679 pairs past 0.3,
+        one way or the other, and about 11 eigenvalues past the line. All of it is
+        fake. Correlate the weekly <em>changes</em> and you are back to 51 pairs,
+        near what plain luck gives, and 0.4 eigenvalues. With the groups planted, the
+        three visible ones come back. That is why I
+        started with changes. If you only remember one thing about your own
+        data, remember that.</p>
+
+      <p>Changes have some memory left in them too, and real ones probably have
+        fatter tails than mine. So don&rsquo;t take the line from the formula. Make your own.
+        Slide each lane by a different number of weeks, wrapping the end
+        around to the start, and run about half of them backward. Every lane keeps
+        its own history and loses its connection to the others. Do that a hundred times, write down the largest eigenvalue each time, and use the 95th
+        percentile as your line. Write down the largest single correlation too, and
+        you get a fair line for pairs from the same work. It takes about a
+        tenth of a second on my laptop. It is better than the formula and it is not
+        perfect. On weekly changes it still raised a false alarm in 5 runs out of
+        100, and on the raw 80% rates in 22, so take the changes first.</p>
+
+      <pre data-from="lanes.py" data-def="shuffled_lines" tabindex="0" aria-label="Python: shuffled_lines"><code>def shuffled_lines(X, rng, tries=100):
+    <i>"""Two lines made from your own data: the largest eigenvalue, and the
+    largest single correlation, that luck should produce. Slide each lane by
+    a different number of weeks and run about half of them backward. Their
+    histories survive, their links do not."""</i>
+    weeks, lanes = X.shape
+    top, pair = [], []
+    for _ in range(tries):
+        slide = np.resize(rng.permutation(2 * weeks), lanes)
+        rows = (np.arange(weeks)[:, None] + slide) % weeks
+        rows = np.where(slide &lt; weeks, rows, rows[::-1])
+        C = correlation(X[rows, np.arange(lanes)])
+        top.append(np.linalg.eigvalsh(C)[-1])
+        pair.append(np.abs(np.triu(C, 1)).max())
+    return np.quantile(top, 0.95), np.quantile(pair, 0.95)</code></pre>
+
+      <p>The second trap gets past that as well. Suppose that in one week out of
+        ten, a storm or a holiday makes every lane swing three times as hard, each
+        in its own direction. No two lanes pull the same way. They are just
+        loud at the same time. Now the formula and the shuffled eigenvalue line
+        fail together, with 10 false alarms a run.
+        Divide each week by its own spread across the lanes and the false alarms
+        all but vanish, and the three groups are still there. Do this when you want to know which
+        lanes belong together. Loud weeks are a real risk of their own, and dividing
+        hides them, so measure that one separately. It also assumes the loud weeks hit everybody.
+        If each region has its own storms, expect a false couple now and then.</p>
+
+      <pre data-from="lanes.py" data-def="steady_weeks" tabindex="0" aria-label="Python: steady_weeks"><code>def steady_weeks(X):
+    <i>"""Divide each week by its own spread across lanes, so one wild week
+    cannot pass for a relationship."""</i>
+    Z = standardize(X)
+    return Z / Z.std(axis=1, keepdims=True)</code></pre>
+
+      <p>The third is the market itself. When capacity dries up every rate in the
+        country moves, some a lot and some a little. It is real, and it will be your
+        first and biggest dot. The obvious move is to subtract the average of all
+        your lanes. I would have done that too, and it makes things worse. A lane
+        that follows the market closely still has some left over, a lane that barely
+        follows it goes negative, and now those two camps look like rivals. Take the
+        market out of each lane by as much as that lane follows it. The top basket
+        tells you how much that is.</p>
+
+      <pre data-from="lanes.py" data-def="take_out_market" tabindex="0" aria-label="Python: take_out_market"><code>def take_out_market(X):
+    <i>"""Remove the biggest shared swing, from each lane by as much as that
+    lane follows it."""</i>
+    Z = standardize(X)
+    market = np.linalg.eigh(Z.T @ Z)[1][:, -1:]
+    return Z - (Z @ market) @ market.T</code></pre>
+
+      <p>Check that the top basket really is the market first. Nearly every lane in
+        it should lean the same way. On my lanes with a market in them, all 200 did,
+        in every run. With no market it was close to a coin flip, and then you
+        should skip this step or you will throw away your best group.</p>
+
+      <h2>What it misses</h2>
+
+      <p>Back to the fourth group. Ten lanes in the Pacific Northwest share a true
+        correlation of 0.12, so their basket has a true eigenvalue of 1 + 9 × 0.12
+        = 2.08. That is twice what any unrelated basket has. In the 200
+        runs above, it never showed up as a fourth dot.</p>
+
+      <p>There is a sharp threshold, worked out by Baik, Ben Arous and
+        P&eacute;ch&eacute; in 2005 for a close cousin of this problem and by Baik
+        and Silverstein a year later for covariance tables like ours. As the table grows, a large true
+        eigenvalue
+        <x-tex tex="\ell"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">ℓ</mi></mrow><annotation encoding="application/x-tex">\ell</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord">ℓ</span></span></span></span></x-tex> comes out the top of the noise only if</p>
+
+      <x-tex display tex="\ell &gt; 1 + \sqrt{q},"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">ℓ</mi><mo>&gt;</mo><mn>1</mn><mo>+</mo><msqrt><mi>q</mi></msqrt><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">\ell &gt; 1 + \sqrt{q},</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7335em;vertical-align:-0.0391em;"></span><span class="mord">ℓ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.04em;vertical-align:-0.2881em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span></span></span><span style="top:-2.7119em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2881em;"><span></span></span></span></span></span><span class="mpunct">,</span></span></span></span></span></x-tex>
+
+      <p>and then it is measured near</p>
+
+      <x-tex display tex="\ell \left( 1 + \frac{q}{\ell - 1} \right)."><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">ℓ</mi><mrow><mo fence="true">(</mo><mn>1</mn><mo>+</mo><mfrac><mi>q</mi><mrow><mi mathvariant="normal">ℓ</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo fence="true">)</mo></mrow><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\ell \left( 1 + \frac{q}{\ell - 1} \right).</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.4em;vertical-align:-0.95em;"></span><span class="mord">ℓ</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1076em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">ℓ</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">.</span></span></span></span></span></x-tex>
+
+      <p>Here the threshold is 2.39. Below it the group is in your data, and the
+        largest eigenvalue looks almost exactly as it would without it.</p>
+
+      <figure class="fig" data-fig="limit">
+        <p class="fig__title">The largest eigenvalue, as a group of 20 lanes gets tighter</p>
+        <div class="fig__plot" data-plot><noscript>This figure is drawn by JavaScript. The largest eigenvalue averages about 5.5 with no group, 5.6 at a true correlation of 0.075, 7.1 at 0.2 and 8.8 at 0.3.</noscript></div>
+        <figcaption>Line: the theory. Dots: the average of 200 simulated
+          histories, with bars holding the middle 90%. 200 lanes, 104 weeks.</figcaption>
+      </figure>
+
+      <p>Turn the inequality around and it tells you how much history a group
+        needs before you can hope to see it:</p>
+
+      <x-tex display tex="T &gt; \frac{N}{\big((k-1)\,\rho\big)^2}"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>T</mi><mo>&gt;</mo><mfrac><mi>N</mi><mrow><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><mo stretchy="false">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mtext> </mtext><mi>ρ</mi><msup><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">T &gt; \frac{N}{\big((k-1)\,\rho\big)^2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7224em;vertical-align:-0.0391em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.6543em;vertical-align:-1.294em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.11em;"><span class="pstrut" style="height:3.054em;"></span><span class="mord"><span class="mord"><span class="delimsizing size1">(</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">ρ</span><span class="mord"><span class="mord"><span class="delimsizing size1">)</span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:1.054em;"><span style="top:-3.3029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span style="top:-3.284em;"><span class="pstrut" style="height:3.054em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.731em;"><span class="pstrut" style="height:3.054em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.294em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></x-tex>
+
+      <p>For the Pacific Northwest that is 172 weeks, and 172 only gets you to the
+        edge. With two years of data, four eigenvalues cleared the line in none of
+        200 runs. With ten years it was 136 of 200.</p>
+
+      <p>But <x-tex tex="N"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span></x-tex> is in that formula as well, and you can
+        change <x-tex tex="N"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span></x-tex> this afternoon. Put those ten lanes in a
+        table of 40 and leave the other 160 at home. In 104 weeks those
+        forty set off the alarm 70% of the time, against about 5% when nothing is
+        there. The alarm names names only roughly: of the ten heaviest lanes in that
+        basket, about seven were the right ones. Still, ask a smaller question and you get
+        a better answer. The catch is that you have to choose
+        the 40 lanes for a reason, such as a map, before you look at the
+        correlations. Choose them after and you are back to making lists. And if there is a market
+        in your data, take it out using all 200 lanes first. In a small table one
+        region can pass for the market.</p>
+
+      <p>The other thing it misses is worse. Take 200 lanes where exactly two are
+        related, at 0.85. That is about as related as lanes get. Their basket has a
+        true eigenvalue of 1.85, under the threshold. The line went off in 15 runs
+        out of 100, not far above the 8 you get from nothing, and it pointed at the
+        right two lanes in 4. The plain line for single pairs, the one that came free
+        with the shuffling, caught them every time. One tool finds crowds and the
+        other finds couples. Run both.</p>
+
+      <h2>All of it at once</h2>
+
+      <p>So far I have shown one problem at a time, on lanes that were otherwise
+        polite. Yours will have all of them. So I made a rude set: a national market
+        that some lanes follow three times as closely as others, lanes whose own swings differ by as much as three
+        to one, rates with 80% memory, and one loud week in ten. The
+        same four groups are hiding in there. Then I asked each approach for its best
+        500 pairs.</p>
+
+      <table>
+        <caption>How many of the 500 are really related. Average of 100 runs.</caption>
+        <thead><tr><th scope="col">What you did to the weekly changes</th><th scope="col">Real</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Nothing, sorted the raw correlations</th><td>25%</td></tr>
+          <tr><th scope="row">Subtracted the average of all lanes</th><td>14%</td></tr>
+          <tr><th scope="row">Took the market out lane by lane</th><td>22%</td></tr>
+          <tr><th scope="row">Steadied the weeks, then took the market out</th><td>41%</td></tr>
+          <tr><th scope="row">The same, then cleaned</th><td>86%</td></tr>
+        </tbody>
+      </table>
+
+      <p>The order matters: steady first, then the market, then clean. With no groups
+        planted, the recipe raised a false group in 6 runs out of 100 and a false
+        couple in 6. When I planted the 0.85 pair, it found it every time.</p>
+
+      <p>Now the thought I asked you to hold. On these lanes the optimizer gains
+        nothing. The book built from the cleaned table delivered a weekly swing of
+        2.12%, the raw one 2.09%, and Ledoit and Wolf&rsquo;s 2.06%, where perfect knowledge
+        would get 1.84%. The national market is so much bigger than everything else
+        that all three solvers spend their effort dodging it. Cleaning earns its keep
+        in a book once the market is dealt with some other way, such as an index
+        clause. For finding out which lanes belong together, it won every
+        time I tried.</p>
+
+      <h2>Try it on yours</h2>
+
+      <p>Here is the whole thing in the order I tested it.</p>
+
+      <pre data-from="lanes.py" data-def="recipe" tabindex="0" aria-label="Python: recipe"><code>def recipe(changes, rng):
+    <i>"""Weekly rate changes in, weeks down and lanes across."""</i>
+    if not np.isfinite(changes).all() or (changes.std(axis=0) == 0).any():
+        raise ValueError("fill the gaps and drop any lane that never moves")
+    X = take_out_market(steady_weeks(changes))
+    edge, pair_line = shuffled_lines(X, rng)
+    C = correlation(X)
+    groups = int((np.linalg.eigvalsh(C) &gt; edge).sum())
+    couples = np.argwhere(np.abs(np.triu(C, 1)) &gt; pair_line)
+    return clean(C, edge), groups, couples</code></pre>
+
+      <ol>
+        <li>Give it weekly rate changes, weeks down and lanes across. Fill the gaps
+          or drop the lanes that have them.</li>
+        <li>Make sure there is a market to take out: nearly every lane should lean
+          the same way in the top basket of <code>correlation(steady_weeks(changes))</code>. If they
+          don&rsquo;t, drop <code>take_out_market</code> from the recipe.</li>
+        <li>If <code>groups</code> is zero, there is no crowd this method can see.
+          Sort nothing and look at <code>couples</code>.</li>
+        <li>If it isn&rsquo;t zero, sort the cleaned table by size and ignore the sign. Then
+          the sign tells you which pairs move together and which are a hedge. Stop
+          when the pairs stop making sense. Read the <code>couples</code> as well,
+          because cleaning can erase them.</li>
+        <li>Try to name each group. One that nobody on the desk can name deserves
+          suspicion.</li>
+        <li>For an optimizer, start with <code>shrink</code> on the untouched weekly
+          changes and multiply each entry by the weekly swings of its two lanes. Then
+          see whether <code>clean</code> beats it on weeks you held back.</li>
+      </ol>
+
+      <p>The script that produced every number on this page is
+        <a href="lanes.py">lanes.py</a>. It needs NumPy and a few minutes. The
+        output is in <a href="results.json">results.json</a>. I stayed with NumPy
+        because one 200-lane table takes about a millisecond, and nothing fancier
+        would have time to warm up.</p>
+
+      <details data-script>
+        <summary>Read the whole script here</summary>
+        <pre tabindex="0" aria-label="Python: the whole script"></pre>
+      </details>
+
+      <p>If you run it on real lanes, I would like to know how many dots made it
+        past the line. My guess is fewer than you have names for.</p>
+
+      <h2>Sources</h2>
+      <ul class="mx-refs">
+        <li>Marchenko and Pastur, <a href="https://doi.org/10.1070/SM1967v001n04ABEH001994">Distribution of eigenvalues for some sets of random matrices</a>, Mathematics of the USSR-Sbornik, 1967.</li>
+        <li>Laloux, Cizeau, Bouchaud and Potters, <a href="https://doi.org/10.1103/PhysRevLett.83.1467">Noise dressing of financial correlation matrices</a>, Physical Review Letters, 1999. Plerou and others published <a href="https://doi.org/10.1103/PhysRevLett.83.1471">a companion result</a> in the same issue. The preprint is <a href="https://arxiv.org/abs/cond-mat/9810255">free to read</a>.</li>
+        <li>Benjamini and Hochberg, <a href="https://doi.org/10.1111/j.2517-6161.1995.tb02031.x">Controlling the false discovery rate</a>, Journal of the Royal Statistical Society B, 1995.</li>
+        <li>Ledoit and Wolf, <a href="https://doi.org/10.1016/S0047-259X(03)00096-4">A well-conditioned estimator for large-dimensional covariance matrices</a>, Journal of Multivariate Analysis, 2004, and <a href="https://doi.org/10.1214/19-AOS1921">Analytical nonlinear shrinkage</a>, Annals of Statistics, 2020.</li>
+        <li>Baik, Ben Arous and P&eacute;ch&eacute;, <a href="https://doi.org/10.1214/009117905000000233">Phase transition of the largest eigenvalue</a>, Annals of Probability, 2005. Baik and Silverstein, <a href="https://doi.org/10.1016/j.jmva.2005.08.003">Eigenvalues of large sample covariance matrices of spiked population models</a>, Journal of Multivariate Analysis, 2006.</li>
+        <li>Bun, Bouchaud and Potters, <a href="https://arxiv.org/abs/1610.08104">Cleaning large correlation matrices: tools from random matrix theory</a>, Physics Reports, 2017.</li>
+      </ul>
+
+    </article>
+  </div>
+  <footer class="wr-foot">
+    <p class="wr-share"><button type="button" data-share>[ share this ]</button> <span class="wr-share__status" data-share-status role="status"></span></p>
+    <p class="wr-more"><a href="../">[ all writing ]</a> <a href="../feed.xml">[ rss ]</a></p>
+  </footer>
+</main>
+<script src="../share.js" defer></script>
+<script src="../math/spectrum.js" defer></script>
+<script src="figures.js" defer></script>
+</body>
+</html>

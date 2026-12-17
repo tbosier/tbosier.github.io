@@ -204,18 +204,19 @@ hero's download button point at `assets/resume/tbosier_resume2.pdf`.
 
 ## Writing
 
-`writing/` is the shareable copy of the opinions room: one static page per
-essay at a clean URL, with a canonical link, Open Graph and Twitter tags (each
+`writing/` holds the math pieces and the shareable copy of the opinions room:
+one static page per piece at a clean URL, with a canonical link, Open Graph and Twitter tags (each
 essay has its own 1200x630 card), JSON-LD, a share button (`share.js`: the
 share sheet on phones, the clipboard elsewhere), an RSS feed at
 `writing/feed.xml`, and sitemap entries. These pages are the canonical ones;
-the room in `brain/` keeps its own copy for the art and links to them.
+the room in `brain/` keeps its own copy of the opinions for the art and links
+to them.
 
 `writing.css` copies sections 1, 2 and 11 of `brain/brain.css`, and
 `exhibit.js` is Opinion 001's exhibit lifted from `brain/brain.js`. Change
 either original and the copy here has to follow.
 
-Publishing a new essay:
+Publishing a new opinion:
 
 1. Add the piece to the opinions room in `brain/index.html` (a
    `data-op-piece` block and a line in its index), with a `[ shareable page ]`
@@ -225,6 +226,23 @@ Publishing a new essay:
 3. Make its card: render a 1200x630 PNG to `writing/<slug>/card.png`.
 4. Add it, newest first, to `writing/index.html`, `writing/feed.xml` (and bump
    `lastBuildDate`) and `sitemap.xml`.
+
+A math piece skips step 1 and has three more files in its folder: a NumPy
+script that prints every number in the text, the `results.json` it writes, and
+a `figures.js` that draws them. `writing/math/` has the shared styles and the
+browser's copy of the arithmetic. Equations and code blocks are filled in by a
+build step, so readers load no math library and the code on the page is always
+the code in the script:
+
+```sh
+cd tools/writing && npm ci && cd ../..
+(cd writing/<slug> && python lanes.py --json)   # after changing the script
+node tools/writing/build.mjs <slug>             # add --check to only compare
+node --test tests/writing/
+```
+
+KaTeX's stylesheet and fonts are vendored in `assets/vendor/katex/` (woff2
+only). Keep their version in step with `tools/writing/package.json`.
 
 
 
