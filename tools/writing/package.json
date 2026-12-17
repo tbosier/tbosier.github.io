@@ -1,0 +1,6 @@
+{
+  "name": "writing-tools",
+  "private": true,
+  "description": "Typesets the equations in writing/. Nothing here ships to readers.",
+  "dependencies": { "katex": "0.19.1" }
+}

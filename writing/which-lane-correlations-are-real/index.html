@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which of your lane correlations are real? By Taylor Bosier</title>
+<meta name="description" content="With two years of rates on 200 freight lanes, about 39 pairs look related by luck alone. How to find the ones that really move together, in plain words, with the math and the code.">
+<link rel="canonical" href="https://tbosier.github.io/writing/which-lane-correlations-are-real/">
+<meta name="theme-color" content="#eeede9">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Taylor Bosier">
+<meta property="og:title" content="Which of your lane correlations are real?">
+<meta property="og:description" content="With two years of rates on 200 freight lanes, about 39 pairs look related by luck alone. How to find the ones that really move together, in plain words, with the math and the code.">
+<meta property="og:url" content="https://tbosier.github.io/writing/which-lane-correlations-are-real/">
+<meta property="og:image" content="https://tbosier.github.io/writing/which-lane-correlations-are-real/card.png">
+<meta property="og:image:alt" content="Which of your lane correlations are real? By Taylor Bosier. A plot of scores as dots, three of them past the luck line.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Which of your lane correlations are real?">
+<meta name="twitter:description" content="With two years of rates on 200 freight lanes, about 39 pairs look related by luck alone. How to find the ones that really move together, in plain words, with the math and the code.">
+<meta name="twitter:image" content="https://tbosier.github.io/writing/which-lane-correlations-are-real/card.png">
+<meta name="twitter:image:alt" content="Which of your lane correlations are real? By Taylor Bosier. A plot of scores as dots, three of them past the luck line.">
+<meta property="article:published_time" content="2026-12-16">
+<meta property="article:author" content="https://tbosier.github.io/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Which of your lane correlations are real?", "description": "With two years of rates on 200 freight lanes, about 39 pairs look related by luck alone. How to find the ones that really move together, in plain words, with the math and the code.", "datePublished": "2026-12-16", "url": "https://tbosier.github.io/writing/which-lane-correlations-are-real/", "image": "https://tbosier.github.io/writing/which-lane-correlations-are-real/card.png", "author": {"@type": "Person", "name": "Taylor Bosier", "url": "https://tbosier.github.io/"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Taylor Bosier, writing" href="https://tbosier.github.io/writing/feed.xml">
+<link rel="icon" href="../../assets/images/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/images/favicon-32x32.png">
+<link rel="apple-touch-icon" href="../../assets/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&amp;family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../writing.css">
+<link rel="stylesheet" href="../math/math.css">
+<noscript><style>.fig__ctl, .fig__key, .fig__pair, [data-script] { display: none; }</style></noscript>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="wr-top">
+  <a class="wr-top__home" href="../../">Taylor Bosier</a>
+  <a class="wr-top__index" href="../">Writing</a>
+</header>
+<main class="wr">
+  <div class="op">
+
+    <header class="op__masthead">
+      <h1 class="op__hed">Which of your lane<br>correlations are real?</h1>
+      <p class="mx-dek">Some lanes look related by pure luck. Here is how to find the ones that really move together.</p>
+      <p class="wr-date"><time datetime="2026-12-16">December 16, 2026</time></p>
+    </header>
+
+    <article class="mx">
+
+      <p>Say you price freight. You have promised customers a fixed rate on 200
+        lanes for the year, and you buy the trucks week by week. If one lane gets
+        expensive, you absorb it. If forty get expensive in the same week, you have
+        a bad quarter. So you want to know which lanes move together.</p>
+
+      <p>Every lane follows the national market to some degree. You already knew
+        that. The useful question is which lanes move together beyond it.</p>
+
+      <p>The usual way to find out is to compare every lane with every other lane and
+        look at the pairs that match best. With 200 lanes, a lot of those matches are
+        just the market, or luck.</p>
+
+      <p>There is a better way. Build a second table the same size as yours and fill it with
+        random numbers, so that nothing in it is related. See what its patterns look like.
+        Then only believe the patterns in your table that stand out from those. The math
+        for this is called <em>random matrix theory</em>. A matrix is just a table of
+        numbers.</p>
+
+      <p>I tested this on made-up lanes, where I know the right answer. Of the 500 pairs
+        that seemed to move together most, only 25% had a real link beyond the market.
+        With the method on this page, 98% did. Expect less from real rates, which are
+        messier than anything I made up. It is about 60 lines of Python and runs in
+        under a second.</p>
+
+      <h2>What a correlation of 0.3 means</h2>
+
+      <p>A correlation is a score for how closely two things move together. It runs
+        from &minus;1 to 1. At 1, the two lanes move in lockstep. At 0, they don&rsquo;t
+        move together at all. At &minus;1, they move in exactly opposite ways.</p>
+
+      <p>A common rule of thumb is to pay attention at 0.3. There is nothing magic
+        about that number. It goes back to a statistics textbook by Jacob Cohen, which
+        calls 0.3 a medium-sized link. In practice it means about 9% of the ups and
+        downs in one lane&rsquo;s price line up with the other&rsquo;s (0.3 times 0.3). That is a
+        hint, and a hint can be useful.</p>
+
+      <p>For a single pair, 0.3 is a fair bar. Take two unrelated lanes and two years
+        of weekly price changes. Luck pushes them past 0.3, up or down, about once in 500 tries, or 0.00197 to be exact. But 200 lanes make 19,900 pairs, and every pair is another
+        try:</p>
+
+      <x-tex display tex="\underbrace{\frac{200 \times 199}{2}}_{\text{pairs}} \times \underbrace{0.00197}_{\text{chance per pair}} \approx 39"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><munder><mfrac><mrow><mn>200</mn><mo>×</mo><mn>199</mn></mrow><mn>2</mn></mfrac><mo stretchy="true">⏟</mo></munder><mtext>pairs</mtext></munder><mo>×</mo><munder><munder><mn>0.00197</mn><mo stretchy="true">⏟</mo></munder><mtext>chance per pair</mtext></munder><mo>≈</mo><mn>39</mn></mrow><annotation encoding="application/x-tex">\underbrace{\frac{200 \times 199}{2}}_{\text{pairs}} \times \underbrace{0.00197}_{\text{chance per pair}} \approx 39</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:3.459em;vertical-align:-2.1376em;"></span><span class="minner munder"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-1.3199em;"><span class="pstrut" style="height:3.3214em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">pairs</span></span></span></span></span><span style="top:-3.3214em;"><span class="pstrut" style="height:3.3214em;"></span><span class="minner munder"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span class="svg-align" style="top:-1.9874em;"><span class="pstrut" style="height:3.3214em;"></span><span class="katex-stretchy" style="height:0.548em;min-width:1.6em;"><span class="brace-left" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMinYMin slice"><path d="M0 6l6-6h17c12.688 0 19.313.3 20 1 4 4 7.313 8.3 10 13
+ 35.313 51.3 80.813 93.8 136.5 127.5 55.688 33.7 117.188 55.8 184.5 66.5.688
+ 0 2 .3 4 1 18.688 2.7 76 4.3 172 5h399450v120H429l-6-1c-124.688-8-235-61.7
+-331-161C60.687 138.7 32.312 99.3 7 54L0 41V6z"/></svg></span><span class="brace-center" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMidYMin slice"><path d="M199572 214
+c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
+ 53.3-86.7 123.7-153 211-199 66.7-36 137.3-56.3 212-62h199568v120H200432c-178.3
+ 11.7-311.7 78.3-403 201-6 8-9.7 12-11 12-.7.7-6.7 1-18 1s-17.3-.3-18-1c-1.3 0
+-5-4-11-12-44.7-59.3-101.3-106.3-170-141s-145.3-54.3-229-60H0V214z"/></svg></span><span class="brace-right" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMaxYMin slice"><path d="M399994 0l6 6v35l-6 11c-56 104-135.3 181.3-238 232-57.3
+ 28.7-117 45-179 50H-300V214h399897c43.3-7 81-15 113-26 100.7-33 179.7-91 237
+-174 2.7-5 6-9 10-13 .7-1 7.3-1 20-1h17z"/></svg></span></span></span><span style="top:-3.3214em;"><span class="pstrut" style="height:3.3214em;"></span><span class="mord"><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">200</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">199</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.334em;"><span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:2.1376em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.1147em;vertical-align:-1.4702em;"></span><span class="minner munder"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6444em;"><span style="top:-1.6659em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">chance per pair</span></span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="minner munder"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6444em;"><span class="svg-align" style="top:-2.352em;"><span class="pstrut" style="height:3em;"></span><span class="katex-stretchy" style="height:0.548em;min-width:1.6em;"><span class="brace-left" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMinYMin slice"><path d="M0 6l6-6h17c12.688 0 19.313.3 20 1 4 4 7.313 8.3 10 13
+ 35.313 51.3 80.813 93.8 136.5 127.5 55.688 33.7 117.188 55.8 184.5 66.5.688
+ 0 2 .3 4 1 18.688 2.7 76 4.3 172 5h399450v120H429l-6-1c-124.688-8-235-61.7
+-331-161C60.687 138.7 32.312 99.3 7 54L0 41V6z"/></svg></span><span class="brace-center" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMidYMin slice"><path d="M199572 214
+c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
+ 53.3-86.7 123.7-153 211-199 66.7-36 137.3-56.3 212-62h199568v120H200432c-178.3
+ 11.7-311.7 78.3-403 201-6 8-9.7 12-11 12-.7.7-6.7 1-18 1s-17.3-.3-18-1c-1.3 0
+-5-4-11-12-44.7-59.3-101.3-106.3-170-141s-145.3-54.3-229-60H0V214z"/></svg></span><span class="brace-right" style="height:0.548em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.548em" viewBox="0 0 400000 548" preserveAspectRatio="xMaxYMin slice"><path d="M399994 0l6 6v35l-6 11c-56 104-135.3 181.3-238 232-57.3
+ 28.7-117 45-179 50H-300V214h399897c43.3-7 81-15 113-26 100.7-33 179.7-91 237
+-174 2.7-5 6-9 10-13 .7-1 7.3-1 20-1h17z"/></svg></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">0.00197</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.648em;"><span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.4702em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">39</span></span></span></span></span></x-tex>
+
+      <p>So about 39 pairs will pass with nothing behind them. Here is what that
+        looks like.</p>
+
+      <figure class="fig" data-fig="pair">
+        <p class="fig__title">200 unrelated lanes, and the best match among them</p>
+        <div class="fig__ctl">
+          <label>Weeks of history <input type="range" min="26" max="520" step="2" value="104"> <output>104</output></label>
+          <button type="button">Make another 200 lanes</button>
+        </div>
+        <div class="fig__pair">
+          <div><p class="fig__sub">The best match. Each dot is a week.</p><div class="fig__plot" data-dots></div></div>
+          <div><p class="fig__sub">All 19,900 correlations. Blue is past 0.3, up or down.</p><div class="fig__plot" data-hist></div></div>
+        </div>
+        <p class="fig__read" data-read role="status"><noscript>With 104 weeks, about 39 of the 19,900 pairs clear 0.3.</noscript></p>
+        <figcaption>The lanes are random numbers, made in your browser just now.
+          Bar heights are on a square-root scale so the thin ends stay visible.</figcaption>
+      </figure>
+
+      <p>More history helps. Drag the slider to ten years and the false matches
+        nearly vanish. But rates from ten years ago don&rsquo;t say much about your
+        lanes today.</p>
+
+      <p>You could also raise the bar. I hid four groups of related lanes in the 200,
+        which makes 970 related pairs. Then I tried a standard strict cutoff, called
+        Bonferroni, which is built to let almost no false pairs through. It found 8 of
+        the 970.</p>
+
+      <h2>Look for groups of lanes</h2>
+
+      <p>Lanes tend to move in groups. Say produce season starts in California
+        and thirty lanes get tight at once. Any two of them may match only loosely.
+        Thirty of them leaning the same way in the same weeks is hard to put down to
+        luck.</p>
+
+      <p>So we want a score for a whole group. Start with a table of weekly price
+        changes, <x-tex tex="Z"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi></mrow><annotation encoding="application/x-tex">Z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">Z</span></span></span></span></x-tex>, with a row for each of the
+        <x-tex tex="T"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span></x-tex> weeks and a column for each lane. Scale every lane so
+        its average is zero and its typical swing is one. Then multiply every column by
+        every other column, week by week, and take the average:</p>
+
+      <x-tex display tex="C = \frac{1}{T}\, Z^{\top} Z"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mo>=</mo><mfrac><mn>1</mn><mi>T</mi></mfrac><mtext> </mtext><msup><mi>Z</mi><mi mathvariant="normal">⊤</mi></msup><mi>Z</mi></mrow><annotation encoding="application/x-tex">C = \frac{1}{T}\, Z^{\top} Z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">Z</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8991em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">⊤</span></span></span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.0715em;">Z</span></span></span></span></span></x-tex>
+
+      <p>The result, <x-tex tex="C"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span></x-tex>, is the table of correlations for every pair
+        of lanes.</p>
+
+      <p>Now picture a basket with some of every lane in it, and watch how much its
+        price swings from week to week. If the lanes are unrelated, their ups and
+        downs mostly cancel. If they move together, the swings pile up. The computer
+        finds the basket that swings the most, then the next one, and so on. Each
+        basket gets a score for how much it swings. (The math name for the basket is an
+        <em>eigenvector</em>. The score is its <em>eigenvalue</em>, which is the
+        variance of the basket.)</p>
+
+      <p>If no lanes are related, every basket&rsquo;s true score is 1. If
+        <x-tex tex="k"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></x-tex> lanes all have a true correlation of
+        <x-tex tex="\rho"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi></mrow><annotation encoding="application/x-tex">\rho</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span></span></span></span></x-tex> with each other, their basket&rsquo;s true score,
+        <x-tex tex="\lambda"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">λ</span></span></span></span></x-tex>, is</p>
+
+      <x-tex display tex="\lambda = 1 + (k-1)\,\rho"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>1</mn><mo>+</mo><mo stretchy="false">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mtext> </mtext><mi>ρ</mi></mrow><annotation encoding="application/x-tex">\lambda = 1 + (k-1)\,\rho</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">λ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">ρ</span></span></span></span></span></x-tex>
+
+      <p>Thirty lanes with a link of only 0.25 score 1 + 29 × 0.25 = 8.25. A link
+        that is easy to miss one pair at a time is loud as a group.</p>
+
+      <h2>Compare it with a random matrix</h2>
+
+      <p>How high does a basket have to score before you should believe it? To know that,
+        you need to see the scores when there is nothing to find.</p>
+
+      <p>So take a table the same size as yours, 104 weeks by 200 lanes, and fill it with
+        random numbers. That is a random matrix. It has no groups in it, so every high
+        score it gives you is luck.</p>
+
+      <p>You can&rsquo;t predict any single number in that table. But you can predict its scores.
+        Fill the table again and again, and the scores pile up in nearly the same shape
+        every time. In 1967 two mathematicians, Vladimir Marchenko and Leonid Pastur, worked
+        out that shape. For <x-tex tex="N"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span></x-tex> lanes and <x-tex tex="T"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span></x-tex> weeks,
+        with <x-tex tex="q = N/T"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mi>N</mi><mi mathvariant="normal">/</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">q = N/T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span></x-tex>, the height of the pile at a score of
+        <x-tex tex="\lambda"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">λ</span></span></span></span></x-tex> is</p>
+
+      <x-tex display tex="f(\lambda) = \frac{\sqrt{(\lambda_{+} - \lambda)(\lambda - \lambda_{-})}}{2 \pi q \lambda}"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>λ</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><msqrt><mrow><mo stretchy="false">(</mo><msub><mi>λ</mi><mo lspace="0em" rspace="0em">+</mo></msub><mo>−</mo><mi>λ</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>λ</mi><mo>−</mo><msub><mi>λ</mi><mo lspace="0em" rspace="0em">−</mo></msub><mo stretchy="false">)</mo></mrow></msqrt><mrow><mn>2</mn><mi>π</mi><mi>q</mi><mi>λ</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">f(\lambda) = \frac{\sqrt{(\lambda_{+} - \lambda)(\lambda - \lambda_{-})}}{2 \pi q \lambda}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal">λ</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.5104em;vertical-align:-0.8804em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.63em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mord mathnormal">λ</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.695em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.935em;"><span class="svg-align" style="top:-3.2em;"><span class="pstrut" style="height:3.2em;"></span><span class="mord" style="padding-left:1em;"><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2583em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">+</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">λ</span><span class="mclose">)</span><span class="mopen">(</span><span class="mord mathnormal">λ</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2583em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span><span style="top:-2.895em;"><span class="pstrut" style="height:3.2em;"></span><span class="hide-tail" style="min-width:1.02em;height:1.28em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.28em" viewBox="0 0 400000 1296" preserveAspectRatio="xMinYMin slice"><path d="M263,681c0.7,0,18,39.7,52,119
+c34,79.3,68.167,158.7,102.5,238c34.3,79.3,51.8,119.3,52.5,120
+c340,-704.7,510.7,-1060.3,512,-1067
+l0 -0
+c4.7,-7.3,11,-11,19,-11
+H40000v40H1012.3
+s-271.3,567,-271.3,567c-38.7,80.7,-84,175,-136,283c-52,108,-89.167,185.3,-111.5,232
+c-22.3,46.7,-33.8,70.3,-34.5,71c-4.7,4.7,-12.3,7,-23,7s-12,-1,-12,-1
+s-109,-253,-109,-253c-72.7,-168,-109.3,-252,-110,-252c-10.7,8,-22,16.7,-34,26
+c-22,17.3,-33.3,26,-34,26s-26,-26,-26,-26s76,-59,76,-59s76,-60,76,-60z
+M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.305em;"><span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></x-tex>
+
+      <p>and the pile starts and stops at</p>
+
+      <x-tex display tex="\lambda_{\pm} = \left(1 \pm \sqrt{q}\,\right)^2"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>λ</mi><mo lspace="0em" rspace="0em">±</mo></msub><mo>=</mo><msup><mrow><mo fence="true">(</mo><mn>1</mn><mo>±</mo><msqrt><mi>q</mi></msqrt><mtext> </mtext><mo fence="true">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\lambda_{\pm} = \left(1 \pm \sqrt{q}\,\right)^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9028em;vertical-align:-0.2083em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2583em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">±</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.244em;vertical-align:-0.2881em;"></span><span class="minner"><span class="minner"><span class="mopen delimcenter" style="top:0em;">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">±</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span></span></span><span style="top:-2.7119em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2881em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mclose delimcenter" style="top:0em;">)</span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9559em;"><span style="top:-3.2048em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></x-tex>
+
+      <p>The stopping point is what we need. For 200 lanes and 104 weeks,
+        <x-tex tex="\lambda_{+}"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mo lspace="0em" rspace="0em">+</mo></msub></mrow><annotation encoding="application/x-tex">\lambda_{+}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9028em;vertical-align:-0.2083em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2583em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">+</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span></span></span></span></x-tex> is 5.70. Call it the luck line. Random numbers
+        rarely score above it, so a basket in your table that does is worth believing. Below
+        it, you can&rsquo;t tell your basket from a random one.</p>
+
+      <pre data-from="lanes.py" data-def="standardize correlation noise_edge" tabindex="0" aria-label="Python: standardize, correlation and noise_edge"><code>def standardize(X):
+    return (X - X.mean(axis=0)) / X.std(axis=0)
+
+
+def correlation(X):
+    Z = standardize(X)
+    return Z.T @ Z / len(Z)
+
+
+def noise_edge(lanes, weeks):
+    <i>"""Largest eigenvalue that pure noise should produce (Marchenko-Pastur)."""</i>
+    return (1 + np.sqrt(lanes / weeks)) ** 2</code></pre>
+
+      <p>The four groups I hid are 30 California produce lanes, 25 on the Texas border,
+        20 around Midwest plants and 10 in the Pacific Northwest. Start with random numbers only, then add the groups and watch what comes out past
+        the line.</p>
+
+      <figure class="fig" data-fig="spectrum">
+        <p class="fig__title">Your table&rsquo;s scores against a random matrix</p>
+        <div class="fig__ctl" role="group" aria-label="What is in the data">
+          <label><input type="radio" name="sp" data-groups value="none"> Random numbers only</label>
+          <label><input type="radio" name="sp" data-groups value="groups" checked> Four real groups added</label>
+        </div>
+        <div class="fig__ctl">
+          <label>Weeks of history <input type="range" data-weeks min="78" max="520" step="2" value="104"> <output data-weeks-out>104</output></label>
+          <button type="button">Make another 200 lanes</button>
+        </div>
+        <div class="fig__plot" data-plot></div>
+        <p class="fig__read" data-read role="status"><noscript>With the four groups hidden in 104 weeks, three baskets pass 5.70.</noscript></p>
+        <figcaption>Each dot is one basket, and a taller pile means more baskets with that
+          score. The curve is the shape the formula predicts for a random matrix. Scores of exactly zero, which show up when there are
+          more lanes than weeks, are left off.</figcaption>
+      </figure>
+
+      <p>With two years of data, three groups usually clear the line. Luck pushes
+        measured scores up, so even the Midwest, with a true score of 4.8, makes it. The
+        Pacific Northwest has only ten lanes and a weak link of 0.12. Its true score is
+        about 2, and it gets lost in the pile. The line isn&rsquo;t perfect. A table of random numbers still gets one basket past it in
+        about 8 tries out of 100.</p>
+
+      <h2>Clean up the correlations</h2>
+
+      <p>We now know there are groups in the data. That doesn&rsquo;t help you much yet,
+        because you still can&rsquo;t tell which pairs to trust. The table holds the same
+        19,900 correlations it started with, and with two years of data a typical one is
+        off by about 0.1, up or down.</p>
+
+      <p>That is enough to put pairs in the wrong order. Two produce lanes with a true link of 0.25 can show 0.11. Two lanes with nothing in
+        common can show 0.3. Sort the 19,900 pairs and the fake one lands around number
+        230. The real one is down around number 3,330, where nobody will look. If you use that list to decide
+        which lanes are risky to hold together, you worry about the wrong lanes and miss
+        the ones that can hurt you.</p>
+
+      <p>The baskets give us a way out. The table is really all 200 baskets added
+        together, each one counted by its score:</p>
+
+      <x-tex display tex="C = \sum_{k} \lambda_k\, v_k v_k^{\top}"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mo>=</mo><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>λ</mi><mi>k</mi></msub><mtext> </mtext><msub><mi>v</mi><mi>k</mi></msub><msubsup><mi>v</mi><mi>k</mi><mi mathvariant="normal">⊤</mi></msubsup></mrow><annotation encoding="application/x-tex">C = \sum_{k} \lambda_k\, v_k v_k^{\top}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.3521em;vertical-align:-1.3021em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8479em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.3021em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8991em;"><span style="top:-2.453em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">⊤</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span></span></span></span></span></x-tex>
+
+      <p>Here &Sigma; means &ldquo;add up,&rdquo; <x-tex tex="v_k"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">v_k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></x-tex> is a basket and
+        <x-tex tex="\lambda_k"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">\lambda_k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></x-tex> is its score. Only three of those baskets beat the
+        luck line. The other 197 score no better than baskets from a random matrix, and they do most of
+        the scrambling. So
+        keep the three as they are, and give all the others the same score, their average
+        <x-tex tex="\bar{\lambda}"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>λ</mi><mo>ˉ</mo></mover></mrow><annotation encoding="application/x-tex">\bar{\lambda}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8312em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8312em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">λ</span></span><span style="top:-3.2634em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.25em;"><span class="mord">ˉ</span></span></span></span></span></span></span></span></span></span></x-tex>, so that none of them stands out:</p>
+
+      <x-tex display tex="\tilde{C} = \sum_{\lambda_k &gt; \lambda_{+}} \lambda_k\, v_k v_k^{\top} \; + \; \bar{\lambda} \sum_{\lambda_k \le \lambda_{+}} v_k v_k^{\top}"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>C</mi><mo>~</mo></mover><mo>=</mo><munder><mo>∑</mo><mrow><msub><mi>λ</mi><mi>k</mi></msub><mo>&gt;</mo><msub><mi>λ</mi><mo lspace="0em" rspace="0em">+</mo></msub></mrow></munder><msub><mi>λ</mi><mi>k</mi></msub><mtext> </mtext><msub><mi>v</mi><mi>k</mi></msub><msubsup><mi>v</mi><mi>k</mi><mi mathvariant="normal">⊤</mi></msubsup><mtext>  </mtext><mo>+</mo><mtext>  </mtext><mover accent="true"><mi>λ</mi><mo>ˉ</mo></mover><munder><mo>∑</mo><mrow><msub><mi>λ</mi><mi>k</mi></msub><mo>≤</mo><msub><mi>λ</mi><mo lspace="0em" rspace="0em">+</mo></msub></mrow></munder><msub><mi>v</mi><mi>k</mi></msub><msubsup><mi>v</mi><mi>k</mi><mi mathvariant="normal">⊤</mi></msubsup></mrow><annotation encoding="application/x-tex">\tilde{C} = \sum_{\lambda_k &gt; \lambda_{+}} \lambda_k\, v_k v_k^{\top} \; + \; \bar{\lambda} \sum_{\lambda_k \le \lambda_{+}} v_k v_k^{\top}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9202em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9202em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span><span style="top:-3.6023em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1667em;"><span class="mord">~</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.4939em;vertical-align:-1.4439em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8479em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.3488em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1512em;"><span></span></span></span></span></span></span><span class="mrel mtight">&gt;</span><span class="mord mtight"><span class="mord mathnormal mtight">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2737em;"><span style="top:-2.357em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mtight">+</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2025em;"><span></span></span></span></span></span></span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.4439em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8991em;"><span style="top:-2.453em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">⊤</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.4939em;vertical-align:-1.4439em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8312em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">λ</span></span><span style="top:-3.2634em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.25em;"><span class="mord">ˉ</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8479em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.3488em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1512em;"><span></span></span></span></span></span></span><span class="mrel mtight">≤</span><span class="mord mtight"><span class="mord mathnormal mtight">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2737em;"><span style="top:-2.357em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mtight">+</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2025em;"><span></span></span></span></span></span></span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.4439em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8991em;"><span style="top:-2.453em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">⊤</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span></span></span></span></span></x-tex>
+
+      <p>Why not delete the 197? Each lane also has ups and downs of its own, and deleting
+        them would pretend it doesn&rsquo;t. The last two lines of the code rescale the result so
+        each lane still matches itself perfectly.</p>
+
+      <pre data-from="lanes.py" data-def="clean" tabindex="0" aria-label="Python: clean"><code>def clean(C, edge):
+    <i>"""Keep the eigenvalues past the edge. Flatten the rest to their average."""</i>
+    values, vectors = np.linalg.eigh(C)
+    noise = values &lt;= edge
+    values[noise] = values[noise].mean()
+    cleaned = (vectors * values) @ vectors.T
+    scale = np.sqrt(np.diag(cleaned))
+    return cleaned / np.outer(scale, scale)</code></pre>
+
+      <figure class="fig" data-fig="clean">
+        <p class="fig__title">The same correlations before and after</p>
+        <div class="fig__pair fig__pair--even">
+          <div><p class="fig__sub">Before</p><canvas data-raw role="img" aria-label="Heat map of raw correlations between 200 lanes. Faint squares for the real groups, lost in speckle everywhere else."></canvas></div>
+          <div><p class="fig__sub">After</p><canvas data-clean role="img" aria-label="Heat map of the cleaned correlations. Three clear squares, faint streaks beside them, and little else."></canvas></div>
+        </div>
+        <div class="fig__key" aria-hidden="true">0 <span style="background:linear-gradient(90deg,#f6f5f2,#002fa7)"></span> 0.4 or more, up or down</div>
+        <div class="fig__ctl"><button type="button">Shuffle the lanes, the way a spreadsheet has them</button></div>
+        <p class="fig__read" data-read role="status"><noscript>This figure is drawn by JavaScript. Before cleaning, three faint squares are lost in speckle. After, the squares stand nearly alone.</noscript></p>
+      </figure>
+
+      <p>Now look at those two pairs again. The produce lanes that showed only 0.11 both move
+        with the same 28 other produce lanes, and the cleaned table counts that. They climb
+        from about number 3,330 to about 580. The fake pair has no group behind it, and it falls
+        from about 230 to about 3,120.</p>
+
+      <figure class="fig" data-fig="list">
+        <p class="fig__title">How much of your list is real</p>
+        <div class="fig__plot" data-plot><noscript>This figure is drawn by JavaScript. Share of the list that is real at 100, 250, 500 and 1,200 pairs: raw 95%, 89%, 77%, 52%. Cleaned 100%, 100%, 99%, 74%.</noscript></div>
+        <figcaption>Pairs are sorted from the highest correlation down. Average of 200
+          made-up two-year histories, with 970 real pairs out of 19,900.</figcaption>
+      </figure>
+
+      <p>These lanes have no national market yet, so both lists do better here than in my
+        opening test. Count only pairs that move in the same direction,
+        and the 0.3 rule lists about 221, of which 19 are false. Take the same number from the cleaned table and, on average,
+        fewer than one is false.</p>
+
+      <h2>Real rates are messier</h2>
+
+      <p>Those lanes were tidy. Real rates cause three problems, and each has a
+        fix.</p>
+
+      <p>The first is drift. This week&rsquo;s rate is mostly last week&rsquo;s rate, so
+        two unrelated lanes can wander the same way for months. When I carried 80% of
+        each week into the next, 200 unrelated lanes produced 2,679 pairs past 0.3.
+        Using the change from week to week brought that down to 51.</p>
+
+      <p>The second is loud weeks. In a storm or a holiday week every lane jumps, each in
+        its own direction, and the method mistakes that for a link. So divide each week by how spread out the lanes were that week (the standard
+        deviation).</p>
+
+      <p>The third is the market. When trucks get scarce almost every rate goes up, and
+        that drowns out the groups. The obvious fix is to subtract the average of all
+        your lanes, but some lanes follow the market more closely than others, so in my test it
+        didn&rsquo;t help. Take the market out of each lane by as much as that lane
+        follows it.</p>
+
+      <p>The 5.70 line comes from tidy random numbers, and real rates aren&rsquo;t tidy even when
+        they are unrelated. So make the random matrix out of your own data. Slide each lane by a different number of weeks, and run about half of them
+        backward. Each lane keeps its own history, but the links between lanes are gone,
+        so any high score left is luck. Do that a hundred times, write down the top score each time, and draw the line
+        where only 5 of the 100 land above it.</p>
+
+      <p>Then I made lanes with all three problems at once and asked each method for the 500 pairs that move together most.</p>
+
+      <table>
+        <caption>How many of the 500 have a real link beyond the market. Average of 100
+          made-up histories.</caption>
+        <thead><tr><th scope="col">What you do to the weekly changes</th><th scope="col">Real</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Nothing, just sort the correlations</th><td>25%</td></tr>
+          <tr><th scope="row">Subtract the average of all lanes</th><td>22%</td></tr>
+          <tr><th scope="row">Fix the loud weeks and the market</th><td>58%</td></tr>
+          <tr><th scope="row">Fix both, then clean the table</th><td>98%</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Try it on your lanes</h2>
+
+      <pre data-from="lanes.py" data-def="recipe" tabindex="0" aria-label="Python: recipe"><code>def recipe(changes, rng):
+    <i>"""Weekly rate changes in, one row per week and one column per lane.
+    Lanes are numbered from zero in the lists that come back."""</i>
+    changes = np.asarray(changes, dtype=float)
+    if not np.isfinite(changes).all() or (changes.std(axis=0) == 0).any():
+        raise ValueError("fill the gaps and drop any lane that never moves")
+    X = take_out_market(steady_weeks(changes))
+    edge, pair_line = shuffled_lines(X, rng)
+    C = correlation(X)
+    groups = int((np.linalg.eigvalsh(C) &gt; edge).sum())
+    a, b = np.triu_indices(len(C), 1)
+    best_first = np.argsort(-clean(C, edge)[a, b])
+    pairs = np.column_stack([a, b])[best_first]
+    couples = np.argwhere(np.triu(C, 1) &gt; pair_line)
+    return pairs, groups, couples</code></pre>
+
+      <details>
+        <summary>Show the three steps it calls</summary>
+        <pre data-from="lanes.py" data-def="steady_weeks take_out_market shuffled_lines" tabindex="0" aria-label="Python: steady_weeks, take_out_market and shuffled_lines"><code>def steady_weeks(X):
+    <i>"""Divide each week by its own spread across lanes, so one wild week
+    cannot pass for a relationship."""</i>
+    Z = standardize(X)
+    return Z / Z.std(axis=1, keepdims=True)
+
+
+def take_out_market(X):
+    <i>"""Remove the biggest shared swing, from each lane by as much as that
+    lane follows it."""</i>
+    Z = standardize(X)
+    market = np.linalg.eigh(Z.T @ Z)[1][:, -1:]
+    return Z - (Z @ market) @ market.T
+
+
+def shuffled_lines(X, rng, tries=100):
+    <i>"""Two lines made from your own data: the largest eigenvalue, and the
+    largest single correlation, that luck should produce. Slide each lane by
+    a different number of weeks and run about half of them backward. Their
+    histories survive, their links do not."""</i>
+    weeks, lanes = X.shape
+    top, pair = [], []
+    for _ in range(tries):
+        slide = np.concatenate([rng.permutation(2 * weeks)
+                                for _ in range(lanes // (2 * weeks) + 1)])[:lanes]
+        rows = (np.arange(weeks)[:, None] + slide) % weeks
+        rows = np.where(slide &lt; weeks, rows, rows[::-1])
+        C = correlation(X[rows, np.arange(lanes)])
+        top.append(np.linalg.eigvalsh(C)[-1])
+        pair.append(np.abs(C[slide[:, None] != slide]).max())
+    return np.quantile(top, 0.95), np.quantile(pair, 0.95)</code></pre>
+      </details>
+
+      <ol>
+        <li>Run <code>pairs, groups, couples = recipe(changes, np.random.default_rng(0))</code>.
+          <code>changes</code> is your table of weekly rate changes, one row per week and
+          one column per lane. Fill any gaps, or drop the lanes that have them.</li>
+        <li>Check that there is a market to take out. In
+          <code>np.linalg.eigh(correlation(steady_weeks(changes)))[1][:, -1]</code>,
+          nearly every number should have the same sign. If not, remove
+          <code>take_out_market</code>, or you will throw away your best group. If your
+          market is weak, this step can take part of a real group with it.</li>
+        <li>If <code>groups</code> is above zero, read <code>pairs</code> from the top. It
+          lists every pair of lanes, the ones that move together most first. If
+          <code>groups</code> is zero, skip it.</li>
+        <li>Read <code>couples</code> either way. Two lanes that match closely but belong to
+          no group can disappear when the table is cleaned, and this list catches the
+          strong ones.</li>
+        <li>Ask why the lanes at the top belong together. If nobody on your team can say,
+          be suspicious.</li>
+      </ol>
+
+      <h2>What it won&rsquo;t do</h2>
+
+      <p>It misses small, weak groups. On the tidy lanes, not one Pacific Northwest pair
+        made the cleaned top 500. If you already have a region in mind, test fewer
+        lanes. With those ten in a tidy table of 40, a group showed up 70% of the time,
+        against about 5% when nothing was related. Choose the 40 from a map before you
+        look at the correlations, and take the market out using all 200 first.</p>
+
+      <p>It still gets fooled. On messy lanes with no links beyond the market, it reported
+        a false group or a false couple in 8 tries out of 100.</p>
+
+      <p>It can get the market wrong. If one group holds close to half of your lanes or more, the
+        market step can mistake that group for the market, and unrelated lanes rise to the
+        top of the list. It also assumes each lane follows the market about as closely all
+        the way through. If that changed partway, run each period on its own.</p>
+
+      <p>It won&rsquo;t find you a hedge. The market has been taken out, so two lanes that move
+        in opposite ways here can still both get expensive when trucks are scarce.</p>
+
+      <p>It won&rsquo;t pick your mix of lanes. I also cleaned the plain correlations, market
+        and all, and used them to choose how much to spend on each lane so the total cost
+        swings least. That did no better than skipping the cleaning.</p>
+
+      <p>And all of this is made-up data, with groups that are neater than yours will
+        be.</p>
+
+      <p>The script behind every test here is <a href="lanes.py">lanes.py</a>. It
+        needs only NumPy and takes about a minute. Its output is in
+        <a href="results.json">results.json</a>.</p>
+
+      <details data-script>
+        <summary>Read the whole script here</summary>
+        <pre tabindex="0" aria-label="Python: the whole script"></pre>
+      </details>
+
+      <h2>Sources</h2>
+      <ul class="mx-refs">
+        <li>Cohen, <a href="https://doi.org/10.4324/9780203771587">Statistical Power Analysis for the Behavioral Sciences</a>, second edition, 1988. The source of the 0.3 rule of thumb.</li>
+        <li>Marchenko and Pastur, <a href="https://doi.org/10.1070/SM1967v001n04ABEH001994">Distribution of eigenvalues for some sets of random matrices</a>, Mathematics of the USSR-Sbornik, 1967. The math behind the luck line.</li>
+        <li>Laloux, Cizeau, Bouchaud and Potters, <a href="https://doi.org/10.1103/PhysRevLett.83.1467">Noise dressing of financial correlation matrices</a>, Physical Review Letters, 1999. The same idea on stocks, and <a href="https://arxiv.org/abs/cond-mat/9810255">free to read</a>.</li>
+        <li>Bun, Bouchaud and Potters, <a href="https://arxiv.org/abs/1610.08104">Cleaning large correlation matrices: tools from random matrix theory</a>, Physics Reports, 2017. Better ways to clean, once this one makes sense.</li>
+      </ul>
+
+    </article>
+  </div>
+  <footer class="wr-foot">
+    <p class="wr-share"><button type="button" data-share>[ share this ]</button> <span class="wr-share__status" data-share-status role="status"></span></p>
+    <p class="wr-more"><a href="../">[ all writing ]</a> <a href="../feed.xml">[ rss ]</a></p>
+  </footer>
+</main>
+<script src="../share.js" defer></script>
+<script src="../math/spectrum.js" defer></script>
+<script src="figures.js" defer></script>
+</body>
+</html>
