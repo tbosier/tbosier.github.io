@@ -14,11 +14,17 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
   margin: 0;
+  container: page / inline-size;
 }
 main {
   width: min(39rem, 89%);
-  margin: clamp(2.5rem, 18vh, 14rem) auto 6rem;
+  margin: clamp(2.5rem, 18vh, 14rem) auto 3rem;
   font-size: 1.375rem;
 }
 header {
@@ -35,7 +41,7 @@ header {
   overflow: hidden;
   width: 100%;
 }
-img {
+.portrait img {
   display: block;
   width: 128%;
   height: auto;
@@ -104,6 +110,56 @@ dl {
   display: grid;
   grid-template-columns: max-content 1fr;
   gap: 0.83rem 1.625rem;
+}
+/* The cats go under the project list, or in the right-hand margin when it has room for them.
+   This asks the body for its width, not the screen: a media query ignores enlarged text. */
+.cats {
+  position: relative;
+  container-type: inline-size;
+  width: min(20rem, 80%);
+  margin: auto max(5.5%, (100% - 39rem) / 2) 0 auto;
+}
+.cats img,
+.cats svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* Sized to fit between the edge of the drawing and the cat tree's post. */
+.cats figcaption {
+  position: absolute;
+  top: 78%;
+  left: 2%;
+  right: 20%;
+  color: #a6b1c0;
+  font-size: min(1.125rem, 6.5cqi);
+}
+.cats button {
+  position: absolute;
+  inset: 0 0 22%;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.cats button:focus-visible {
+  outline: 2px solid #ffca82;
+  outline-offset: -2px;
+}
+@container page (min-width: 78rem) {
+  main {
+    margin-bottom: 6rem;
+  }
+  .cats {
+    --gutter: calc((100% - 39rem) / 2);
+    position: absolute;
+    right: max(2rem, var(--gutter) - 28.5rem);
+    bottom: 0;
+    width: min(22.5rem, var(--gutter) - 3.5rem);
+    margin: 0;
+  }
 }
 @media (max-width: 43rem) {
   main {

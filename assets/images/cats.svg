@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="440" viewBox="0 0 360 440" fill="none">
+  <defs>
+    <!-- Dimitri is a flame point: cream, warming to orange at the face, paws and tail -->
+    <radialGradient id="mask" cx="0" cy="4" r="27" gradientUnits="userSpaceOnUse">
+      <stop offset=".3" stop-color="#d98550"/><stop offset=".95" stop-color="#f4e4cc"/>
+    </radialGradient>
+    <linearGradient id="arm" x1="0" y1="104" x2="0" y2="164" gradientUnits="userSpaceOnUse">
+      <stop offset=".35" stop-color="#efdcc1"/><stop offset=".9" stop-color="#d98550"/>
+    </linearGradient>
+    <linearGradient id="leg" x1="298" y1="0" x2="346" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset=".25" stop-color="#f4e4cc"/><stop offset=".85" stop-color="#d98550"/>
+    </linearGradient>
+    <path id="head" d="M-26 2C-27-7-25-13-22-17L-22-32C-21.5-36-18.5-36-16-34L-6-24C-2-25 2-25 6-24L16-34C18.5-36 21.5-36 22-32L22-17C25-13 27-7 26 2C25 15 14 21 0 21C-14 21-25 15-26 2Z"/>
+    <clipPath id="louie-head"><use href="#head"/></clipPath>
+    <path id="louie-shape" d="M126 346C120 300 146 266 184 262C216 259 238 292 230 346Z"/>
+    <clipPath id="louie-clip"><use href="#louie-shape"/></clipPath>
+    <path id="ham-shape" d="M43.7 331Q39 332.5 36.1 336.5Q33.7 324.6 34.5 314.6Q30.1 313.2 27.4 315.5Q31.5 301.9 35.9 291.9Q32.9 290 31 291.2Q36.2 281.2 41.7 274.1Q39.3 271.1 37.8 271.8Q45.3 263.2 53.6 258.3Q53 253.6 52.9 253Q63.1 248 73.3 246.3Q77.2 240.5 81.4 237.5Q89.4 239.4 97.2 242.3Q104.2 238.5 110.9 238Q113.6 241.8 116.5 246.2Q126.7 246.4 135.4 252.4Q134.1 253.6 133.4 257.3Q141 260.9 146.8 268.5Q144.8 268.4 143.3 270.5Q150.7 279.2 155.3 292.1Q151.9 290.7 149.3 292.6Q154 300.9 156.7 312.6Q153.1 310.2 150.1 311.3Q153.3 320.9 152 332.7Q148.3 329.7 144.9 329.8Q140 336.6 133.8 341.6Q130 338.3 126.2 336.5Q120.7 341 115 344Q109.9 340.6 104.9 338Q98.5 341.2 92.2 343.2Q85.5 340.1 78.9 337.6Q74.1 341.8 69.6 344.7Q64.3 339.7 59.1 335.6Q55.3 339.4 52.2 342.9Q47.8 336.3 43.7 331Z"/>
+    <clipPath id="ham-clip"><use href="#ham-shape"/></clipPath>
+    <path id="ham-tail" d="M28 302.4Q25.2 300.7 23.5 301.8Q27.7 293.5 33.5 288.6Q35.6 284.9 38 283Q42.1 284.4 46.2 286.7Q53.4 288.8 58.6 295.3Q56.7 295 55.3 296.8Q61.4 299.4 67.2 304.8Q65.7 304.8 64.7 306.7Q72.5 309.4 80.8 314.1Q80.2 314.7 80.1 317.1Q85.2 316.4 90.3 317Q91.8 318.8 93.6 320.9Q97.4 319.1 101.3 317.9Q105.7 319.5 110.2 320.8Q114 317.8 117.8 316.4Q120.4 319.2 123.1 321.8Q129.7 320.2 136 321.3Q137.5 324 138.6 328.1Q138.7 335 135.4 341.6Q133.4 338.3 131.5 337.3Q126.5 341.6 120.9 345.1Q117.6 343.2 114.3 342.2Q110.4 345.1 106.5 347.1Q103.1 345 99.6 343.4Q96.3 346.2 93.1 348Q89.7 345.2 86.3 343Q82.7 345.1 79.4 346.6Q75 343.3 70.7 340.7Q67.3 343.2 64.4 345.5Q59.8 340.4 55.4 336.5Q53 338.4 51.3 341.1Q47.8 335 44.7 330.3Q42.3 331.3 40.8 333.5Q36.9 324.6 33.6 317.4Q30.5 317.9 28.6 320.2Q27.3 310.4 28 302.4Z"/>
+    <clipPath id="ham-tail-clip"><use href="#ham-tail"/></clipPath>
+  </defs>
+  <style>
+    .breathe { animation: breathe 3.6s ease-in-out infinite; }
+    .nod { animation: nod 3.6s ease-in-out infinite; }
+    .louie { animation-duration: 3.1s; }
+    .hamlet { animation-duration: 4.3s; }
+    .dimitri { animation-duration: 3.7s; }
+    @keyframes breathe { 0%, 100% { transform: none; } 42% { transform: scale(1.012, 1.05); } 55% { transform: scale(1.012, 1.05); } }
+    @keyframes nod { 0%, 100% { transform: none; } 48% { transform: translateY(-1.6px); } 60% { transform: translateY(-1.6px); } }
+    .twitch { animation: twitch 14s linear infinite; }
+    @keyframes twitch { 0%, 62%, 63.5%, 65%, 68%, 100% { transform: none; } 62.7%, 64.2%, 66% { transform: rotate(7deg); } }
+    /* The page asks for cats.svg#still when someone wants less motion, in case the media query below is not passed on to a picture */
+    #still:target * { animation: none; }
+    @media (prefers-reduced-motion: reduce) { #still * { animation: none; } }
+  </style>
+
+  <g id="still" transform="translate(0 -30)">
+  <!-- window -->
+  <g stroke="#434b56" stroke-width="1.5">
+    <path fill="#171e29" d="M20 40H250V350H20Z"/>
+    <path d="M28 48H242V350M28 48V350M135 48V350M28 190H242"/>
+  </g>
+  <path fill="#fff3d9" d="M84 84a19 19 0 1 0 12 32a16 16 0 0 1-12-32Z"/>
+  <g fill="#a6b1c0"><circle cx="52" cy="152" r="1.2"/><circle cx="112" cy="70" r="1"/><circle cx="118" cy="160" r="1.3"/><circle cx="160" cy="72" r="1.2"/><circle cx="46" cy="222" r="1"/><circle cx="216" cy="216" r="1.3"/><circle cx="170" cy="206" r=".9"/></g>
+  <path fill="#11151b" stroke="#434b56" stroke-width="1.5" d="M6 350H264V360H6Z"/>
+
+  <!-- cat tree -->
+  <g stroke="#434b56" stroke-width="1.5">
+    <path fill="#1b222d" d="M292 134H314V456H292Z"/>
+    <path d="M292 150l22-7M292 158l22-7M292 166l22-7M292 174l22-7M292 182l22-7M292 190l22-7M292 198l22-7M292 206l22-7M292 214l22-7M292 222l22-7M292 230l22-7M292 238l22-7M292 246l22-7M292 254l22-7M292 262l22-7M292 270l22-7M292 278l22-7M292 286l22-7M292 294l22-7M292 302l22-7M292 310l22-7M292 318l22-7M292 326l22-7M292 334l22-7M292 342l22-7M292 350l22-7M292 358l22-7M292 366l22-7M292 374l22-7M292 382l22-7M292 390l22-7M292 398l22-7M292 406l22-7M292 414l22-7M292 422l22-7M292 430l22-7M292 438l22-7M292 446l22-7"/>
+    <path fill="#222a36" d="M246 456H356V469H246ZM186 122H350V134H186Z"/>
+  </g>
+
+  <!-- bed, back rim -->
+  <ellipse cx="133" cy="318" rx="106" ry="26" fill="#2b3a4b"/>
+
+  <!-- Hamlet: long hair, brown and black tabby -->
+  <g class="breathe hamlet" style="transform-origin: 92px 340px">
+    <use href="#ham-shape" fill="#5f4837"/>
+    <g clip-path="url(#ham-clip)" stroke="#2a201a" stroke-width="7" stroke-linecap="round">
+      <path d="M46 268C50 282 50 296 46 310M62 250C68 266 69 284 65 304M80 240C86 252 88 268 86 284"/>
+    </g>
+  </g>
+  <!-- legs, eyelids, yawn and tongue stay tucked away until assets/js/cats.js moves them -->
+  <g class="nod louie">
+    <g id="legF" stroke-linecap="round"><path stroke="#e6944a"/><path stroke="#f8f0e2"/></g>
+  </g>
+  <!-- Louie: orange and white -->
+  <g class="breathe louie" style="transform-origin: 180px 340px">
+    <use href="#louie-shape" fill="#d27b33"/>
+    <g clip-path="url(#louie-clip)">
+      <path id="louie-white" fill="#f8f0e2" d="M120 350C116 306 134 290 158 292C184 294 192 320 188 350Z"/>
+      <path id="louie-stripes" stroke="#ad5c1f" stroke-width="6" stroke-linecap="round" d="M196 256C204 268 206 284 202 298M213 262C221 276 222 292 217 306M228 278C234 290 234 304 229 318"/>
+    </g>
+  </g>
+
+  <!-- bed, front rim, with Hamlet's tail and Louie's paw over it -->
+  <path fill="#4d6580" d="M27 312C34 326 80 331 133 331C186 331 232 326 239 312C248 328 242 349 226 349H40C24 349 18 328 27 312Z"/>
+  <use href="#ham-tail" fill="#75593f"/>
+  <g clip-path="url(#ham-tail-clip)" stroke="#2a201a" stroke-width="7">
+    <path d="M30 312C40 310 48 302 52 288M54 338C60 330 66 322 68 308M78 346C82 336 85 328 85 314M102 348C104 338 105 330 104 316"/>
+    <path stroke-width="24" d="M134 308C128 322 128 334 134 348"/>
+  </g>
+  <g class="nod louie">
+    <g id="legN" stroke-linecap="round"><path stroke="#e6944a"/><path stroke="#f8f0e2"/></g>
+    <path id="arm2" stroke="#f8f0e2" stroke-linecap="round"/>
+    <path id="arm1" stroke="#f8f0e2" stroke-width="14" stroke-linecap="round" d="M172 318C168 328 162 332 152 332"/>
+    <path id="toes" stroke="#cdbfa9" stroke-width="1.5" stroke-linecap="round" d="M147 330h5M147 334.5h5"/>
+  </g>
+
+  <g class="nod louie"><g id="louie-face" transform="translate(163 277) rotate(-13)">
+    <path fill="#e6944a" d="M-26 2C-27-7-25-13-22-17L-22-32C-21.5-36-18.5-36-16-34L-6-24C-2-25 2-25 6-24L16-34C18.5-36 21.5-36 22-32L22-17C25-13 27-7 26 2C25 15 14 21 0 21C-14 21-25 15-26 2Z"/>
+    <g clip-path="url(#louie-head)">
+      <path fill="#f8f0e2" d="M0-17C3-6 5 0 13 5C21 10 19 25 0 25C-19 25-21 10-13 5C-5 0-3-6 0-17Z"/>
+      <path stroke="#bf6824" stroke-width="2.6" stroke-linecap="round" d="M-8-25l1.5 8M8-25l-1.5 8M-14-22l2.5 6M14-22l-2.5 6M-28 3l8 1M28 3l-8 1"/>
+    </g>
+    <path fill="#f0b6a0" d="M-19-29L-18-20L-11-23ZM19-29L18-20L11-23Z"/>
+    <path stroke="#4a2a16" stroke-width="1.8" stroke-linecap="round" d="M-17 1q4.5 4.5 9 0M8 1q4.5 4.5 9 0M0 10q-2 3.5-5 2M0 10q2 3.5 5 2"/>
+    <g id="yawn" transform="scale(0)"><ellipse cy="6" rx="5" ry="6" fill="#6b2a26"/><ellipse cy="9" rx="3.2" ry="2.6" fill="#e8877f"/></g>
+    <path fill="#d9786c" d="M-2.6 6.5H2.6L0 10Z"/>
+  </g></g>
+
+  <g class="nod hamlet"><g id="hamlet-face" transform="translate(106 264) rotate(10) scale(1.14)">
+    <path fill="#75593f" d="M-25-4C-26-14-25-25-23-35C-16-31-9-25-5-19ZM25-4C26-14 25-25 23-35C16-31 9-25 5-19Z"/>
+    <path fill="#b8917a" d="M-20.5-28C-21-23-21-19-20-14L-10-21C-13-24-17-26-20.5-28ZM20.5-28C21-23 21-19 20-14L10-21C13-24 17-26 20.5-28Z"/>
+    <path fill="#75593f" d="M-24.5-30C-25-35-25.5-38-27-42C-22-39-20-36-19-32ZM24.5-30C25-35 25.5-38 27-42C22-39 20-36 19-32Z"/>
+    <path fill="#75593f" d="M-24.3 -9.6Q-24.3 -10.1 -24.3 -10.3Q-22 -14.8 -19.1 -18.4Q-18.6 -19.1 -18.1 -19.5Q-15.6 -20.9 -12.9 -21.7Q-10.7 -22.2 -8.6 -22.6Q-5.5 -22.9 -2.5 -23Q1 -23.1 4.6 -23Q7.6 -22.7 10.7 -22.2Q14.4 -21.3 17.9 -19.6Q18.7 -18.9 19.5 -17.9Q22.3 -14.2 24.4 -9.9Q24.4 -9.6 24.5 -9.1Q27.4 -5.9 29.6 -1.1Q28.5 -1.5 27.6 -0.7Q30.9 4.8 31.3 12.2Q28.8 10.3 26.6 10.6Q26.6 16.4 24.7 23Q22.4 19.7 20.4 18.7Q18.3 23.7 15.5 28.4Q13.2 24.6 10.9 22.6Q8.6 24.8 6.1 26.5Q4.2 25 2.2 23.9Q-0.5 25.7 -3.1 26.7Q-6.1 24.7 -9.1 23Q-11.4 25.1 -13.3 27.3Q-16.1 23 -18.8 19.7Q-21.1 21 -22.5 23.5Q-25 16.8 -26.4 11.2Q-29.3 11.1 -31.1 13Q-30.1 5.5 -27.8 0.1Q-28.8 -0.9 -29.5 -0.5Q-27 -5.6 -24.3 -9.6Z"/>
+    <path fill="#a88a66" d="M-20 2C-19-4-9-5-6 1C-5 6-18 8-20 2ZM20 2C19-4 9-5 6 1C5 6 18 8 20 2Z"/>
+    <path fill="#b39777" d="M0 3C7 3 14 8 13 15C12 21 6 23 0 23C-6 23-12 21-13 15C-14 8-7 3 0 3Z"/>
+    <path stroke="#2a201a" stroke-width="2.6" stroke-linecap="round" d="M0-21v10M-6-21l1.5 8M6-21l-1.5 8M-13-19l2.5 7M13-19l-2.5 7M-28 2l8 0M28 2l-8 0M-28 9l9-1.5M28 9l-9-1.5"/>
+    <path id="tongue" fill="#e8877f"/>
+    <g id="eyes"><path fill="#d3b65c" d="M-17 1Q-12.5 5.5-8 1Q-12.5 5.5-17 1ZM8 1Q12.5 5.5 17 1Q12.5 5.5 8 1Z" stroke="#1d1511" stroke-width="1.8" stroke-linejoin="round"/><ellipse rx="2.4" ry="0" fill="#1d1511"/><ellipse rx="2.4" ry="0" fill="#1d1511"/></g>
+    <path stroke="#1d1511" stroke-width="1.8" stroke-linecap="round" d="M0 11q-2 3.5-5 2M0 11q2 3.5 5 2"/>
+    <path fill="#8d4f43" d="M-2.8 7H2.8L0 11Z"/>
+  </g></g>
+
+  <!-- Dimitri, zonked -->
+  <path stroke="#d98550" stroke-width="8" stroke-linecap="round" d="M312 116C330 124 334 146 328 164C324 178 330 188 338 186"/>
+  <path stroke="url(#leg)" stroke-width="14" stroke-linecap="round" d="M296 102C312 96 326 92 340 82"/>
+  <g class="breathe dimitri" style="transform-origin: 250px 122px">
+    <g class="twitch" style="transform-origin: 222px 92px">
+      <path stroke="#f4e4cc" stroke-width="12" stroke-linecap="round" d="M222 92C222 78 226 70 232 64"/>
+      <path stroke="#d98550" stroke-width="12" stroke-linecap="round" d="M232 64q5-3 8 1"/>
+    </g>
+    <path fill="#f4e4cc" d="M182 110C184 90 214 78 248 78C284 78 316 88 316 106C316 117 308 122 296 122H204C190 122 181 120 182 110Z"/>
+  </g>
+  <path stroke="url(#leg)" stroke-width="15" stroke-linecap="round" d="M294 112C310 110 326 112 342 116"/>
+  <path stroke="url(#arm)" stroke-width="13" stroke-linecap="round" d="M214 110C206 122 208 142 211 162"/>
+  <g class="nod dimitri"><g transform="translate(168 116) rotate(166)">
+    <use href="#head" fill="#d98550"/>
+    <path fill="url(#mask)" d="M-26 2C-27-7-25-13-22-17C-14-25 14-25 22-17C25-13 27-7 26 2C25 15 14 21 0 21C-14 21-25 15-26 2Z"/>
+    <path fill="#f0b6a0" d="M-19-29L-18-20L-11-23ZM19-29L18-20L11-23Z"/>
+    <path fill="#e8877f" d="M-2.5 11.5h5v5a2.5 2.5 0 0 1-5 0Z"/>
+    <path stroke="#4a2a16" stroke-width="1.8" stroke-linecap="round" d="M-16 1q4.5 4.5 9 0M7 1q4.5 4.5 9 0M0 10q-2 3.5-5 2M0 10q2 3.5 5 2"/>
+    <path fill="#c9655c" d="M-2.6 6.5H2.6L0 10Z"/>
+  </g></g>
+  </g>
+</svg>
