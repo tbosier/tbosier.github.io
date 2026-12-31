@@ -22,6 +22,8 @@ assets/js/system/     The decision engine: world, forecast, price, commit,
 assets/js/home/       Simulator UI with kit.js (shared drawing helpers),
                       sequence.js (the page), boot.js (runs and redraws it)
 assets/css/profile.css  Homepage styles
+assets/js/cats.js     The homepage cats: click them and Louie nuzzles Hamlet.
+                      The drawing is assets/images/cats.svg
 assets/fonts/         EB Garamond and its SIL Open Font License
 assets/css/home.css   Simulator styles
 assets/css/styles.css The older stylesheets and assets/js/main.js still serve
