@@ -1,0 +1,149 @@
+@font-face {
+  font-family: 'EB Garamond';
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('../fonts/eb-garamond-normal.woff2') format('woff2');
+}
+html {
+  background: #11151b;
+  color: #e1e4e7;
+  font:
+    400 100%/1.4 'EB Garamond',
+    Georgia,
+    serif;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+}
+main {
+  width: min(39rem, 89%);
+  margin: clamp(2.5rem, 18vh, 14rem) auto 6rem;
+  font-size: 1.375rem;
+}
+header {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  gap: 1.25rem 2.25rem;
+  align-items: end;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid #434b56;
+}
+.portrait {
+  grid-row: span 2;
+  aspect-ratio: 7 / 8;
+  overflow: hidden;
+  width: 100%;
+}
+img {
+  display: block;
+  width: 128%;
+  height: auto;
+  margin: -10% 0 0 -14%;
+}
+h1,
+h2,
+p,
+dl,
+dd {
+  margin: 0;
+}
+h1,
+h2 {
+  color: #fff3d9;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+h1 {
+  font-size: 3.65rem;
+}
+p {
+  font-size: 1.55rem;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-self: start;
+  gap: 0.4em 1.34em;
+}
+nav a {
+  position: relative;
+}
+nav a + a::before {
+  position: absolute;
+  content: '·' / '';
+  right: 100%;
+  width: 1.34em;
+  text-align: center;
+  color: #a6b1c0;
+  pointer-events: none;
+}
+a {
+  color: #94cbff;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.14em;
+}
+a:visited {
+  color: #cbb4fa;
+}
+a:hover,
+a:focus-visible {
+  color: #ffca82;
+  text-decoration-thickness: 2px;
+}
+a:focus-visible {
+  outline: 2px solid;
+  outline-offset: 3px;
+}
+h2 {
+  margin: 1.8rem 0 1.1rem;
+  font-size: 2rem;
+}
+dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.83rem 1.625rem;
+}
+@media (max-width: 43rem) {
+  main {
+    margin-top: clamp(2rem, 9vh, 5rem);
+    font-size: 1.25rem;
+  }
+  header {
+    grid-template-columns: 26% 1fr;
+    gap: 1.25rem;
+    align-items: center;
+    padding-bottom: 1.6rem;
+  }
+  .portrait {
+    grid-row: auto;
+  }
+  h1 {
+    font-size: clamp(2.05rem, 10.2vw, 3.5rem);
+  }
+  p {
+    font-size: clamp(1.1rem, 4.7vw, 1.4rem);
+    margin-top: 0.25rem;
+  }
+  nav {
+    gap: 0.4em 0.55em;
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    font-size: clamp(1.1rem, 5vw, 1.35rem);
+  }
+  nav a + a::before {
+    content: none;
+  }
+  h2 {
+    font-size: 1.8rem;
+    margin-top: 1.5rem;
+  }
+  dl {
+    display: block;
+  }
+  dd {
+    margin: 0.15rem 0 1.05rem;
+    text-wrap: balance;
+  }
+}

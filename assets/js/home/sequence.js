@@ -1090,17 +1090,17 @@
       var html = "<div class=\"sh" + (reduced ? " sh-reduced" : "") + "\">";
 
       /* Entry. */
-      html += "<header><h1 class=\"sh-name\">Taylor Bosier</h1>" +
+      html += "<header><h1 class=\"sh-name\">Trucking simulator</h1>" +
         "<div class=\"sh-entry\"><div class=\"sh-entry__text\">" +
-          "<p class=\"sh-line\">I build decision systems under uncertainty.</p>" +
+          "<p class=\"sh-line\">How much freight can I promise?</p>" +
           "<p class=\"sh-lede\">The trucking carrier below is invented. Its numbers were computed in this browser just now, from a seeded history and a few fixed inputs.</p>" +
-          "<ul class=\"sh-links\"><li><a href=\"assets/resume/tbosier_resume2.pdf\">Résumé (PDF)</a></li>" +
+          "<ul class=\"sh-links\"><li><a href=\"../\">Home</a></li><li><a href=\"../assets/resume/tbosier_resume2.pdf\">Résumé</a></li>" +
             "<li><a href=\"mailto:bosier83@gmail.com\">Email</a></li><li><a href=\"https://github.com/tbosier\">GitHub</a></li>" +
-            "<li><a href=\"writing/\">Writing</a></li><li><a href=\"brain/\">Brain</a></li></ul>" +
+            "<li><a href=\"../writing/\">Writing</a></li></ul>" +
           "<figure class=\"sh-map\">" + slot("map") + "</figure>" +
           "<p class=\"sh-pausep\"><button type=\"button\" class=\"sh-redraw\" data-pause hidden>Pause the dots</button></p>" +
         "</div>" +
-        "<figure class=\"sh-photo\"><img src=\"assets/images/taylor-camera.jpg\" width=\"1179\" height=\"1619\" alt=\"Taylor Bosier holding a camera\"></figure>" +
+        "<figure class=\"sh-photo\"><img src=\"../assets/images/taylor-camera.jpg\" width=\"1179\" height=\"1619\" alt=\"Taylor Bosier holding a camera\"></figure>" +
         "</div></header>";
 
       html += "<div class=\"sh-dia\"><div class=\"sh-rail\"></div>";

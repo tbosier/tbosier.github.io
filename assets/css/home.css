@@ -1,6 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap");
 
-/* The home page: one invented carrier as a diagram of maps, read downward,
+/* The trucking simulator: one invented carrier as a diagram of maps, read downward,
    set like a mathematics paper. Paper, black
    ink, one deep blue for data and for the objects' names. No colour here is
    new; the desert map reuses blue-light for rivers and gray for roads and
@@ -49,11 +49,11 @@ body[data-mock="shown"] { background: #f6f6f2; }
 
 /* ---------- the entry ---------- */
 .sh-name {
-  margin: 0; font-weight: 500; font-size: clamp(72px, 11.4vw, 162px); line-height: 0.9;
+  margin: 0; font-weight: 500; font-size: clamp(54px, 10vw, 135px); line-height: 0.9;
   letter-spacing: -0.012em; color: var(--ink);
 }
 .sh-entry { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 56px; margin-top: 32px; align-items: start; }
-.sh-line { margin: 0 0 18px; font-size: 30px; line-height: 1.25; max-width: 26ch; }
+.sh-line { margin: 0 0 18px; font-size: 30px; line-height: 1.25; text-wrap: balance; }
 .sh-lede { margin: 0 0 14px; max-width: 34em; color: var(--muted); }
 /* The way to reach him, at the top as well as in the foot. */
 .sh-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 28px; font-size: 18px; }
@@ -157,17 +157,15 @@ body[data-mock="shown"] { background: #f6f6f2; }
   .sh-body { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .sh-head { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .sh-q { margin-left: calc(var(--rail) - var(--word-in)); }
-  .sh-entry { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .sh-entry__text { display: contents; }
-  .sh-photo { max-width: 340px; order: 1; margin-top: 30px; }
-  .sh-map { order: 2; }
-  .sh-pausep { order: 3; }
+  .sh-entry { grid-template-columns: minmax(0, 1fr); }
+  .sh-photo { display: none; }
 }
 @media (max-width: 599px) {
   .mock--shown { --rail: 40px; --word-in: 16px; --word: clamp(46px, 15vw, 64px); font-size: 17px; }
   .sh { padding: 22px 14px 110px; }
-  .sh-name { font-size: clamp(60px, 21vw, 92px); }
-  .sh-line { font-size: 24px; }
+  .sh-name { font-size: clamp(48px, 17vw, 84px); }
+  .sh-line { font-size: clamp(20px, 6vw, 24px); }
+  .sh-links { font-size: 16px; gap: 6px 3.25vw; }
   .sh-morph { min-height: 120px; padding-top: 36px; }
   .sh-morph__m { font-size: 19px; }
   .sh-q { font-size: 18px; }

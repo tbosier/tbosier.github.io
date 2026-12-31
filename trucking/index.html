@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Trucking simulator · Taylor Bosier</title>
+<meta name="description" content="Taylor Bosier builds decision systems under uncertainty. The page runs one invented truckload carrier through a Bayesian forecast, lane pricing, a stochastic fleet commitment and a first-week dispatch, live in the browser.">
+<meta name="author" content="Taylor Bosier">
+<link rel="canonical" href="https://tbosier.github.io/trucking/">
+
+<!-- Open Graph / Twitter -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tbosier.github.io/trucking/">
+<meta property="og:title" content="Trucking simulator · Taylor Bosier">
+<meta property="og:description" content="One invented truckload carrier, forecast, priced, committed and dispatched live in the browser.">
+<meta property="og:image" content="https://tbosier.github.io/assets/images/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Taylor Bosier, Lead Data Scientist, beside a photograph of him raising a camera.">
+<meta name="twitter:image:alt" content="Taylor Bosier, Lead Data Scientist, beside a photograph of him raising a camera.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Trucking simulator · Taylor Bosier">
+<meta name="twitter:description" content="One invented truckload carrier, forecast, priced, committed and dispatched live in the browser.">
+<meta name="twitter:image" content="https://tbosier.github.io/assets/images/og-image.png">
+<meta name="theme-color" content="#f6f6f2">
+
+<!-- Icons -->
+<link rel="icon" href="../assets/images/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/images/favicon-16x16.png">
+<link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
+<link rel="manifest" href="../assets/images/site.webmanifest">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../assets/css/home.css?v=20261230">
+
+</head>
+
+<body data-mock="shown">
+<main class="mock mock--shown">
+  <div data-host="shown">
+    <div class="sh sh--static">
+      <header><h1 class="sh-name">Trucking simulator</h1>
+        <div class="sh-entry"><div class="sh-entry__text">
+          <p class="sh-line">How much freight can I promise?</p>
+          <p class="sh-lede">The trucking carrier below is invented, and this page computes its numbers in the browser.</p>
+          <noscript><style>.sh-lede { display: none; }</style><p>This page draws an invented trucking carrier with JavaScript, which is off in this browser.</p></noscript>
+          <ul class="sh-links"><li><a href="../">Home</a></li><li><a href="../assets/resume/tbosier_resume2.pdf">Résumé</a></li><li><a href="mailto:bosier83@gmail.com">Email</a></li><li><a href="https://github.com/tbosier">GitHub</a></li><li><a href="../writing/">Writing</a></li></ul>
+        </div>
+        <figure class="sh-photo"><img src="../assets/images/taylor-camera.jpg" width="1179" height="1619" alt="Taylor Bosier holding a camera"></figure>
+        </div></header>
+    </div>
+  </div>
+  <footer class="sh sh-end">
+    <div class="sh-foot"><p><a href="../">Taylor Bosier</a></p><ul>
+      <li><a href="../assets/resume/tbosier_resume2.pdf">Résumé (PDF)</a></li>
+      <li><a href="mailto:bosier83@gmail.com">Email bosier83@gmail.com</a></li>
+      <li><a href="https://github.com/tbosier">GitHub, tbosier</a></li>
+      <li><a href="https://github.com/tbosier/rustmc">rustmc, Bayesian inference in Rust</a></li>
+      <li><a href="https://www.linkedin.com/in/taylorbosier">LinkedIn</a></li>
+      <li><a href="../writing/">Writing</a></li></ul>
+      <p class="sh-foot__end"><a href="../pre-ai/index.html">The site as it was in May 2025</a></p>
+    </div>
+  </footer>
+</main>
+
+<script src="../assets/js/system/world.js?v=20261208"></script>
+<script src="../assets/js/system/forecast-model.js?v=20261208"></script>
+<script src="../assets/js/system/forecast.js?v=20261208"></script>
+<script src="../assets/js/system/price.js?v=20261208"></script>
+<script src="../assets/js/system/commit.js?v=20261208"></script>
+<script src="../assets/js/system/dispatch.js?v=20261208"></script>
+<script src="../assets/js/system/pipeline.js?v=20261208"></script>
+<script src="../assets/js/home/kit.js?v=20261208"></script>
+<script src="../assets/js/home/sequence.js?v=20261230"></script>
+<script src="../assets/js/home/boot.js?v=20261208"></script>
+</body>
+</html>

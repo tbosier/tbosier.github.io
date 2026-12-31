@@ -6,7 +6,8 @@ No build step, no dependencies. GitHub Pages serves it straight from `main`.
 ## Layout
 
 ```
-index.html            The home page: one invented truckload carrier, run live
+index.html            Personal homepage with links to work and contact details
+trucking/index.html   Standalone simulation of a truckload carrier
 cv.html               Resume page with an inline PDF viewer
 404.html              Styled not-found page
 about.html            Redirect to the home page (old links)
@@ -18,9 +19,11 @@ sitemap.xml
 
 assets/js/system/     The decision engine: world, forecast, price, commit,
                       dispatch, and pipeline.js, which runs them in order
-assets/js/home/       The home page: kit.js (shared drawing helpers),
+assets/js/home/       Simulator UI with kit.js (shared drawing helpers),
                       sequence.js (the page), boot.js (runs and redraws it)
-assets/css/home.css   The home page's styles
+assets/css/profile.css  Homepage styles
+assets/fonts/         EB Garamond and its SIL Open Font License
+assets/css/home.css   Simulator styles
 assets/css/styles.css The older stylesheets and assets/js/main.js still serve
                       cv.html and 404.html
 assets/css/door.css,  Unused since the home page changed; due for removal
@@ -34,7 +37,7 @@ tests/system/         Node tests for the engine
 tools/verify/         Independent checks of the engine in Python
 ```
 
-## The home page
+## Trucking simulator
 
 The page invents a desert truckload carrier from a seed and runs it through
 five stages, each drawn as a large word with a small diagram of what goes in
@@ -55,10 +58,10 @@ and what comes out:
 - Dispatch: a greedy first-week assignment, best of 40 randomized passes,
   with a simplified 11-hour driving limit and 10-hour rests.
 
-The name, the links and the footer are static markup in `index.html`, so they
-show before the engine runs and stay if a script fails. `boot.js` runs the
-engine after the first paint. If you change the header in `sequence.js`,
-change the static copy in `index.html` to match.
+The simulator's heading, links and footer are in `trucking/index.html` so
+they appear before the engine runs and stay if a script fails. `boot.js`
+runs the engine after the first paint. Keep the header in `sequence.js`
+and the static copy in `trucking/index.html` in sync.
 
 Every figure on the page is computed from the run. The fixed inputs are the
 fleet, the own and idle truck costs, the driving rules and the counts of
@@ -66,7 +69,7 @@ scenarios and passes; the footer says so. If you change a model, run the
 tests and the two checks:
 
 ```sh
-node --test tests/system/
+node --test tests/system/*.test.js
 python3 tools/verify/check_forecast.py 20261201
 python3 tools/verify/check_handoff.py 20261201
 ```
@@ -75,8 +78,7 @@ The checks need numpy, scipy and statsmodels.
 
 ## Taylor's Brain
 
-The home page links to `brain/` at the top and in the footer. The door that
-used to lead there from the old home page (`door.js`) is no longer loaded.
+The archive remains available at `/brain/` for existing bookmarks.
 
 `brain/` is a single page of eight rooms (two of them closed for now, see
 below), one mounted at a time from
