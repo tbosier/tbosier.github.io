@@ -4,9 +4,16 @@
     <title>Taylor Bosier, writing</title>
     <link>https://tbosier.github.io/writing/</link>
     <atom:link href="https://tbosier.github.io/writing/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>Essays on models, data and the software around them.</description>
+    <description>Math for people who move freight, with all the code, and a few opinions nobody requested.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 29 Nov 2026 17:53:50 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Which of your lane correlations are real?</title>
+      <link>https://tbosier.github.io/writing/which-lane-correlations-are-real/</link>
+      <guid isPermaLink="true">https://tbosier.github.io/writing/which-lane-correlations-are-real/</guid>
+      <pubDate>Wed, 16 Dec 2026 12:00:00 +0000</pubDate>
+      <description>With two years of rates on 200 freight lanes, about 39 pairs look related by luck alone. How to find the ones that really move together, in plain words, with the math and the code.</description>
+    </item>
     <item>
       <title>Vibe coding is a skill issue</title>
       <link>https://tbosier.github.io/writing/vibe-coding-is-a-skill-issue/</link>

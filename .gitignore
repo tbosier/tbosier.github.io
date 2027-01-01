@@ -39,3 +39,6 @@ resume/*.fls
 resume/*.fdb_latexmk
 # Superseded resume drafts; git history carries versions now
 resume/*.bak-*
+
+# Python
+__pycache__/

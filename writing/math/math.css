@@ -1,0 +1,135 @@
+/* ==========================================================================
+   The math pieces. Loaded after writing.css, which sets the paper, the ink
+   and the type. This file adds what a long technical read needs: a steady
+   measure, displayed equations, code, and figures you can push on.
+   Contrast was computed with the catalogue-design checker: ink, #46433e and
+   #5f5b54 carry text on the paper; #77736b is for marks only.
+   ========================================================================== */
+
+:root {
+  --ink: #141414;
+  --muted: #46433e;
+  --faint: #5f5b54;
+  --mark: #77736b;
+  --line: #d5d2ca;
+  --plate: #f6f5f2;
+}
+
+.mx { max-width: 60rem; font-weight: 400; }
+.mx > p, .mx > h2, .mx > ol, .mx > ul, .mx > h3, .mx > .mx-refs { max-width: 41rem; }
+.mx > p, .mx > ol li, .mx > ul li { font-size: 1.1rem; line-height: 1.66; }
+.mx > p { margin: 0 0 1.15rem; }
+.mx > ol, .mx > ul { padding-left: 1.4rem; margin: 0 0 1.4rem; }
+.mx li { margin-bottom: 0.7rem; }
+.mx strong, .mx b { font-weight: 600; }
+.mx a { text-decoration-color: #002fa7; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+.mx a:hover { color: #00237d; }
+.mx h2 {
+  margin: clamp(2.6rem, 6vw, 3.8rem) 0 1rem;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 3.4vw, 2.05rem);
+  line-height: 1.14;
+  letter-spacing: -0.015em;
+}
+.mx > p code, .mx li code { font-family: var(--f-mono); font-size: 0.84em; overflow-wrap: anywhere; }
+.mx-dek {
+  max-width: 41rem;
+  margin: 1rem 0 0;
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: clamp(1.1rem, 2.4vw, 1.3rem);
+  line-height: 1.4;
+  color: var(--muted);
+}
+.wr-date { font-size: 0.9rem; opacity: 1; color: var(--faint); }
+
+/* Equations */
+.katex { font-size: 1.06em; }
+x-tex[display] { display: block; max-width: 41rem; margin: 1.5rem 0 1.7rem; overflow-x: auto; overflow-y: hidden; }
+x-tex[display] .katex { font-size: 1.16em; }
+x-tex[display] .katex-display { margin: 0; padding: 0.35rem 0; text-align: left; }
+x-tex[display] .katex-display > .katex { text-align: left; }
+
+/* Code */
+.mx pre {
+  max-width: 47rem;
+  margin: 1.5rem 0 1.8rem;
+  padding: 1.1rem 1.2rem;
+  background: var(--plate);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  font-family: var(--f-mono);
+  font-size: 0.83rem;
+  line-height: 1.6;
+  tab-size: 4;
+}
+.mx pre code { font: inherit; }
+.mx pre i { color: var(--faint); font-style: normal; }
+
+/* Tables */
+.mx table { width: 100%; max-width: 41rem; margin: 1.5rem 0 1.8rem; border-collapse: collapse; font-size: 1.02rem; line-height: 1.4; }
+.mx caption { padding-bottom: 0.7rem; text-align: left; font-style: italic; font-size: 0.95rem; color: var(--faint); }
+.mx th, .mx td { padding: 0.5rem 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; }
+.mx thead th { font-weight: 600; border-bottom-color: var(--ink); }
+.mx th:last-child, .mx td:last-child { padding-left: 1.5rem; text-align: right; }
+.mx td { font-family: var(--f-mono); font-size: 0.92rem; }
+
+/* Figures */
+.fig { margin: clamp(2rem, 5vw, 2.8rem) 0; padding-top: 1rem; border-top: 1px solid var(--ink); }
+.fig__title { margin: 0 0 0.2rem; font-family: var(--f-text); font-weight: 600; font-size: 1.08rem; line-height: 1.35; }
+.fig__ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.6rem; margin: 0.8rem 0 0.4rem; font-size: 0.98rem; }
+.fig__ctl label { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2rem; }
+.fig__ctl output { display: inline-block; min-width: 2.4em; font-family: var(--f-mono); font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+.fig__ctl input[type="range"] { width: min(15rem, 44vw); height: 1.6rem; margin: 0; accent-color: #002fa7; }
+.fig__ctl input[type="checkbox"], .fig__ctl input[type="radio"] { width: 1.05rem; height: 1.05rem; margin: 0; accent-color: #002fa7; }
+.fig__ctl button {
+  appearance: none; border: 0; background: none; padding: 0.35rem 0; font: inherit; color: var(--ink); cursor: pointer;
+  text-decoration: underline; text-decoration-color: #002fa7; text-decoration-thickness: 1px; text-underline-offset: 0.22em;
+}
+.fig__ctl button:hover { color: #00237d; }
+.fig__read { margin: 0.5rem 0 0; max-width: 47rem; font-size: 1rem; line-height: 1.5; min-height: 3em; }
+.fig__read b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.fig figcaption { margin: 0.7rem 0 0; max-width: 41rem; font-style: italic; font-size: 0.95rem; line-height: 1.5; color: var(--faint); }
+.fig__plot { position: relative; margin-top: 0.6rem; }
+.fig__plot svg { display: block; width: 100%; overflow: visible; }
+.fig__pair { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(1.2rem, 4vw, 2.6rem); }
+.fig__pair--even { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 52rem; }
+.fig__sub { margin: 0 0 0.3rem; font-size: 0.95rem; color: var(--muted); }
+.fig canvas { display: block; width: 100%; aspect-ratio: 1; image-rendering: pixelated; border: 1px solid var(--line); }
+.fig__key { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.7rem; font-family: var(--f-mono); font-size: 0.78rem; color: var(--muted); }
+.fig__key span { display: inline-block; width: 9rem; height: 0.7rem; border: 1px solid var(--line); }
+.fig__off { padding: 1.2rem 0; color: var(--muted); }
+
+.fig svg text { font-family: var(--f-mono); font-size: 12px; fill: var(--muted); }
+.fig svg .say { font-family: var(--f-text); font-size: 14.5px; fill: var(--ink); }
+.fig svg .say--blue { fill: #00237d; }
+.fig svg .halo { paint-order: stroke; stroke: #eeede9; stroke-width: 4px; stroke-linejoin: round; }
+.g-axis { stroke: var(--mark); stroke-width: 1; }
+.g-grid { stroke: var(--line); stroke-width: 1; }
+.g-noise { fill: var(--mark); }
+.g-real { fill: #002fa7; }
+.g-edge { stroke: var(--ink); stroke-width: 1.5; }
+.g-curve { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.g-blue { fill: none; stroke: #002fa7; stroke-width: 2.5; }
+.g-gray { fill: none; stroke: var(--mark); stroke-width: 2.5; }
+
+.mx details { max-width: 47rem; margin: 1.4rem 0; }
+.mx summary { cursor: pointer; font-size: 1.05rem; padding: 0.3rem 0; }
+.mx details pre { max-height: 34rem; overflow: auto; }
+.mx-refs { font-size: 0.98rem; line-height: 1.5; }
+.mx-refs li { font-size: inherit !important; margin-bottom: 0.5rem; }
+
+/* The index */
+.op__group { margin: 2.6rem 0 0; font-family: var(--f-text); font-weight: 600; font-size: 1.05rem; }
+
+@media (max-width: 720px) {
+  .fig__pair, .fig__pair--even { grid-template-columns: minmax(0, 1fr); }
+  .mx > p, .mx > ol li, .mx > ul li { font-size: 1.06rem; }
+  .mx pre { font-size: 0.78rem; margin-left: -1rem; margin-right: -1rem; padding: 1rem; }
+}
+@media print {
+  .fig__ctl, .grain, .wr-share { display: none; }
+  .fig, .mx pre { break-inside: avoid; }
+}
